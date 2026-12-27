@@ -75,6 +75,8 @@ The names shown before a line of dialogue are in `tbl/speakers.tsv`.
 | デジタル・ペット・ハウス | Digital Pet House | | | |
 | 区役所 | ward office | | | |
 | 情報省 | Ministry of Information | | | |
+| 情報省 中央センター | Ministry of Information Headquarters | | movie and cutscene caption | Central Center |
+| 恵城 | Keijo | | school named in the class mail picture; reading is a guess | |
 | 通産省 | MITI | | Ministry of International Trade and Industry | |
 | 銀座ビット・ギャラリー | Ginza Bit Gallery | | | |
 | 国立美術館 | National Museum of Art | | | |

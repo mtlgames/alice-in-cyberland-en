@@ -75,6 +75,6 @@ if __name__ == "__main__":
     if sys.argv[1:] != ["export"]:
         sys.exit(__doc__)
     ORIG.mkdir(parents=True, exist_ok=True)
-    for name, im in originals(sorted({r["file"] for r in rows()})).items():
+    for name, im in originals(sorted({r["file"] for r in rows() if r["state"] != "movie"})).items():
         im.save(ORIG / png(name))
         print(name, im.size)

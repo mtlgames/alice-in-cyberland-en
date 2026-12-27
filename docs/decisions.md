@@ -18,3 +18,4 @@ D1-D9 are the owner's standing answers from the harness prompt (2026-12-28), not
 | D8 | 2026-12-28 | Existing saves | - | None: build the debug tool |
 | D9 | 2026-12-28 | Publishing | - | Commit and push to main after each phase. Never `gh release create`, never change repo visibility; stop at a verified release zip |
 | D10 | 2026-12-28 | Rena/Lena, Lucia/Rucia | sources disagree (`docs/re/game.md`) | Agent's choice under D2: Rena and Lucia. The game's own files say `RENA_TMD`, `RENS00`, `LUS441`; the Lena/Rucia spellings come from one anime database |
+| D11 | 2026-12-28 | Pictures kept as they are | redraw, keep | Agent's choice under D5, no owner answer yet: 11 stills whose signs can't be read or are English, `A06W0161.TIM` (specks), `MOJI00.TIM` (battle kanji the code never draws). Each has its reason in `gfx/list.tsv` |

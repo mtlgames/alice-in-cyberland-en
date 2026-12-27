@@ -7,6 +7,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Extract:  `python -X utf8 tools/extract.py` -> `script/` (keeps `en`; codec for insertion lives there too)
 - Build:    `python -X utf8 tools/build.py` -> `build/alice_en.bin` + `.cue` (checks the dump against `rom.sha1` first; `--identity` = no patches, must equal the original)
 - Markers:  `python -X utf8 tools/markers.py check` -> `build/markers.cue`, cold boots and width gate (`docs/re/markers.md`, `docs/boxes.tsv`)
+- Script:   `python -X utf8 tools/batches.py lint`; fixes: `tools/spread.py`, then `batches.py fix`. Pictures: `python -X utf8 tools/gfx.py export`, `tools/draw.py`. All of phase 6: `tools/translated.py`
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/alice_en.cue --out work/qa/smoke --frames 2400 --smoke`
 - Warp:     `python -X utf8 tools/skill.py emu.py <cue> --out work/qa/warp --debugger --script tools/debug/warp.lua --var "SCENE='P1S020A'" --frames 1500 --sheet` (names: `tools/debug/scenes.tsv`; add `--script tools/debug/viewer.lua --var START=0 --mash 60 --mash-key circle` to show that pack's strings)

@@ -52,6 +52,20 @@ downscaled sheets: faint or tiny text could be missed.
 - Character sprites and portraits appear without embedded captions in the two P1S020A box layouts and the P1S200A
   group shot. This samples SPA/ANM in the game, without a complete offline sprite decode.
 
+## English versions (phase 6)
+- `gfx/list.tsv` has every picture with its state: `redraw`, `movie`, or `keep` with the reason. `tools/gfx.py export` writes the
+  originals to `work/gfx/orig/`, `tools/draw.py` the English ones to `work/gfx/en/` (4 s for all 40; needs OpenCV). Both
+  folders stay out of git: they hold the game's art.
+- Indexed pictures use only colours of the original, so an importer can look each pixel up in the picture's own CLUT.
+- Movie captions: `draw.movie_caption(name, frame)` on every frame from first to last in `draw.MOVIES`. Outside that
+  range it can take bright scenery for a caption.
+- `CON0000.TIM`: each label stays in the cells of the Japanese one. The code that cuts them was not found; no uv table turned
+  up in the overlays (**guess**: immediates). 下級生 has 48 px, so it reads "Extra".
+- DOKA.BIN label records, 20 bytes: u16 u, v, w, h, u32 0, s16 dx, dy, u32 palette. The table for sheet #0.3 starts at
+  0xB444; sheet #0.2's names start at 0xB274 (field meanings read from the data, **not** from code). "Round" needs the
+  edit in `gfx/rects.tsv`.
+- Still to write for phase 7: encoders for FA2 (LZSS), tpk (Huffman cBIT) and MDEC `.BS`/`.STR`, and the TIM importer.
+
 ## Left as is
 - `TITLE01.TIM`, `ELOGO.TIM`: logo with "ALICE in Cyberland" (D5).
 - `SALES.TIM`, `TITLE3.TIM` ("PS EXPO ばーじょん"): trade-show screens (**guess**: unused in retail).
