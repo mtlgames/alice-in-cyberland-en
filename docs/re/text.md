@@ -40,11 +40,20 @@ renderer patch (**guess** until the phase-5 spike shows it).
 used and codes follow first use in the script, not JIS. Glyph 0 = `　`, 1 = `【`, 2 = `】`; lines start `【speaker】　`.
 Codes have 12 bits, so there is room for English glyphs up to 0xFFE; the pack's load buffer size is not known yet.
 Drawn glyphs are cached in VRAM as 16x14 cells, 256 per box (ADV 0x800993A8).
-472 of 903 glyphs are named by aligning with the `.DAT` copies (`tools/crib.py` -> `work/crib.json`); the other 431
-must be read from a labelled glyph sheet with script context.
+All 903 glyphs are named in `tbl/font.txt` (8 per line, glyph 0 first): **verified** against the 593 lines that match
+their `.DAT` copy in length (only writer spelling differences remain) and each other glyph read in context.
+`tools/dump.py` decodes all 1,868 strings to `work/script_jp.tsv`.
 
-## Other text found by a Shift-JIS scan (not mapped yet)
-- Memory-card messages: 28 strings each in `ADV`, `MAP`, `EYE`, `TITLE` `.BIN` (same text, four copies).
-- Not yet looked at: `BATTLE.EXE`, `MOJI00.TIM`, `STATUS.FA`, `MENU.PAC` (8 TIMs), `KARAOKE.BIN` lyrics, `SUBT.BIN`, `ENDING.BIN`,
-  `DOKA.BIN`, `EYE*.TIM`, `TITLE*.TIM`, FA2 backgrounds (LZSS-like compression, starts with an MBD name; decoder not written).
-- `BS` files are MDEC stills; `SPA` sprites; `HBS`/`VAB` sound.
+## Free space
+- Scene text: English needs about 100 glyphs, so each pack's `ALICE13.FNT` shrinks by ~20 KB; ALICE.PAC offsets are u32.
+  Rebuilt packs stay under the originals' size (largest 50,164 bytes, largest `.SCB` 6,771), so no load buffer grows
+  (**guess** until the phase-5 build boots). Keep `.SCB` offsets under 0x8000.
+- Overlays and EXE strings: fixed slots; measure per string when they are extracted (phase 4).
+
+## Text outside the scene packs
+- Memory-card messages: 28 Shift-JIS strings each in `ADV`, `MAP`, `EYE`, `TITLE` `.BIN` (four copies, offsets ~0x100-0x1470).
+  No other Shift-JIS kana in any `.BIN`/EXE. They are probably drawn with the BIOS kanji font (**guess**).
+- Staff roll: `sroll.tpk` block 0 is `hFNT` = own font (`cBIT`) + `cSTR` glyph numbers (**guess** from the chunk names; not decoded).
+- Everything else found is drawn art: `docs/re/graphics.md`.
+- Not searched: karaoke lyrics (`KARAOKE.BIN`, the `.tpk` per singer), `DOKA.BIN` (has English staff strings), `BATTLE.EXE`
+  move names (likely glyph lists into `MOJI00.TIM`). `.GG` event bytecode not decoded (phase 2 needs it).
