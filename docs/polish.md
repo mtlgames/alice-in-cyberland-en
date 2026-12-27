@@ -12,7 +12,7 @@ From the final story reports (all seven chapters `ok`, no Critical or Important)
 shipped text; reopen any of them together with the next edit of that chapter:
 
 - [x] P1S050A.01A05080, P1S050B.01B05070 - "Excuse me!?" prim for Rena - waived: reads as indignation
-- [x] S1B.04 - "You damn pet!!" - waived: closest to このクソペットが, and an earlier reviewer's own wording
+- [x] S1B.04 - now "You damn fleabag!!" - fixed: the reviewer's wording
 - [x] P1S450A.01A45070 - "Well...?" or "You see...?" - waived: two rounds of review asked for opposite wordings
 - [x] P2S020A.02A02105 - option "Sorry, no" - waived: clear as a choice
 - [x] P2S030A.02A03200 - "Trace virus." - waived: a spoken command, like "Archive!"
@@ -25,8 +25,22 @@ shipped text; reopen any of them together with the next edit of that chapter:
 - [x] P5S152A.05A15300 - "Every system politician" - waived: correct, taste
 - [x] P5S153A.05A15460/15470 - finishing each other's sentence - waived: the sense is kept
 - [x] P6S010A.06A02030 - "come to think of it" dropped - waived: long line, sense kept
-- [x] P6S1000.06A10040 - "What the heck" for Alice - waived: no scene calls this pack
-- [x] S6A.13 - "Get her back, or Juri will...!" - waived: 2.1 s on screen, the longer versions can't be read in time
+- [x] P6S1000.06A10040 - "What the heck" for Alice - fixed: "What IS that thing!?"
+- [x] S6A.13 - "get Juri out of here" (Important in the last batch report) - waived: the word is unclear in the sound and
+  早く飛ばさなきゃ scores worse, so the English names no action; the chapter reviewer agrees. Open for a Japanese speaker
+  (`docs/re/movies.md`)
 - [x] S6B.15 - "This world is everyone's." - waived: correct, taste
 - [x] kara.rena.024 - reads like a proverb - waived: 40 cells
 - [x] kara.juri.019/020/043/044, kara.juri.023/024 - parallels in the lyric - waived: sense kept, 40 cells
+
+After the movie lines were heard again (2026-12-28), last reports, all chapters `ok`:
+
+- [x] S5B.23 - more panic (Important once, gone in the last report) - waived: 55 characters in 3.7 s is the reading limit
+- [x] S5B.15 - "always" or "can be" - waived: reviewers asked for both; "can be" is closer to だったりする
+- [x] PDS118A.01A09150 - "That's a great shop!" or "I know a good place!" - waived: reviewers asked for both
+- [x] S6B.01 - "Join with me" or "Come into my depths" - waived: reviewers asked for both; 我の中へ is an invitation inside
+- [x] OPENING.01/06/08, kara.alice.009/025 - other wordings - waived: taste, 40 cells, same text as the karaoke song
+- [x] S0A.06, S5B.06, S5B.29, S5B.31, S6A.21, S6A.33, S6B.04, S6Z.03, S0B.01 - other wordings - waived: sense kept, taste or timing
+- [x] P1S271A.01A27070, PDS118A/B.01A09380/01A09440, PDS100B.1B050304 - other wordings - waived: taste
+- [x] P2S020A.02A02105, P2S030A.02A03050, PDS200B.02A09140, P2S130A.02A13090, P2S240A.02A24050 - waived: taste
+- [x] P5S060A.05A06020, P5S152A.05A15270, P6S130A.06A13180, P6S190A.06A19110 - other wordings - waived: taste

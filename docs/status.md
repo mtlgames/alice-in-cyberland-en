@@ -16,10 +16,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Extract: `tools/extract.py` -> `script/`. `tests/test_extract.py` rebuilds every `.SCB` and `cSTR` byte for byte from
     each entry's `src` (`extract.scene_tokens`, `build_scb`, `cstr_encode` are the inserter's base).
   - Engine spike and marker disc (`docs/re/markers.md`, `docs/boxes.tsv`): `tools/markers.py check`.
-  - Translation: 2,227 script entries and 194 timed movie subtitles (`script/movie/`, `docs/re/movies.md`), lint clean. codex
-    reviewed every batch and gave all 7 chapters `ok` in their final wording; its last minor notes are waived with
-    reasons (`docs/polish.md`). The movie Japanese was transcribed by machine and checked against frames and the script,
-    not by a listener: `movies.md` lists the doubtful lines.
+  - Translation: 2,227 script entries and 193 timed movie subtitles (`script/movie/`, `docs/re/movies.md`), lint clean. codex
+    reviewed every batch and gave all 7 chapters `ok` in their final wording; its last notes are waived with reasons
+    (`docs/polish.md`), among them one Important: the wording of S6A.13, which the sound does not settle. Three speech models heard the movie Japanese and the cue times come from the sound
+    (`tools/listen.py`); **no person has listened to it**. `movies.md` lists the doubtful lines, and reviewers see the doubts.
   - Drawn text: all 1,542 pictures and movies ruled on (`gfx/survey.tsv`); the Japanese ones are drawn in English or kept with
     a reason (`tools/draw.py`, `gfx/list.tsv`, `docs/re/graphics.md`). Looked at zoomed in, none seen in the game yet.
   - `python -X utf8 tools/translated.py` proves all of it, and fails on missing English, on any line changed since its story
@@ -32,8 +32,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   where present. All 42 [c16] entries are choices regardless of JSON box. Reflow dialogue, including [n], [scroll]
   and [clear], in the inserter. Check P1S190A.01A19010's speaker split. The pair fonts and short system slots may need
   more engine work for full names. After any script edit: `batches.py chapters`, `tools/review.py story` on the changed
-  chapters, `qa_gate.py init`, `qa_gate.py verdict`. A phase 6 review note is still open: run the skill's `rectcover.py --new`
-  on each redraw, and list the karaoke strip and AD_136-138 as meant if their extra pixels are (minor, not done).
+  chapters, `qa_gate.py init`, `qa_gate.py verdict`. `tools/draw.py check` redraws every picture and fails if a saved one is
+  stale or changed outside `gfx/bounds.tsv`; after a meant change, look at it beside the original and update its row.
   Review fixes go through `tools/spread.py` + `batches.py fix`; spread also changes twins of a line, so read its output.
 - **For phase 8:** no save editor (no scene needed one); build one if stress saves turn out to need it. The viewer has
   not been run over every pack. Pass `START` until `VIEW_DONE`. Song and sound-test routes are in `tools/marker_tour.py`.
@@ -43,5 +43,5 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (around 17,120 frames). Stop this warp at 15,800. Verify the natural return separately in phase 8.
 - **Waiting on the user** (nothing blocks):
   - Are the kept pictures (D11, D12) and the subtitled movies and opening song (D13) fine?
-  - Could a Japanese speaker listen to the six doubtful movie lines in `docs/re/movies.md`?
+  - Could a Japanese speaker listen to the seven doubtful movie lines in `docs/re/movies.md`? S6A.13 needs it most.
   - 恵城, the school in the class mail picture, is read "Keijo" by guess. Is there an official reading?

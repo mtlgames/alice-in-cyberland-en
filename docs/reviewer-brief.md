@@ -4,8 +4,8 @@ You review one batch of a JP->English fan translation of a 1996 PS1 anime advent
 Known source quirks, not errors: the extracted Japanese shows ざ for ぎ, 工 for エ, マ for ヌ and □ for 顔 in places; [n],
 [scroll] and [clear] are Japanese line breaks the English drops; Maria's pet is the worm Wocky, so PDS411B's ビケちゃん is a
 writer's slip fixed on purpose. A choice line may shorten the sentence Alice then says: an option holds 39 characters.
-`movie/*.json` lines are subtitles (two lines of 40, at most 20 characters a second) for speech transcribed by ear, shown as
-`speaker: JP`. Flag Japanese that makes no sense there or sits with the wrong speaker, and say what was probably said.
+`movie/*.json` lines are subtitles (two lines of 40, at most 15 characters a second) for speech transcribed by speech models,
+not by a listener, shown as `speaker: JP`; `[not certain: ...]` under a line and `?` after a speaker say what is open. Flag Japanese that makes no sense there or sits with the wrong speaker, and say what was probably said.
 The check tool already enforced ids, control codes, encoding, width, glossary spellings and stub lines: judge
 translation quality. Return the report as your final message; the controller saves it.
 

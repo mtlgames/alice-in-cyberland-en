@@ -14,7 +14,7 @@ next. Do all translation yourself; do not dispatch subagents. Read files over ~4
 `id<TAB>speaker<TAB>box<TAB>limit<TAB>Japanese`, in story order. `[n]`, `[scroll]`, `[clear]` are the Japanese line breaks.
 - `dialog`: one utterance, no breaks needed; up to 240 glyphs with the name.
 - `choice` (or any line with `[c16]`): keep every `[c16]` and `[c32]`, each option starts with its number, 39 characters.
-- `movie`: spoken subtitle; two lines of 40 characters, 20 characters per second. The Japanese was transcribed from the audio.
+- `movie`: spoken subtitle; two lines of 40 characters, 15 characters per second. The Japanese was transcribed from the audio by speech models (`docs/re/movies.md`).
 - Menus, songs and credits have cell limits; `[n]` in English only splits a credit into two rows.
 
 ## Output: `work/tl/<batch>.out.tsv`, written with your file-write tool (not a shell heredoc)

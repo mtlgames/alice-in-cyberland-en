@@ -11,6 +11,7 @@
                                                           skip and list rows whose English changed after that pairs file
                                                           (default: the work/review/ one FILE is named after, as
                                                           fix_b012.tsv for b012.txt; `--since none` turns it off)
+    python -X utf8 tools/batches.py retime FILE           movie subtitles: id<TAB>start<TAB>end, seconds
     python -X utf8 tools/batches.py lint                  whole script: check, and every JP line has English or a
                                                           script/keep_jp.txt line "id reason" (the one-command check)
     python -X utf8 tools/batches.py pairs bNNN ... --out FILE [--lang2 FIELD]   reviewer pairs file, +-2 context lines;
@@ -180,16 +181,25 @@ def width(line, entry):
     return len(line.encode()) if WIDTH_UNIT == "bytes" else len(line)
 
 
-SUBTITLE, READ = 40, 20  # movie subtitles: characters per line (two lines at most), and per second
+SUBTITLE, READ = 40, 15  # movie subtitles: characters per line (two lines at most), and per second
 
 
 def subtitle_problems(entry, en):
-    """script/movie/*.json: two lines, long enough on screen to read. start and end are seconds from the movie's start."""
-    seconds, rows = entry["end"] - entry["start"], textwrap.wrap(en, SUBTITLE)
+    """script/movie/*.json: two lines, a second or more, slow enough to read. start and end: seconds into the movie."""
+    seconds, rows = round(entry["end"] - entry["start"], 2), textwrap.wrap(en, SUBTITLE)
     bad = [f"{len(rows)} subtitle lines"] if len(rows) > 2 else []
-    if seconds < 0.8 or len(en) > READ * seconds:
-        bad.append(f"{len(en)} characters in {seconds:.1f} s")
+    if seconds < 1:
+        bad.append(f"on screen {seconds} s, under 1")
+    if len(en) > round(READ * seconds, 2):
+        bad.append(f"{len(en)} characters in {seconds} s, over {READ} a second")
     return bad
+
+
+def heard(entry):
+    """(speaker, note) for reviewers: script/movie's `doubt` says what the sound leaves open; `?` marks an unsure speaker."""
+    doubt = entry.get("doubt", "")
+    return (entry.get("speaker", "") + "?" * doubt.startswith("speaker"),
+            f"   [not certain: {doubt}]\n" if doubt else "")
 
 
 def width_problems(entry, en):
@@ -235,7 +245,7 @@ def forks():
     run, and the line where the answers meet."""
     notes = {}
     path = ROOT / "tbl/branches.tsv"
-    for choice, option, ids, meet in [r for r in map(lambda s: s.split("\t"), path.read_text(
+    for choice, option, ids, meet, _ in [r for r in map(lambda s: s.split("\t"), path.read_text(
             encoding="utf-8").splitlines()[1:])] if path.exists() else ():
         pack = choice.split(".")[0]
         ids = [f"{pack}.{i}" for i in ids.split()]
@@ -565,9 +575,10 @@ def pairs(names, out, lang2=None):
             if j and n != show[j - 1] + 1:
                 text.append("   ...")
             e, k = entries[n], keys[n]
-            who = f"{e['speaker']}: " if e.get("box") == "movie" else ""  # heard, not read off the box: the review checks it
+            who, note = heard(e)
+            who = f"{who}: " if e.get("box") == "movie" else ""  # heard, not read off the box: the review checks it
             text.append(f"{'>>' if k in want else '  '} {k} | {who}{e['jp']}")
-            text.append(f"   {english[k]}")
+            text.append(f"   {english[k]}\n{note}".rstrip("\n"))
             if lang2:
                 text.append(f"   [{lang2}] {e.get(lang2, '')}")
     text.append(f"## END - {len(want)} entries")  # reviewers stop after one Read pass; this tells them they did
@@ -589,7 +600,8 @@ def chapters(synopsis, out):
     for n, (name, entries) in enumerate(story(synopsis), 1):
         slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or "chapter"
         path = out / f"{n:02d}_{slug}.txt"
-        rows = [f">> {entry_key(e)} | {e.get('speaker', '')} | {e['jp']}\n   {e.get('en', '')}\n" for e in entries if e.get("jp")]
+        rows = [f">> {entry_key(e)} | {who} | {e['jp']}\n   {e.get('en', '')}\n{note}" for e in entries if e.get("jp")
+                for who, note in [heard(e)]]
         shown = [e["id"] for e in entries if e.get("jp")]
         path.write_text("".join(notes.get(i, "") + r for i, r in zip(shown, rows)) + f"## END - {len(rows)} entries\n", encoding="utf-8", newline="\n")
         placed |= {entry_key(e) for e in entries}
@@ -651,6 +663,23 @@ def opt(args, flag, default=None):
     return value
 
 
+def retime(file):
+    """New subtitle times; nothing is written if a cue would end before it starts or run into the next one."""
+    times, bad, files = {i: (float(a), float(b)) for i, a, b in read_tsv(file)}, [], []
+    for path, doc, entries in docs():
+        if any(e["id"] in times for e in entries):
+            for e in entries:
+                e["start"], e["end"] = times.pop(e["id"], (e["start"], e["end"]))
+            bad += [f"{e['id']}: ends before it starts" for e in entries if e["end"] <= e["start"]]
+            bad += [f"{a['id']}: runs into {b['id']}" for a, b in zip(entries, entries[1:]) if a["end"] > b["start"]]
+            files.append((path, doc))
+    bad += [f"{i}: unknown id" for i in times]
+    print(f"{file.name}: " + ("\n  ".join([f"{len(bad)} problems", *bad]) if bad else "OK"))
+    for path, doc in [] if bad else files:
+        write_doc(path, doc)
+    return int(bool(bad))
+
+
 def main(argv):
     if "-h" in argv or "--help" in argv:  # also `batches.py split --help`: never run a subcommand by accident
         print(__doc__)
@@ -694,6 +723,8 @@ def main(argv):
         if not bad and not dry:
             merge(dict(rows), True)
         return 1 if bad else 0
+    if cmd == "retime":
+        return retime(ROOT / args[0]) if len(args) == 1 else sys.exit(__doc__)
     overwrite = "--overwrite" in args
     over = opt(args, "--overflow-out")
     names = [a for a in args if a != "--overwrite"]

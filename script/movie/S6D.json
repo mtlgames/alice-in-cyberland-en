@@ -1,7 +1,6 @@
 {"entries": [
-{"id": "S6D.01", "speaker": "ありす", "box": "movie", "jp": "ありがとう……。", "en": "Thank you...", "start": 20.0, "end": 22.4},
-{"id": "S6D.02", "speaker": "女王", "box": "movie", "jp": "ありす。そなたの情報は、永遠に記憶され続けるだろう。", "en": "Alice. Thy information shall be remembered forevermore.", "start": 26.0, "end": 31.6},
-{"id": "S6D.03", "speaker": "ありす", "box": "movie", "jp": "さようなら、ルシア。", "en": "Goodbye, Lucia.", "start": 35.0, "end": 38.5},
-{"id": "S6D.04", "speaker": "麗奈", "box": "movie", "jp": "ありすーっ！", "en": "Aliiice!", "start": 38.6, "end": 40.4},
-{"id": "S6D.05", "speaker": "樹莉", "box": "movie", "jp": "ありすーっ！", "en": "Aliiice!", "start": 40.5, "end": 43.0}
+{"id": "S6D.02", "speaker": "女王", "box": "movie", "jp": "ありす。そなたの情報は、永遠に記憶され続けるだろう。", "en": "Alice. Thy information shall be remembered forevermore.", "start": 25.0, "end": 30.7},
+{"id": "S6D.03", "speaker": "ありす", "box": "movie", "jp": "さようなら、ルシア。", "en": "Goodbye, Lucia.", "start": 36.8, "end": 38.4},
+{"id": "S6D.04", "speaker": "麗奈", "box": "movie", "jp": "ありすーっ！", "en": "Aliiice!", "start": 39.8, "end": 40.8},
+{"id": "S6D.05", "speaker": "樹莉", "box": "movie", "jp": "ありすーっ！", "en": "Aliiice!", "start": 41.3, "end": 43.6}
 ]}

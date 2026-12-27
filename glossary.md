@@ -95,8 +95,8 @@ The names shown before a line of dialogue are in `tbl/speakers.tsv`.
 | シム・ペット | SimPet | | | Sim Pet |
 | パラサイト・ボム | parasite bomb | | | |
 | ジェミナイ | Gemini | | virus type (movie S0A) | |
-| サイバーナント | Cybernaut | | by ear (movie S6A) | |
-| コンシャス・レギュレーター | conscious regulator | | by ear (movie S6A) | |
+| 三角財団 | Yellow Triangle Foundation | | joke name (movie S2A), heard by speech models, not certain | |
+| コンシャス・レギュレーター | conscious regulator | | movie S6A; heard by speech models, may be コーシャス (cautious) | |
 | バウンティ・ハンター | bounty hunter | | | |
 | ネット・クルーザー | net cruiser | | | |
 | メモリ・バンク / メモリバンク | memory bank | | | |

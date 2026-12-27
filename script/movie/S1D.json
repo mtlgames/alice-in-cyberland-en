@@ -1,11 +1,11 @@
 {"entries": [
-{"id": "S1D.01", "speaker": "麗奈", "box": "movie", "jp": "踏ん張れ！", "en": "Hang in there!", "start": 0.6, "end": 2.0},
-{"id": "S1D.02", "speaker": "樹莉", "box": "movie", "jp": "もうダメぇ！", "en": "I caaan't!", "start": 2.2, "end": 3.9},
-{"id": "S1D.03", "speaker": "麗奈", "box": "movie", "jp": "甘えてんじゃないの！", "en": "Quit your whining!", "start": 4.0, "end": 5.6},
-{"id": "S1D.04", "speaker": "樹莉", "box": "movie", "jp": "違うぅ！　ゲージ見てぇ！", "en": "It's not thaaat! Look at the gauge!", "start": 5.7, "end": 8.3},
-{"id": "S1D.05", "speaker": "麗奈", "box": "movie", "jp": "ん……？　やばっ！", "en": "Hm...? Oh, crap!", "start": 8.4, "end": 10.6},
-{"id": "S1D.06", "speaker": "麗奈", "box": "movie", "jp": "ありす！", "en": "Alice!", "start": 13.2, "end": 14.8},
-{"id": "S1D.07", "speaker": "ありす", "box": "movie", "jp": "樹莉！　押さえて！", "en": "Juri! Hold him down!", "start": 17.5, "end": 19.2},
-{"id": "S1D.08", "speaker": "樹莉", "box": "movie", "jp": "あ、危ないよーっ！", "en": "W-Watch iiit!", "start": 19.3, "end": 22.0},
-{"id": "S1D.09", "speaker": "ありす", "box": "movie", "jp": "おとなしくしなさーい！", "en": "Hold stiiill!", "start": 23.7, "end": 26.0}
+{"id": "S1D.01", "speaker": "麗奈", "box": "movie", "jp": "踏ん張れ！", "en": "Hang in there!", "start": 0.4, "end": 2.3},
+{"id": "S1D.02", "speaker": "樹莉", "box": "movie", "jp": "もうダメぇ！", "en": "I caaan't!", "start": 2.6, "end": 4.5},
+{"id": "S1D.03", "speaker": "麗奈", "box": "movie", "jp": "甘えてんじゃないの！", "en": "Quit your whining!", "start": 4.6, "end": 5.8},
+{"id": "S1D.04", "speaker": "樹莉", "box": "movie", "jp": "違うぅ！　ゲージ見てぇ！", "en": "It's not thaaat! Look at the gauge!", "start": 5.8, "end": 8.6},
+{"id": "S1D.05", "speaker": "麗奈", "box": "movie", "jp": "ん……？　やばっ！", "en": "Hm...? Oh, crap!", "start": 8.7, "end": 10.8},
+{"id": "S1D.06", "speaker": "麗奈", "box": "movie", "jp": "ありす！", "en": "Alice!", "start": 14.0, "end": 15.0},
+{"id": "S1D.07", "speaker": "ありす", "box": "movie", "jp": "樹莉！　押さえて！", "en": "Juri! Hold him down!", "start": 18.0, "end": 19.5},
+{"id": "S1D.08", "speaker": "樹莉", "box": "movie", "jp": "あ、危ないよーっ！", "en": "W-Watch iiit!", "start": 20.1, "end": 23.7},
+{"id": "S1D.09", "speaker": "ありす", "box": "movie", "jp": "おとなしくしなさーい！", "en": "Hold stiiill!", "start": 24.2, "end": 26.0}
 ]}

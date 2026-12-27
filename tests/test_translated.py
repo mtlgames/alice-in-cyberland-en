@@ -6,11 +6,13 @@ import sys
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import batches
 import branches
+import draw
 import gfx
 import survey
 import translated
@@ -86,6 +88,47 @@ def test_branches():
     gg = b"\x42\x02\x00" + bytes((0xA0, 1, 1, 0)) + b"\x0b\x00\x13\x00" + show(2) + b"\x32\x18\x00" + show(3) + show(4)
     ids = [f"01A0000{n}" for n in range(1, 5)]
     assert branches.branches(gg, ids) == [(ids[0], [[ids[1]], [ids[2]]], ids[3])]
+    swapped = gg[:7] + b"\x13\x00\x0b\x00" + gg[11:]  # P3S070A: answer 1's lines stored after answer 2's
+    assert branches.branches(swapped, ids) == [(ids[0], [[ids[2]], [ids[1]]], ids[3])]
+
+
+def test_displayed_choice():
+    """P5S151A.GG asks with the key of the line spoken just before the options"""
+    lines = {"1": "a", "2": "What's that?", "3": "1x[c16]2y", "4": "1z[c16]2w"}
+    assert branches.displayed("2", lines) == branches.displayed("3", lines) == "3"
+
+
+def test_subtitle_timing():
+    def bad(seconds, en):
+        return batches.subtitle_problems({"start": 1.0, "end": 1.0 + seconds}, en)
+    assert not bad(1.0, "Juri!") and not bad(2.0, "x" * 30)
+    assert bad(0.9, "Juri!") and bad(2.0, "x" * 31) and bad(9.0, "x " * 50)
+
+
+def test_retime(repo):
+    root, _ = repo
+    path, times = root / "script/movie/BANKB.json", root / "times.tsv"
+    before = path.read_bytes()
+    for wrong in ("BANKB.01\t5.0\t9.0\n", "BANKB.01\t3.0\t2.0\n", "NOPE.01\t1.0\t2.0\n"):
+        times.write_text(wrong, "utf-8")
+        assert batches.retime(times) == 1 and path.read_bytes() == before
+    times.write_text("BANKB.01\t1.5\t3.0\n", "utf-8")
+    assert batches.retime(times) == 0
+    first = json.loads(path.read_text("utf-8"))["entries"][0]
+    assert (first["start"], first["end"], first["en"]) == (1.5, 3.0, "Gauge check!")
+
+
+def test_reviewers_see_what_is_uncertain():
+    assert batches.heard({"speaker": "ありす"}) == ("ありす", "")
+    assert batches.heard({"speaker": "ありす", "doubt": "speaker: a shout"}) == ("ありす?", "   [not certain: speaker: a shout]\n")
+    assert batches.heard({"speaker": "ありす", "doubt": "word: x"})[0] == "ありす"
+
+
+def test_stray_pixels_are_counted():
+    old, new = Image.new("RGB", (8, 8)), Image.new("RGB", (8, 8))
+    for x in (1, 2, 6):
+        new.putpixel((x, 3), (255, 0, 0))
+    assert draw.stray(new, old, [(1, 3, 2, 1)]) == 1 and draw.stray(new, old, [(1, 3, 6, 1)]) == 0
 
 
 def test_list_names_exist():

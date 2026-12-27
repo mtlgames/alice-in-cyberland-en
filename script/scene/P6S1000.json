@@ -1,5 +1,5 @@
 {"entries": [
-{"id": "P6S1000.06A10040", "speaker": "ありす", "box": "dialog", "jp": "なんなの！？　あれは！！", "en": "What the heck IS that thing!?", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]なんな[d:1]の[d:6]！？[d:3]　あれ[d:1]は[d:6]！！[d:3][nil][cmd:0]"},
+{"id": "P6S1000.06A10040", "speaker": "ありす", "box": "dialog", "jp": "なんなの！？　あれは！！", "en": "What IS that thing!?", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]なんな[d:1]の[d:6]！？[d:3]　あれ[d:1]は[d:6]！！[d:3][nil][cmd:0]"},
 {"id": "P6S1000.06A10050", "speaker": "麗奈", "box": "dialog", "jp": "どうする！？　ありす！", "en": "What do we do, Alice!?", "src": "[a:15,0][d:0][c:7]【麗　奈】　[d:3]どうす[d:1]る[d:6]！？[d:3]　あり[d:1]す[d:6]！[d:3][nil][cmd:0]"},
 {"id": "P6S1000.06A10060", "speaker": "ありす", "box": "dialog", "jp": "行くしか………ない！！", "en": "We have to... go in!!", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]行くしか………な[d:1]い[d:6]！！[d:3][nil][cmd:0]"}
 ]}

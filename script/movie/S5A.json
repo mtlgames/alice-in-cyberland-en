@@ -1,7 +1,7 @@
 {"entries": [
-{"id": "S5A.01", "speaker": "ありす", "box": "movie", "jp": "誰かが、私たちを呼んでる。", "en": "Someone is calling us.", "start": 1.0, "end": 3.4},
-{"id": "S5A.02", "speaker": "麗奈", "box": "movie", "jp": "罠じゃない？", "en": "Isn't it a trap?", "start": 3.6, "end": 4.9},
-{"id": "S5A.03", "speaker": "ありす", "box": "movie", "jp": "かもしれない。", "en": "Maybe.", "start": 5.0, "end": 6.8},
-{"id": "S5A.04", "speaker": "ありす", "box": "movie", "jp": "でも、行かなきゃいけない気がするの。", "en": "But I feel like I have to go.", "start": 7.4, "end": 9.7},
-{"id": "S5A.05", "speaker": "樹莉", "box": "movie", "jp": "ま、行ってみよう！　とりあえずさ！", "en": "Well, let's just go and seeee!", "start": 9.8, "end": 13.0}
+{"id": "S5A.01", "speaker": "ありす", "box": "movie", "jp": "誰かが、私たちを呼んでる。", "en": "Someone is calling us.", "start": 1.3, "end": 3.1},
+{"id": "S5A.02", "speaker": "麗奈", "box": "movie", "jp": "罠じゃない？", "en": "Isn't it a trap?", "start": 3.9, "end": 5.0},
+{"id": "S5A.03", "speaker": "ありす", "box": "movie", "jp": "かもしれない。", "en": "Maybe.", "start": 5.3, "end": 6.3},
+{"id": "S5A.04", "speaker": "ありす", "box": "movie", "jp": "でも、行かなきゃいけない気がするの。", "en": "But I feel like I have to go.", "start": 7.8, "end": 9.8},
+{"id": "S5A.05", "speaker": "樹莉", "box": "movie", "jp": "ま、行ってみよう！　とりあえずさ！", "en": "Well, let's just go and seeee!", "start": 10.1, "end": 12.9}
 ]}

@@ -1,13 +1,13 @@
 {"entries": [
-{"id": "S1B.01", "speaker": "麗奈", "box": "movie", "jp": "樹莉！", "en": "Juri!", "start": 4.6, "end": 6.2},
-{"id": "S1B.02", "speaker": "麗奈", "box": "movie", "jp": "あ、ありす、どうしよう！？", "en": "A-Alice, what do we do!?", "start": 6.8, "end": 8.6},
-{"id": "S1B.03", "speaker": "ありす", "box": "movie", "jp": "落ち着いて！", "en": "Calm down!", "start": 8.7, "end": 10.0},
-{"id": "S1B.04", "speaker": "麗奈", "box": "movie", "jp": "このクソペットがーっ！！", "en": "You damn pet!!", "start": 12.6, "end": 15.0},
-{"id": "S1B.05", "speaker": "麗奈", "box": "movie", "jp": "えっ？", "en": "Huh?", "start": 19.3, "end": 20.4},
-{"id": "S1B.06", "speaker": "樹莉", "box": "movie", "jp": "うわぁぁん、でかくなっちゃったんだよぉ！", "en": "Waaah! I got all BIIIG!", "start": 22.0, "end": 25.3},
-{"id": "S1B.07", "speaker": "麗奈", "box": "movie", "jp": "泣くな！　チャンスじゃん！", "en": "Quit bawling! This is our shot!", "start": 25.4, "end": 27.1},
-{"id": "S1B.08", "speaker": "麗奈", "box": "movie", "jp": "あんたがそんな目にあったのも、全部あのバカのおかげなんだよ！", "en": "It's all that moron's fault you ended up like this!", "start": 27.1, "end": 30.7},
-{"id": "S1B.09", "speaker": "樹莉", "box": "movie", "jp": "そうだよね、そうなんだよね。", "en": "You're right. You're so right.", "start": 30.8, "end": 32.7},
-{"id": "S1B.10", "speaker": "樹莉", "box": "movie", "jp": "よーし！", "en": "All riiight!!", "start": 32.7, "end": 33.7},
-{"id": "S1B.11", "speaker": "麗奈", "box": "movie", "jp": "投げるなよーっ！", "en": "Don't throw meee!", "start": 33.7, "end": 35.3}
+{"id": "S1B.01", "speaker": "麗奈", "box": "movie", "jp": "樹莉！", "en": "Juri!", "start": 5.0, "end": 6.4},
+{"id": "S1B.02", "speaker": "麗奈", "box": "movie", "jp": "あ、ありす、どうしよう！？", "en": "A-Alice, what do we do!?", "start": 7.1, "end": 8.7},
+{"id": "S1B.03", "speaker": "ありす", "box": "movie", "jp": "落ち着いて！", "en": "Calm down!", "start": 8.7, "end": 9.7},
+{"id": "S1B.04", "speaker": "麗奈", "box": "movie", "jp": "このクソペットがーっ！！", "en": "You damn fleabag!!", "start": 13.0, "end": 15.6},
+{"id": "S1B.05", "speaker": "麗奈", "box": "movie", "jp": "えっ？", "en": "Huh?", "start": 19.6, "end": 20.6},
+{"id": "S1B.06", "speaker": "樹莉", "box": "movie", "jp": "うわぁぁん、でかくなっちゃったんだよぉ！", "en": "Waaah! I got all BIIIG!", "start": 22.2, "end": 25.5},
+{"id": "S1B.07", "speaker": "麗奈", "box": "movie", "jp": "泣くな！　チャンスじゃん！", "en": "Quit bawling! It's our shot!", "start": 25.5, "end": 27.4},
+{"id": "S1B.08", "speaker": "麗奈", "box": "movie", "jp": "あんたがそんな目にあったのも、全部あのバカのおかげなんだよ！", "en": "It's all that moron's fault you ended up like this!", "start": 27.4, "end": 30.8},
+{"id": "S1B.09", "speaker": "樹莉", "box": "movie", "jp": "そうだよね、そうなんだよね。", "en": "You're right. You're so right.", "start": 30.9, "end": 32.9},
+{"id": "S1B.10", "speaker": "樹莉", "box": "movie", "jp": "よーし！", "en": "All riiight!!", "start": 32.9, "end": 33.9},
+{"id": "S1B.11", "speaker": "麗奈", "box": "movie", "jp": "投げるなよーっ！", "en": "Don't throw meee!", "start": 33.9, "end": 35.3}
 ]}

@@ -9,3 +9,6 @@
 - references/emulator-qa.md (Debug tool): swapping the first movie for an ending verifies the roll, but continuing the
   substituted op past its return paused PCSX at PC 8002804C on both original and marker discs. End this warp after
   the last credit (15,800 frames). Test the real return path through the story.
+- references/translation.md (Voiced FMV): faster-whisper's cue times ran 0.5 s early on 97 checked lines and it invented a
+  "thank you" over music. Check each line with a second model family (anime-whisper, and a CTC model such as reazon wav2vec2):
+  compare rival readings by likelihood, and take the times from CTC forced alignment.

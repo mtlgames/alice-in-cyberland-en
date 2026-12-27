@@ -4,7 +4,7 @@
 {"id": "P1S040A.01A04005", "speaker": "河上", "box": "dialog", "jp": "ていっ！！", "en": "Hyah!!", "src": "[a:15,0][d:0][c:7]【河　上】　[d:3]てい[d:1]っ[d:6]！！[d:3][nil][cmd:0]"},
 {"id": "P1S040A.01A04007", "speaker": "女子３", "box": "dialog", "jp": "～～～！！", "en": "Eeeeeek!!", "src": "[a:15,0][d:0][c:7]【女子３】　[d:3]～～[d:1]～[d:6]！！[d:3][nil][cmd:0]"},
 {"id": "P1S040A.01A04009", "speaker": "女子４", "box": "dialog", "jp": "やったぁ！！", "en": "He did it!!", "src": "[a:15,0][d:0][c:7]【女子４】　[d:3]やった[d:1]ぁ[d:6]！！[d:3][nil][cmd:0]"},
-{"id": "P1S040A.01A04010", "speaker": "ありす", "box": "dialog", "jp": "………すごい人気だね。", "en": "...Wow, he's really popular.", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]………すごい人気だ[d:1]ね[d:6]。[d:3][nil][cmd:0]"},
+{"id": "P1S040A.01A04010", "speaker": "ありす", "box": "dialog", "jp": "………すごい人気だね。", "en": "...Wow, they're really popular.", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]………すごい人気だ[d:1]ね[d:6]。[d:3][nil][cmd:0]"},
 {"id": "P1S040A.01A04020", "speaker": "樹莉", "box": "dialog", "jp": "カッコいい～！", "en": "They're so cooool!", "src": "[a:15,0][d:0][c:7]【樹　莉】　[d:3]カッコいい[d:1]～[d:6]！[d:3][nil][cmd:0]"},
 {"id": "P1S040A.01A04030", "speaker": "舞", "box": "dialog", "jp": "でしょでしょ！　とくに河上[n]先輩！！", "en": "Aren't they? Aren't they!? Especially Kawakami-senpai!!", "src": "[a:15,0][d:0][c:7]【　舞　】　[d:3]でしょでし[d:1]ょ[d:6]！[d:3]　とくに河[a:-195,19]上[a:15,0]先[d:1]輩[d:6]！！[d:3][nil][cmd:0]"},
 {"id": "P1S040A.01A04040", "speaker": "麗奈", "box": "dialog", "jp": "なんだかなー。", "en": "I don't get it.", "src": "[a:15,0][d:0][c:7]【麗　奈】　[d:3]なんだかな[d:1]ー[d:6]。[d:3][nil][cmd:0]"},

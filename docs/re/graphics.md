@@ -57,6 +57,10 @@ downscaled sheets: faint or tiny text could be missed.
   originals to `work/gfx/orig/`, `tools/draw.py` the English ones to `work/gfx/en/` (4 s for all 40; needs OpenCV). Both
   folders stay out of git: they hold the game's art.
 - Indexed pictures use only colours of the original, so an importer can look each pixel up in the picture's own CLUT.
+- `gfx/bounds.tsv` holds the regions each redraw may change. All 44 were looked at beside the original with the changed pixels
+  marked, 2026-12-28: lettering and clean-up only. `tools/draw.py check` fails on a pixel outside them or a stale picture.
+- `KARA_SPR.TIM`: the game draws the whole sheet uncropped, so "ONLINE KARAOKE" may start 9 px left of the Japanese (seen in
+  the karaoke scene on a test disc with only this picture swapped).
 - Movie captions: `draw.movie_caption(name, frame)` on every frame from first to last in `draw.MOVIES`. Outside that
   range it can take bright scenery for a caption.
 - `CON0000.TIM`: each label stays in the cells of the Japanese one. The code that cuts them was not found; no uv table turned

@@ -2,7 +2,8 @@
 
     python -X utf8 tools/gfx.py export     originals (needed first)
     python -X utf8 tools/draw.py [NAME..]  draw all, or the named ones
-    python -X utf8 tools/draw.py check     every "redraw" row has a picture, and indexed ones use only original colours
+    python -X utf8 tools/draw.py check     every "redraw" row has a picture, the one this code draws, changed only inside
+                                           gfx/bounds.tsv; indexed ones use only original colours
 
 Indexed pictures are drawn in the original's own colours, so the importer can map them back to palette indices.
 Movie captions are functions of one frame (movie_caption), run on every frame from first to last by the encoder.
@@ -734,18 +735,49 @@ def draw(name):
     return im
 
 
-def draw_all(names):
+def draw_all(names, save=True):
+    """Draw them; save=False only compares with the saved ones, so an old picture can't pass for the current code's."""
     failed = []
     for name in names:
         try:
-            draw(name).save(EN / gfx.png(name))
+            im, path = draw(name), EN / gfx.png(name)
+            if save:
+                im.save(path)
+            elif path.exists() and Image.open(path).convert("RGB").tobytes() != im.convert("RGB").tobytes():
+                failed.append(f"{name}: saved picture differs from what draw.py draws now")
         except Exception as e:  # one bad picture must not hide the others
             failed.append(f"{name}: {type(e).__name__} {e}")
     return failed
 
 
+def run(names, save=True):
+    cards = [n for n in names if n.startswith("SBTI")]  # one job: they share card_art()
+    jobs = [cards] * bool(cards) + [[n] for n in names if n not in cards]
+    with ProcessPoolExecutor(4) as pool:
+        return [f for fs in pool.map(draw_all, jobs, [save] * len(jobs)) for f in fs]
+
+
+def redraws():
+    return [r["file"] for r in gfx.rows() if r["state"] == "redraw"]
+
+
+def bounds():
+    """gfx/bounds.tsv: {file: [(x, y, w, h)]}, the regions each redraw may change, looked at beside the original."""
+    rows = [line.split("\t") for line in (ROOT / "gfx/bounds.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+    return {f: [tuple(map(int, b.split(","))) for b in regions.split()] for f, _, regions in rows}
+
+
+def stray(en, orig, regions):
+    """How many pixels differ from the original outside the regions."""
+    changed = np.asarray(ImageChops.difference(en, orig)).any(axis=2)
+    for x, y, w, h in regions:
+        changed[y:y + h, x:x + w] = False
+    return int(changed.sum())
+
+
 def check():
-    bad = []
+    allowed, names = bounds(), redraws()
+    bad = [f"{f}: in gfx/bounds.tsv, not a redraw" for f in sorted(set(allowed) - set(names))] + run(names, save=False)
     for r in gfx.rows():
         if r["state"] == "movie":
             if r["file"] not in MOVIES:
@@ -758,6 +790,8 @@ def check():
             en, orig = (Image.open(q).convert("RGB") for q in (p, gfx.ORIG / p.name))
             if en.size != orig.size or not ImageChops.difference(en, orig).getbbox():
                 bad.append(f"{r['file']}: same picture or another size")
+            elif n := stray(en, orig, allowed.get(r["file"], [])):
+                bad.append(f"{r['file']}: {n} pixels changed outside gfx/bounds.tsv")
             if r["file"] in INDEXED and {c for _, c in en.getcolors(1 << 20)} - {c for _, c in orig.getcolors(1 << 20)}:
                 bad.append(f"{r['file']}: colours outside the original's")
         elif r["state"] != "keep" or r["text"] in ("", "-"):
@@ -770,10 +804,7 @@ if __name__ == "__main__":
     EN.mkdir(parents=True, exist_ok=True)
     if sys.argv[1:] == ["check"]:
         sys.exit(check())
-    names = sys.argv[1:] or [r["file"] for r in gfx.rows() if r["state"] == "redraw"]
-    cards = [n for n in names if n.startswith("SBTI")]  # one job: they share card_art()
-    jobs = [cards] * bool(cards) + [[n] for n in names if n not in cards]
-    with ProcessPoolExecutor(4) as pool:
-        failed = [f for fs in pool.map(draw_all, jobs) for f in fs]
+    names = sys.argv[1:] or redraws()
+    failed = run(names)
     print("\n".join(failed + [f"{len(names)} pictures, {len(failed)} failed"]))
     sys.exit(bool(failed))

@@ -1,5 +1,5 @@
 {"entries": [
-{"id": "P2S250A.02A24060", "speaker": "麗奈", "box": "dialog", "jp": "どうだ！　乙女の怒り、思い[n]知ったか！", "en": "How do you like that!? Feel the wrath of a maiden!", "src": "[a:15,0][d:0][c:7]【麗　奈】　[d:3]どう[d:1]だ[d:6]！[d:3]　乙女の怒[d:1]り[d:6]、[d:3]思[a:-195,19]い[a:15,0]知った[d:1]か[d:6]！[d:3][nil][cmd:0]"},
+{"id": "P2S250A.02A24060", "speaker": "麗奈", "box": "dialog", "jp": "どうだ！　乙女の怒り、思い[n]知ったか！", "en": "How do you like that!? Now you know the wrath of a maiden!", "src": "[a:15,0][d:0][c:7]【麗　奈】　[d:3]どう[d:1]だ[d:6]！[d:3]　乙女の怒[d:1]り[d:6]、[d:3]思[a:-195,19]い[a:15,0]知った[d:1]か[d:6]！[d:3][nil][cmd:0]"},
 {"id": "P2S250A.02A24070", "speaker": "ありす", "box": "dialog", "jp": "でも、破壊しちゃって、おじ[n]いさん悲しまないかな？", "en": "But won't the old man be sad that we destroyed the cat?", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]で[d:1]も[d:6]、[d:3]破壊しちゃっ[d:1]て[d:6]、[d:3]お[a:-195,19]じ[a:15,0]いさん悲しまないか[d:1]な[d:6]？[d:3][nil][cmd:0]"},
 {"id": "P2S250A.02A24080", "speaker": "麗奈", "box": "dialog", "jp": "こんなやつ、破壊されて当然！", "en": "That thing deserved to be destroyed!", "src": "[a:15,0][d:0][c:7]【麗　奈】　[d:3]こんなや[d:1]つ[d:6]、[d:3]破壊されて当[d:1]然[d:6]！[d:3][nil][cmd:0]"},
 {"id": "P2S250A.02A25010", "speaker": "レッド", "box": "dialog", "jp": "まあ、もう終わってしまった[n]の？", "en": "Oh my, is it over already?", "src": "[a:15,0][d:0][c:7]【レッド】　[d:3]ま[d:1]あ[d:6]、[d:3]もう終わってしまっ[a:-195,19]た[a:15,0][d:1]の[d:6]？[d:3][nil][cmd:0]"},

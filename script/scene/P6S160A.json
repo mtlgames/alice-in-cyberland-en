@@ -1,7 +1,7 @@
 {"entries": [
 {"id": "P6S160A.06A16010", "speaker": "ありす", "box": "dialog", "jp": "キャアアアアアアアアッ！！", "en": "KYAAAAAAAAAHH!!", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]キャアアアアアアアア[d:1]ッ[d:6]！！[d:3][nil][cmd:0]"},
 {"id": "P6S160A.06A16020", "speaker": "麗奈", "box": "dialog", "jp": "ありすっ！", "en": "Alice!", "src": "[a:15,0][d:0][c:7]【麗　奈】　[d:3]ありす[d:1]っ[d:6]！[d:3][nil][cmd:0]"},
-{"id": "P6S160A.06A16030", "speaker": "樹莉", "box": "dialog", "jp": "ルシア！　ありす、なにされ[n]てるの！？", "en": "Lucia! What's happening to Alice!?", "src": "[a:15,0][d:0][c:7]【樹　莉】　[d:3]ルシ[d:1]ア[d:6]！[d:3]　あり[d:1]す[d:6]、[d:3]なにさ[a:-195,19]れ[a:15,0]てる[d:1]の[d:6]！？[d:3][nil][cmd:0]"},
+{"id": "P6S160A.06A16030", "speaker": "樹莉", "box": "dialog", "jp": "ルシア！　ありす、なにされ[n]てるの！？", "en": "Lucia! What's it doing to Alice!?", "src": "[a:15,0][d:0][c:7]【樹　莉】　[d:3]ルシ[d:1]ア[d:6]！[d:3]　あり[d:1]す[d:6]、[d:3]なにさ[a:-195,19]れ[a:15,0]てる[d:1]の[d:6]！？[d:3][nil][cmd:0]"},
 {"id": "P6S160A.06A17010", "speaker": "ありす", "box": "dialog", "jp": "いやあああああああああっ！！", "en": "NOOOOOOOOOOOO!!", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]いやあああああああああ[d:1]っ[d:6]！！[d:3][nil][cmd:0]"},
 {"id": "P6S160A.06A18010", "speaker": "ルシア", "box": "dialog", "jp": "ありすがぶつけられているの[n]は情報です。", "en": "Alice is being bombarded with information.", "src": "[a:15,0][d:0][c:7]【ルシア】　[d:3]ありすがぶつけられている[a:-195,19]の[a:15,0]は情報で[d:1]す[d:6]。[d:3][nil][cmd:0]"},
 {"id": "P6S160A.06A18020", "speaker": "麗奈", "box": "dialog", "jp": "情報！？　なんの！？", "en": "Information!? What kind!?", "src": "[a:15,0][d:0][c:7]【麗　奈】　[d:3]情[d:1]報[d:6]！？[d:3]　なん[d:1]の[d:6]！？[d:3][nil][cmd:0]"},

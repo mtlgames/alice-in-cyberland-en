@@ -4,7 +4,9 @@ Known source quirks, not errors: the extracted Japanese shows ざ for ぎ, 工 f
 [scroll] and [clear] are Japanese line breaks the English drops. Choice results and the town visits (`PDS*`) are alternatives,
 so neighbouring lines need not follow each other: `-- ` lines say where the answers of a choice part and meet. An option
 holds 39 characters. The speaker field of P1S190A.01A19010 holds its first sentence (the game's own data), and PDS411B's ビケちゃん
-is a writer's slip for Wocky, fixed on purpose. Ids with a movie's name (`S6A.05`) are subtitles for speech transcribed by ear, two lines of 40.
+is a writer's slip for Wocky, fixed on purpose. Ids with a movie's name (`S6A.05`) are subtitles, two lines of 40 and at most 15
+characters a second, for speech transcribed by speech models, not by a listener. `[not certain: ...]` under a line and `?` after
+its speaker say what is open: judge whether the reading fits the scene, and say so if another one fits better.
 
 You read one chapter of a JP->English fan translation straight through, in story order, the way a player
 meets it, judging what per-batch review (single lines, +-2 context) can't see.
