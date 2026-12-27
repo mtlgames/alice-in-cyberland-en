@@ -44,10 +44,12 @@ def fill(s, limit):
     raise ValueError((limit, s, left))
 
 
-def dialog(name, lines):
-    """First-line label and body use independent origins. Advances apply AFTER drawing."""
+def dialog(name, lines, typed=False):
+    """First-line label and body use independent origins. Advances apply AFTER drawing.
+    typed: the original's typing delays (3 to start, 1 a glyph, 6 on the stop that ends a sentence)."""
     origin = body_start(name)
     out, prev = [scb.Tok(False, 0, 9, 0, 7)], 9
+    delay, body = 0, 0
     for i, line in enumerate(lines):
         label = name if not i else ""
         x = 9 if label else origin
@@ -57,13 +59,21 @@ def dialog(name, lines):
                 step = origin - x
             end = j == len(label + line)-1
             adv = ((19 << 10) | ((origin - x) & 1023)) if end and i+1 < len(lines) else step
-            out.append(scb.Tok(False, ord(c)-32, adv if adv != prev else None))
+            wait = delay
+            if typed and j >= len(label):
+                stop = c in ".!?" and line[j-len(label)+1:j-len(label)+2] in ("", " ", '"')
+                wait = 6 if stop else 3 if not body else 1
+                body += 1
+            out.append(scb.Tok(False, ord(c)-32, adv if adv != prev else None, wait if wait != delay else None))
+            delay = wait
             x += step
             prev = adv
         if i >= 2 and i+1 < len(lines):
             if i % 3 == 2:
                 out.append(scb.Tok(True, 1))
             out.append(scb.Tok(True, 2))
+    if typed:
+        out.append(scb.Tok(False, scb.NONE, delay=3))
     return scb.encode(out + [scb.Tok(True, 0)])
 
 
@@ -104,35 +114,46 @@ def system(e):
     return s, full(s)
 
 
-def hfont(blob, chunks, rows):
-    """Rebuild a self-contained hFNT. Preserve the original chunk boundaries outside it."""
+def hfont(blob, chunks, rows, cells=None):
+    """Rebuild a self-contained hFNT. Preserve the original chunk boundaries outside it.
+    "[n]" in a row starts another cSTR record; cells: font cells the (patched) staging buffer holds."""
     old = chunks[b"cSTR"]
     bit = chunks[b"cBIT"]
     height = struct.unpack_from("<H", bit, 14)[0]
     pairs, words = {}, []
+    count = struct.unpack_from("<I", old, 8)[0]
     for e, s in rows:
         if s is None:
             words.extend(extract.cstr_encode(e["src"], ""))
         else:
-            for i in range(0, len(s), 2):
-                pair = s[i:i+2].ljust(2)
-                words.append(pairs.setdefault(pair, len(pairs)+1))
+            for n, part in enumerate(s.split("[n]")):
+                if n:
+                    words.append(0)
+                    count += 1
+                for i in range(0, len(part), 2):
+                    pair = part[i:i+2].ljust(2)
+                    words.append(pairs.setdefault(pair, len(pairs)+1))
         words.extend(extract.cstr_encode(e["sep"], ""))
     data = pac.pad(struct.pack(f"<{len(words)}H", *words))
-    count = struct.unpack_from("<I", old, 8)[0]
     if count*4 + len(data) > (0x1800 if height == 11 else 0x1000):
         raise ValueError("cSTR pointer table + strings exceed the overlay allocation")
-    if len(pairs) > (16*(512//11) if height == 11 else 16*(128//13)):
-        raise ValueError("cBIT exceeds font staging buffer")
-    strings = b"cSTR"+struct.pack("<I", len(data)+12)+old[8:12]+data
+    if len(pairs) > (cells or (16*(512//11) if height == 11 else 16*(128//13))):
+        raise ValueError(f"cBIT: {len(pairs)} cells exceed the font staging buffer")
+    strings = b"cSTR"+struct.pack("<II", len(data)+12, count)+data
     font = pac.pad(b"".join(lettering.pair(p, height) for p in pairs))
     bitmap = b"cBIT"+struct.pack("<II", len(font)+20, len(pairs))+bit[12:20]+font
     start = blob.index(old)-8
     size = struct.unpack_from("<I", blob, start+4)[0]
     new = b"hFNT"+struct.pack("<I", 8+len(strings)+len(bitmap))+strings+bitmap
-    if len(new) > size:
+    if len(new) <= size:
+        return blob[:start]+new.ljust(size, b"\0")+blob[start+size:]
+    if cells is None:
         raise ValueError(f"hFNT {len(new)} > {size}")
-    return blob[:start]+new.ljust(size, b"\0")+blob[start+size:]
+    # karaoke: hFNT ends the first archive and the sound bank follows, so move the later top-level offsets
+    new = pac.pad(new)
+    head = list(struct.unpack_from("<I", blob)) + list(struct.unpack_from(f"<{struct.unpack_from('<I', blob)[0]}I", blob, 4))
+    head[1:] = [o + len(new) - size if o > start else o for o in head[1:]]
+    return struct.pack(f"<{len(head)}I", *head) + blob[4*len(head):start] + new + blob[start+size:]
 
 
 class Markers:
@@ -275,7 +296,7 @@ def main():
     ap.add_argument("action", choices=("build", "check"))
     args = ap.parse_args()
     m = Markers()
-    build.build(DISC, patch_file=m.patch)
+    build.build(DISC, patch_file=m.patch, work="markers")
     m.validate()
     m.export()
     print(len(m.rows), "marker fields")

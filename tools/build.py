@@ -72,10 +72,10 @@ def layout(work, replaced):
     return path
 
 
-def build(out, identity=False, patch_file=None):
+def build(out, identity=False, patch_file=None, work="build"):
     check_rom.check()
     unpack()
-    work = ROOT / "work" / ("identity" if identity else "markers" if patch_file else "build")
+    work = ROOT / "work" / ("identity" if identity else work)
     work.mkdir(parents=True, exist_ok=True)
     out = Path(out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -98,7 +98,8 @@ def main():
     ap.add_argument("--out", help="default build/alice_en.bin (work/identity/identity.bin with --identity)")
     args = ap.parse_args()
     out = args.out or ("work/identity/identity.bin" if args.identity else "build/alice_en.bin")
-    built = build(ROOT / out, args.identity)
+    import insert  # here: insert -> markers imports this module
+    built = build(ROOT / out, args.identity, None if args.identity else insert.patch)
     print(built)
     if args.identity:
         if sha1(built) != sha1(ROOT / ROM):

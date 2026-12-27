@@ -29,11 +29,11 @@ JOBS = [
 ]
 
 
-def boot(job):
+def boot(job, cue="build/markers.cue", out=OUT):
     folder, scene, frames, args = job
-    dest = OUT / folder
+    dest = out / folder
     options = ["--debugger", "--script", "tools/debug/warp.lua", "--var", f"SCENE='{scene}'"] if scene else []
-    subprocess.run([sys.executable, "-X", "utf8", "tools/skill.py", "emu.py", "build/markers.cue",
+    subprocess.run([sys.executable, "-X", "utf8", "tools/skill.py", "emu.py", cue,
                     "--out", str(dest), "--frames", str(frames), "--smoke", *options, *args], cwd=ROOT, check=True)
 
 
@@ -95,3 +95,8 @@ def tour(rows):
     with ThreadPoolExecutor(max_workers=4) as workers:
         list(workers.map(boot, JOBS))
     verify(rows)
+
+
+if __name__ == "__main__":  # the same routes on the English disc, for looking at: work/qa/en/
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        list(workers.map(lambda job: boot(job, "build/alice_en.cue", ROOT / "work/qa/en"), JOBS))
