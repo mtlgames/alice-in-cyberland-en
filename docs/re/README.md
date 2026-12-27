@@ -12,4 +12,5 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| `text.md` | ALICE.PAC, overlays, scene script encoding, commands, font | scene text verified; menus, battle and other overlays open |
+| `game.md` | Cast, terms, structure, credits from the web | sourced, spellings marked |
