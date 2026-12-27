@@ -1,5 +1,6 @@
-# Gotchas for the skill (one line each: reference file, then the fact)
+# Skill gotchas
 
-- setup.md: `fetch_emu.py` takes one target per call; `fetch_emu.py pcsx psx-bios ...` fails with "unrecognized arguments", though SKILL.md Step 0 reads as if several work.
-- platform-ps1.md: a scene file can keep the writers' Shift-JIS lines (`// speaker:text`) beside a script coded as glyph numbers; aligning the two names most of the glyph table without OCR.
-- platform-ps1.md: to find an overlay's load base, match the gaps between its out-of-EXE `jal` targets with the gaps between its function prologues; counting string references alone gave several tied wrong answers.
+- references/emulator-qa.md (Debug tool): `scene_states.py` proves a scene with one flag byte; when a scene's identity is a
+  string, compare it in warp.lua and give the TSV a dummy `0=0`.
+- references/platform-ps1.md: PCSX-Redux exec breakpoints can rewrite registers (`PCSX.getRegisters().GPR.n.v0 = x`), so a
+  warp can swap a script interpreter's handler at its dispatch `jalr` with no ROM patch.

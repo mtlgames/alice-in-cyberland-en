@@ -7,6 +7,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 tools/build.py` -> `build/alice_en.bin` + `.cue` (written in phase 3; checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/alice_en.cue --out work/qa/smoke --frames 2400 --smoke`
+- Warp:     `python -X utf8 tools/skill.py emu.py <cue> --out work/qa/warp --debugger --script tools/debug/warp.lua --var "SCENE='P1S020A'" --frames 1500 --sheet` (names: `tools/debug/scenes.tsv`; add `--script tools/debug/viewer.lua --var START=0 --mash 60 --mash-key circle` to show that pack's strings)
+- Scenes:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom <cue> --warp tools/debug/warp.lua --out work/states --jobs 8 --frames 1800 --debugger`
 - Release:  `python -X utf8 tools/release.py` (written in phase 9; patch + verify; never publish without the user)
 - Fresh clone: `git config core.hooksPath tools/hooks`; `python tools/skill.py fetch_emu.py <pcsx|psx-bios|mkpsxiso|armips|xdelta3>`, one target per call
 
