@@ -1,0 +1,16 @@
+# group	wrap	line_max	shot	note
+dialog	px	196	work/qa/markers/P1S020A/f001320.png	3 rows, 18 px pitch. x97..292. With a wide speaker, subtract the excess over 75 px.
+speaker	px	108	work/qa/markers/P1S200A/final.png	x16. Inline name, gap of at least 6 px. Long label moves body to x130.
+unnamed	px	277	work/qa/markers/P2S020A/final.png	x16..292, one line above the wait arrow.
+choice	px	273	work/qa/markers/P1S020A/f002400.png	39 cells including number at x17. Two or three rows. Break only at c16.
+choice32	px	278	work/qa/markers/choice32/final.png	39 cells including number. Add 5 px for c32 after number.
+card	none	32	work/qa/markers/load/final.png	16 full-width BIOS cells, x40..295, one line including centring spaces.
+bgm	px	160	work/qa/markers/sound/f002200.png	10 full-width cells visible after 4-cell label. Scrolls one cell at a time. Storage cap 35 cells or smaller slot.
+sys.056	px	64	work/qa/markers/sound/f002200.png	4 full-width cells then 10-cell %s window, two LF.
+sys.057	px	128	work/qa/markers/sound/f002200.png	8 full-width cells then %2d and LF.
+sys.058	px	128	work/qa/markers/sound/f002200.png	8 full-width cells then %2d and two LF.
+sys.059	px	64	work/qa/markers/sound/f002200.png	4 full-width cells next to cursor.
+savetitle	px	256	work/qa/markers/titles/f002040.png	Card renderer preview of metadata, 16 full-width cells. sys.060 has only 14. No natural in-game box.
+song	px	280	work/qa/markers/karaoke/f002700.png	x20..299. 20 paired cells, one line per cue. First two NUL records are title and credit metadata.
+staff	px	144	work/qa/markers/ending/f004000.png	12 paired cells per row. Left, right and centred layouts share one cap.
+staff_heading	px	144	work/qa/markers/ending/f010750.png	12 pairs, including FF5B framed and FF5F underlined headings. Four extra pixels of trim per side.

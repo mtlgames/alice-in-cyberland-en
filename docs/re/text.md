@@ -1,5 +1,8 @@
 # Archive and scene text
 
+These are the original format notes. See [the marker build](markers.md) for the tested English font, the separate
+choice reader, click-through and scrolling behaviour, overlay formats and size limits.
+
 ## ALICE.PAC - verified (all 1,601 files unpack; offsets chain)
 Directory of 20-byte records `{char name[12], u32 offset, u32 size}`, ended by an empty record; the first offset is the
 directory size. Scene packs (`P*.PAC`, `PC*.PAC`, `PD*.PAC`), `MENU.PAC` and `KARAPRI.PAC` use the same format.
@@ -32,8 +35,8 @@ Commands (jump table 0x8008B930): 0 end; 1 scroll the box up by 0x12 px; 2 clear
 0x80098C7C dispatch, not read yet. In the data the low 12 bits seen are 0, 1, 2, 16 and 32 (0x10 and 0x20 are above the
 table, so they look like no-ops there: **guess**, probably read by the event code, e.g. choice markers).
 
-The advance is per glyph and set by the script: proportional English needs only narrow glyphs and advance words, no
-renderer patch (**guess** until the phase-5 spike shows it).
+The advance is per glyph and set by the script. Proportional dialogue works with only narrow glyphs and advance words
+(verified by the phase 5 tour). Choices use a different reader that ignores advance words.
 
 ### Font ALICE13.FNT - verified
 903 glyphs x 26 bytes (13 rows of u16 little-endian, bit 15 = left pixel, 13 px wide), identical in all 131 packs. Every glyph is
@@ -46,8 +49,8 @@ their `.DAT` copy in length (only writer spelling differences remain) and each o
 
 ## Free space
 - Scene text: English needs about 100 glyphs, so each pack's `ALICE13.FNT` shrinks by ~20 KB; ALICE.PAC offsets are u32.
-  Rebuilt packs stay under the originals' size (largest 50,164 bytes, largest `.SCB` 6,771), so no load buffer grows
-  (**guess** until the phase-5 build boots). Keep `.SCB` offsets under 0x8000.
+  Marker packs stay under the originals' size (original maximum 50,164 bytes, largest original `.SCB` 6,771).
+  Keep `.SCB` offsets under 0x8000.
 - Overlays and EXE strings: fixed slots; measure per string when they are extracted (phase 4).
 
 ## Text outside the scene packs - verified (`tools/extract.py`, `tests/test_extract.py`)

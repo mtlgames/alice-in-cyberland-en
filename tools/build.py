@@ -72,15 +72,20 @@ def layout(work, replaced):
     return path
 
 
-def build(out, identity=False):
+def build(out, identity=False, patch_file=None):
     check_rom.check()
     unpack()
-    work = ROOT / "work" / ("identity" if identity else "build")
+    work = ROOT / "work" / ("identity" if identity else "markers" if patch_file else "build")
     work.mkdir(parents=True, exist_ok=True)
     out = Path(out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     archive = work / "ALICE.PAC"
-    archive.write_bytes(pac.pack(patch(pac.files((TREE / "ALICE.PAC").read_bytes()), identity)))
+    items = pac.files((TREE / "ALICE.PAC").read_bytes())
+    if patch_file is not None and not identity:
+        items = [(name, patch_file(name, blob)) for name, blob in items]
+    else:
+        items = patch(items, identity)
+    archive.write_bytes(pac.pack(items))
     xml = layout(work, {"ALICE.PAC": archive})
     subprocess.run([exe("mkpsxiso"), "-y", "-q", "-o", str(out), "-c", str(out.with_suffix(".cue")), str(xml)],
                    cwd=ROOT, check=True)

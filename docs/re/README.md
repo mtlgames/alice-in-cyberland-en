@@ -12,7 +12,8 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| `text.md` | ALICE.PAC, overlays, scene script encoding, commands, font, free space | scene text and glyph table verified; battle, karaoke, staff roll open |
+| `text.md` | ALICE.PAC, overlays, scene script encoding, commands, font, free space | original formats and glyph tables verified, battle kanji open |
+| `markers.md` | English renderers, control flow, measured budgets, cold-boot proof | verified in the phase 5 marker build |
 | `engine.md` | overlays, story script (SF_01A.GG), scene keys, text lookup | verified by the debug tool |
-| `graphics.md` | TIM, FA2/MBD, BS/STR, tpk formats; drawn-in Japanese survey | survey done except SPA/ANM and 15 bpp tpk |
+| `graphics.md` | TIM, FA2/MBD, BS/STR, tpk formats, drawn-in Japanese survey | ending and sprite samples seen in game |
 | `game.md` | Cast, terms, structure, credits from the web | sourced, spellings marked |

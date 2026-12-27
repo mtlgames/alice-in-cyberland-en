@@ -56,6 +56,7 @@ end
 SPECIAL.title_menu = title()
 SPECIAL.load = title("down", "circle")
 SPECIAL.config = title("down", "down", "circle")
+SPECIAL.sound = title("down", "down", "circle", "down", "down", "down", "down", "circle")
 
 local scene = SCENE ~= "" and SCENE or nil
 local op, overlay, args, route

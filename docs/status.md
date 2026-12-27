@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 5. Engine spike and marker build, not started (phase 4 extract passed 2026-12-28).
+- **Phase:** 6. Translate, not started. Phase 5 passed 2026-12-28.
 - **Done:**
   - Setup: emulator, BIOS, disc tools, hooks. The original disc boots, takes pad input and runs Lua headless. Keyboard input
     in the emulator's own window was not tried (unattended session).
@@ -16,14 +16,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Extract: `tools/extract.py` -> `script/` (2,227 entries: 1,868 scene, 62 overlay Shift-JIS, 120 karaoke lines, 177
     staff roll). `tests/test_extract.py` rebuilds every `.SCB` and `cSTR` byte for byte from each entry's `src`
     (`extract.scene_tokens`, `build_scb`, `cstr_encode` are the inserter's base).
-- **Next:** phase 5: font/VWF choice and marker build. Screenshot the "Not yet seen" items in `docs/re/graphics.md`.
-- **For phase 5:** advance words are per glyph (a row-down advance = line break, `[n]` in `jp`); delay words time the
-  typing to the voice (put English pauses at punctuation). Still unread: how overlays draw Shift-JIS, `KARAOKE.BIN` line
-  timing, staff-roll layout codes.
-- **For phase 6:** karaoke and staff-roll `jp` use glyph-shared kana/kanji (カ/力). `[scroll]`/`[clear]` page choices are
-  the inserter's to place; `[c16]`/`[c32]` must survive (choice separators/markers, **guess**).
+  - Engine spike and marker disc (`docs/re/markers.md`, `docs/boxes.tsv`). `python -X utf8 tools/markers.py check`
+    builds `build/markers.cue`, measures 15 groups, checks ink in PCSX screenshots and runs boxes.py. The normal
+    build still needs English insertion in phase 7. All generated shots are under `work/qa/markers/`.
+- **Next:** phase 6. Adapt batches.py, update the glossary and briefs, translate and review the script and the drawn
+  text survey (including `docs/re/graphics-stills.tsv`). Use codex for independent review per harness.
+- **For phase 6:** Skip layout-only sys.055 and staff.174. Keep [c16] between options and [c32] after the number
+  where present. All 42 [c16] entries are choices regardless of JSON box. Reflow dialogue, including [n], [scroll]
+  and [clear], in the inserter. Check P1S190A.01A19010's speaker split. Karaoke and staff names can share glyphs
+  (カ/力). The pair fonts and short system slots may need more engine work for full names. See the marker notes.
 - **For phase 8:** no save editor (no scene needed one); build one if stress saves turn out to need it. The viewer has
-  not been run over every pack; pass `START` until `VIEW_DONE`. No warp yet for a karaoke song playing. Confirm on battle
-  shots that the `MOJI00.TIM` kanji never appear.
-- **Open bugs:** none
+  not been run over every pack. Pass `START` until `VIEW_DONE`. Song and sound-test routes are in `tools/marker_tour.py`.
+  Confirm on battle shots that the `MOJI00.TIM` kanji never appear.
+- **Open bugs:** Debug ending warp pauses at PC 8002804C after the credits on both original and marker discs
+  (around 17,120 frames). Stop this warp at 15,800. Verify the natural return separately in phase 8.
 - **Waiting on the user:** nothing

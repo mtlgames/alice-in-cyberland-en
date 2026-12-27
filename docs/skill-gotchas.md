@@ -6,3 +6,6 @@
   Shift-JIS string padded with ideographic spaces (memory-card messages).
 - references/platform-ps1.md: PCSX-Redux exec breakpoints can rewrite registers (`PCSX.getRegisters().GPR.n.v0 = x`), so a
   warp can swap a script interpreter's handler at its dispatch `jalr` with no ROM patch.
+- references/emulator-qa.md (Debug tool): swapping the first movie for an ending verifies the roll, but continuing the
+  substituted op past its return paused PCSX at PC 8002804C on both original and marker discs. End this warp after
+  the last credit (15,800 frames). Test the real return path through the story.

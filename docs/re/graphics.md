@@ -43,10 +43,14 @@ Full list with timestamps: `graphics-stills.tsv` (58 rows; read from 256 px thum
 Other hits are English (NAVI, GLAMS, DELETED, DREAM, CAT, NO EVENT FILE) or illegible wall screens. The survey viewed
 downscaled sheets: faint or tiny text could be missed.
 
-## Not yet seen (close in phase 2 by screenshot, once the debug tool reaches them)
-- `ending.tpk#0` and `sroll.tpk` blocks 1-19 (15 bpp, decode black; `tools/tpk.py` skips them): ending and staff roll.
-- `sroll.tpk#0` (`hFNT`), last block of `alice/rena/juri.tpk#0` (decoder faults).
-- `.SPA` / `.ANM` (character sprites per the `.DAT` `SPA FILES` lists).
+## In-game follow-up (phase 5)
+- The ending and staff roll use full-screen illustrations and inset art. No extra Japanese lettering seen in the
+  sampled pictures. See `work/states/ending.png`, `work/qa/markers/ending/sheet*.png` and `work/qa/markers/last/sheet*.png`
+  (one-off 250-frame and 200-frame samples). The survey did not decode each 15 bpp block individually.
+- `sroll.tpk#0` and the last nested blocks of `alice/rena/juri.tpk#0` are hFNT, covered by the text build. The
+  marker tour shows all four in game. Their cBIT data is raw font rows. Skip them in image decoder sweeps.
+- Character sprites and portraits appear without embedded captions in the two P1S020A box layouts and the P1S200A
+  group shot. This samples SPA/ANM in the game, without a complete offline sprite decode.
 
 ## Left as is
 - `TITLE01.TIM`, `ELOGO.TIM`: logo with "ALICE in Cyberland" (D5).
