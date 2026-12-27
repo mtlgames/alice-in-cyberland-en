@@ -42,7 +42,19 @@ def test_scene_scripts_rebuild(files):
 
 def test_system_strings(files):
     entries = script("system.json")
-    assert len(entries) == 62
+    assert len(entries) == 63
+    # every pointer into the string area reaches an extracted string, or ASCII
+    at = {name: {e["at"][name] for e in entries} for name in extract.OVERLAYS}
+    for name in extract.OVERLAYS:
+        for pos in range(0, extract.SYSTEM_END, 4):
+            target = int.from_bytes(files[name][pos:pos + 4], "little") - extract.BASE
+            if 0 <= target < extract.SYSTEM_END and target not in at[name]:
+                assert files[name][target:files[name].index(b"\0", target)].isascii(), (name, hex(pos))
+    # and no run of kanji is left outside them (kana are checked below)
+    kanji = re.compile(rb"(?:[\x89-\x9f\xe0-\xea][\x40-\x7e\x80-\xfc]|\x88[\x9f-\xfc]){2,}")
+    for name in extract.OVERLAYS:
+        for m in kanji.finditer(files[name][:extract.SYSTEM_END]):
+            assert any(m.group() in e["jp"].encode("cp932") for e in entries), (name, hex(m.start()), m.group())
     for name in extract.OVERLAYS:
         for e in entries:
             raw = e["jp"].encode("cp932") + b"\0"

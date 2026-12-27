@@ -107,7 +107,7 @@ def system(e):
         tail = {56: b"%s\n\n", 57: b"%2d\n", 58: b"%2d\n\n", 59: b""}[n]
         label = tag if n in (56, 59) else tag+"TEST"
         return label, full(label)+tail
-    limit = 16 if n < 18 else {60:14, 61:16}.get(n, (e["slot"]-1)//2)
+    limit = 16 if n < 18 or n == 62 else {60:14, 61:16}.get(n, (e["slot"]-1)//2)
     s = (tag+"MARKER"*6)[:limit]
     if limit < 4:
         s = f"{n:02}M"
@@ -268,7 +268,7 @@ class Markers:
         rows = [e for p in paths for e in entries(p.relative_to(extract.SCRIPT))]
         expected = {e["id"] for e in rows} - EXCLUDE
         expected.update(e["id"]+"#name" for e in rows if e["speaker"])
-        if len(rows) != 2227 or expected != self.rows.keys():
+        if len(rows) != 2228 or expected != self.rows.keys():
             raise ValueError(f"marker coverage: {len(rows)} rows, diff {expected ^ self.rows.keys()}")
         for key, (group, _, text) in self.rows.items():
             if group in ("dialog", "unnamed", "speaker"):

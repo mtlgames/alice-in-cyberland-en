@@ -3,7 +3,9 @@
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
 - **Phase:** 8. QA in the emulator: not started. Phase 7 passed 2026-12-28 (`python -X utf8 tools/inserted.py`: tests,
-  lint, phase 6 checks, build, disc compared with the original).
+  lint, phase 6 checks, build, disc compared with the original). Its review findings are fixed: `sys.062` "Formatting..."
+  added (unseen in game), code writes checked against `tools/ranges.tsv` with a write log, disc checked by part and movie
+  frame, movie cache keyed on source, code, fonts and output.
 - **On the disc:** script, lyrics, staff roll, system strings, all redrawn pictures, 17 subtitled or recaptioned movies.
   Seen on a cold boot of the English build: dialogue, choices, sound test, karaoke, staff roll (`tools/marker_tour.py`),
   PROLOGUE with subtitles, chapter card 1, the janken title screen. **Every other picture and movie is unseen in game.**
@@ -22,7 +24,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Extract: `tools/extract.py` -> `script/`. `tests/test_extract.py` rebuilds every `.SCB` and `cSTR` byte for byte from
     each entry's `src` (`extract.scene_tokens`, `build_scb`, `cstr_encode` are the inserter's base).
   - Engine spike and marker disc (`docs/re/markers.md`, `docs/boxes.tsv`): `tools/markers.py check`.
-  - Translation: 2,227 script entries and 193 timed movie subtitles (`script/movie/`, `docs/re/movies.md`), lint clean. codex
+  - Translation: 2,228 script entries and 193 timed movie subtitles (`script/movie/`, `docs/re/movies.md`), lint clean. codex
     reviewed every batch and gave all 7 chapters `ok` in their final wording; its last notes are waived with reasons
     (`docs/polish.md`), among them one Important: the wording of S6A.13, which the sound does not settle. Three speech models heard the movie Japanese and the cue times come from the sound
     (`tools/listen.py`); **no person has listened to it**. `movies.md` lists the doubtful lines, and reviewers see the doubts.

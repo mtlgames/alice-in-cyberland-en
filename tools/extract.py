@@ -26,6 +26,7 @@ SINGERS = ("alice", "rena", "juri")
 OVERLAYS = ("MAP.BIN", "ADV.BIN", "EYE.BIN", "TITLE.BIN")
 # the Shift-JIS strings all sit below this overlay offset; code follows
 SYSTEM_END = 0x1500
+BASE = 0x80089E60  # every overlay loads here
 COMMANDS = {1: "[scroll]", 2: "[clear]", 3: "[back]", 16: "[c16]", 32: "[c32]"}
 SRC = re.compile(r"\[(a|d|c|cmd|g|x):([^\]]*)\]|\[nil\]|(.)", re.S)
 
@@ -133,8 +134,20 @@ def scene_entries(pack, data, chars):
 # ---- overlay Shift-JIS (memory card, sound test, save titles) ----
 def sjis_strings(data):
     """[(offset, text, slot)] of the Shift-JIS strings in an overlay; slot = bytes up to the next non-zero byte."""
+    found = system_runs(data[:SYSTEM_END], data)
+    # A string right after a pointer word merges with the pointer's non-zero bytes into one undecodable run. Those
+    # are appended after the others, so earlier ids keep their number.
+    masked = bytearray(data[:SYSTEM_END])
+    for pos in range(0, SYSTEM_END, 4):
+        if BASE <= struct.unpack_from("<I", data, pos)[0] < BASE + SYSTEM_END:
+            masked[pos:pos + 4] = bytes(4)
+    seen = {s[0] for s in found}
+    return found + [s for s in system_runs(masked, data) if s[0] not in seen]
+
+
+def system_runs(text_area, data):
     out = []
-    for m in re.finditer(rb"[^\0]+", data[:SYSTEM_END]):
+    for m in re.finditer(rb"[^\0]+", text_area):
         try:
             text = m.group().decode("cp932")
         except UnicodeDecodeError:

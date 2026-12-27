@@ -5,7 +5,6 @@ Unchanged pixels keep their original bytes in every indexed and 16 bpp format.
 """
 import csv
 import hashlib
-import inspect
 import json
 import struct
 import subprocess
@@ -283,7 +282,7 @@ def import_mbd(blob, rgb):
 
 
 # ---- ALICE.PAC ----
-def rects(name, blob):
+def rects(name, blob, log=None):
     """gfx/rects.tsv: fixed uv edits in overlays."""
     with (ROOT / "gfx/rects.tsv").open(encoding="utf-8", newline="") as f:
         rows = [r for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE) if r["file"] == name]
@@ -294,6 +293,9 @@ def rects(name, blob):
         fmt = f"<{len(was)}{'h' if min(was + now) < 0 or len(was) == 2 else 'H'}"
         if list(struct.unpack_from(fmt, out, at)) != was:
             raise ValueError(f"{name} {r['offset']}: not {r['was']}")
+        old, new = bytes(out[at:at + 2 * len(now)]), struct.pack(fmt, *now)
+        if log is not None and old != new:
+            log.append((at, old, new, f"rects.tsv {r['offset']}"))
         struct.pack_into(fmt, out, at, *now)
     return bytes(out)
 
@@ -303,7 +305,7 @@ def disc_files():
     return dict((n.split("/")[-1], b) for n, b in tim.leaves((ROOT / "work/disc/tree/ALICE.PAC").read_bytes()))
 
 
-def patch(name, blob):
+def patch(name, blob, log=None):
     """One ALICE.PAC file (packs are walked by insert.patch_pack) with its pictures redrawn."""
     wanted = names()
     if name.upper().endswith(".FA2"):
@@ -327,7 +329,7 @@ def patch(name, blob):
         return mdec.encode(mdec.paste(planes, rgb, changed), len(blob))
     if mine:
         return import_tim(blob, english(mine[0]))
-    return rects(name, blob)
+    return rects(name, blob, log)
 
 
 # ---- movies ----
@@ -407,27 +409,48 @@ def movie(src, out, cues):
     out.write_bytes(data)
 
 
-def movies(outdir):
-    """{disc file name: subtitled copy}; a copy is remade only when its cues, captions or this code change."""
-    outdir.mkdir(parents=True, exist_ok=True)
+def movie_cues():
+    """{disc file name: subtitle cues} of every movie to remake."""
     jobs = {f"{p.stem}.STR": json.loads(p.read_text("utf-8"))["entries"]
             for p in sorted((ROOT / "script/movie").glob("*.json"))}
     for name in draw.MOVIES:
         jobs.setdefault(name, [])
-    parts = (frames_of, burn, wrap, subtitle, movie, draw.movie_caption)
-    code = "".join(map(inspect.getsource, parts)) + repr(draw.MOVIES) + (ROOT / "tools/mdec.py").read_text("utf-8")
-    code = code.encode()
+    return jobs
+
+
+def movie_key(src, cues):
+    """Everything a rendered movie depends on: the source, the cues, the drawing code and the font files."""
+    code = [ROOT / "tools" / f"{n}.py" for n in ("pictures", "draw", "mdec", "gfx")]
+    key = hashlib.sha1(json.dumps(cues, sort_keys=True).encode())
+    for p in (src, *code, *sorted(p for p in draw.FONTS.rglob("*") if p.is_file())):
+        key.update(hashlib.sha1(p.read_bytes()).digest())
+    return key.hexdigest()
+
+
+def stamp(out, key):
+    return f"{key} {hashlib.sha1(out.read_bytes()).hexdigest()}"
+
+
+def fresh(out, key):
+    """out is what was rendered for key, and nothing has touched it since."""
+    mark = out.with_suffix(".key")
+    return out.exists() and mark.exists() and mark.read_text() == stamp(out, key)
+
+
+def movies(outdir):
+    """{disc file name: subtitled copy}; a copy is remade when anything in movie_key changes, or the copy does."""
+    outdir.mkdir(parents=True, exist_ok=True)
     todo, out = [], {}
-    for name, cues in jobs.items():
-        path = out[name] = outdir / name
-        key = hashlib.sha1(code + json.dumps(cues, sort_keys=True).encode()).hexdigest()
-        stamp = path.with_suffix(".key")
-        if not (path.exists() and stamp.exists() and stamp.read_text() == key):
-            todo.append((path, stamp, key, cues))
+    for name, cues in movie_cues().items():
+        src, path = ROOT / "work/disc/tree" / name, outdir / name
+        out[name] = path
+        key = movie_key(src, cues)
+        if not fresh(path, key):
+            todo.append((src, path, cues, key))
     if todo:
         with ProcessPoolExecutor(6) as pool:
-            runs = [pool.submit(movie, ROOT / "work/disc/tree" / p.name, p, cues) for p, _, _, cues in todo]
-            for run, (_, stamp, key, _) in zip(runs, todo):
+            runs = [pool.submit(movie, src, path, cues) for src, path, cues, _ in todo]
+            for run, (_, path, _, key) in zip(runs, todo):
                 run.result()
-                stamp.write_text(key)
+                path.with_suffix(".key").write_text(stamp(path, key))
     return out

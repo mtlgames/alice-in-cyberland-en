@@ -60,5 +60,6 @@
 {"id": "sys.058", "speaker": "", "box": "soundtest", "jp": "　　　　ＮＯ　　　%2d\n\n", "en": "", "at": {"MAP.BIN": 5100, "ADV.BIN": 4928, "EYE.BIN": 4952, "TITLE.BIN": 5032}, "slot": 24},
 {"id": "sys.059", "speaker": "", "box": "soundtest", "jp": "もどる　", "en": "Back", "at": {"MAP.BIN": 5124, "ADV.BIN": 4952, "EYE.BIN": 4976, "TITLE.BIN": 5056}, "slot": 12},
 {"id": "sys.060", "speaker": "", "box": "savetitle", "jp": "ありす　イン　サイバーランド", "en": "Alice in Cyberland", "at": {"MAP.BIN": 5200, "ADV.BIN": 5028, "EYE.BIN": 5052, "TITLE.BIN": 5132}, "slot": 32},
-{"id": "sys.061", "speaker": "", "box": "savetitle", "jp": "ありす　イン　サイバーランドだみゅ～", "en": "Alice in Cyberland, Myuuu!", "at": {"MAP.BIN": 5232, "ADV.BIN": 5060, "EYE.BIN": 5084, "TITLE.BIN": 5164}, "slot": 40}
+{"id": "sys.061", "speaker": "", "box": "savetitle", "jp": "ありす　イン　サイバーランドだみゅ～", "en": "Alice in Cyberland, Myuuu!", "at": {"MAP.BIN": 5232, "ADV.BIN": 5060, "EYE.BIN": 5084, "TITLE.BIN": 5164}, "slot": 40},
+{"id": "sys.062", "speaker": "", "box": "card", "jp": "　　　　　　初期化中　　　　　　", "en": "Formatting...", "at": {"MAP.BIN": 324, "ADV.BIN": 152, "EYE.BIN": 176, "TITLE.BIN": 256}, "slot": 36}
 ]}

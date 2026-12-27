@@ -92,7 +92,18 @@ def copy_loop(src, dst, count):
     ]
 
 
-def patch_title_copy(data, old, new, length):
+def write(data, pos, new, by, log):
+    """The one way code bytes change; log gets (offset, old, new, writer) for romdiff (tools/inserted.py)."""
+    old = bytes(data[pos:pos + len(new)])
+    if old == new:
+        return
+    # past the end of the original counts as 0xFF, as romdiff does
+    if log is not None:
+        log.append((pos, old.ljust(len(new), b"\xff"), bytes(new), by))
+    data[pos:pos + len(new)] = new
+
+
+def patch_title_copy(data, old, new, length, log=None):
     """The save code copies a fixed 29 or 37 bytes with inline word moves: point it at the new title and
     replace the moves with a byte loop of the new length."""
     sites = 0
@@ -106,40 +117,41 @@ def patch_title_copy(data, old, new, length):
         dst = word(data, end) >> 21 & 31
         code = copy_loop(src, dst, length)
         code += [0] * ((end + 4 - start) // 4 - len(code))
-        struct.pack_into(f"<{len(code)}I", data, start, *code)
+        write(data, start, struct.pack(f"<{len(code)}I", *code), "title copy loop", log)
         sites += 1
     return sites
 
 
-def repoint(data, old, new):
+def repoint(data, old, new, log=None):
     """Every pointer word and lui/addiu pair that builds `old` now builds `new`."""
     hits = 0
     for pos in range(0, len(data) - 3, 4):
         if word(data, pos) == old:
-            struct.pack_into("<I", data, pos, new)
+            write(data, pos, struct.pack("<I", new), "pointer", log)
             hits += 1
     for pos, _ in list(refs(data, old)):
         base = word(data, pos) >> 21 & 31
         lui = next(p for p in range(pos - 4, -4, -4) if word(data, p) >> 26 == 15 and word(data, p) >> 16 & 31 == base)
-        struct.pack_into("<H", data, lui, (new + 0x8000) >> 16)
-        struct.pack_into("<H", data, pos, new & 0xFFFF)
+        write(data, lui, struct.pack("<H", (new + 0x8000) >> 16), "pointer lui", log)
+        write(data, pos, struct.pack("<H", new & 0xFFFF), "pointer addiu", log)
         hits += 1
     if not hits:
         raise ValueError(f"nothing points at {old:08X}")
 
 
-def patch_overlay(name, blob):
+def patch_overlay(name, blob, log=None):
     data = bytearray(blob)
     system = entries("system.json")
     slots = {e["id"]: e for e in system}
     moved = bytearray()
     title_screen = name == "TITLE.BIN"  # the only one with the sound test, and nothing lives past its end
 
-    def put(at, slot, raw):
-        data[at:at + slot] = raw.ljust(slot, b"\0")
+    def put(e, raw):
+        write(data, e["at"][name], raw.ljust(e["slot"], b"\0"), e["id"], log)
 
     for e in system:
-        if not e["en"]:
+        # outside TITLE, the spare track-name slots hold the save titles
+        if not e["en"] or not title_screen and e["id"] in TITLE_SLOTS.values():
             continue
         at, raw = e["at"][name], full(e["en"])
         raw += {"sys.056": b"\n\n", "sys.057": b"\n", "sys.058": b"\n\n"}.get(e["id"], b"")
@@ -155,33 +167,34 @@ def patch_overlay(name, blob):
                 if len(raw) >= spare["slot"]:
                     raise ValueError(f"{e['id']}: no room")
                 new = BASE + spare["at"][name]
-                put(spare["at"][name], spare["slot"], raw)
-            sites = patch_title_copy(data, old, new, len(raw) + 1)
+                put(spare, raw)
+            sites = patch_title_copy(data, old, new, len(raw) + 1, log)
             if sites != (2 if e["id"] == "sys.060" else 1):
                 raise ValueError(f"{name}: {sites} copies of {e['id']} found")
             if list(refs(data, old)):  # the copy sites and the other uses of the title
-                repoint(data, old, new)
+                repoint(data, old, new, log)
         elif len(raw) < e["slot"]:
-            put(at, e["slot"], raw)
+            put(e, raw)
         elif e["box"] in ("bgm", "soundtest"):
             if title_screen:  # elsewhere the track names are never drawn and stay Japanese
-                repoint(data, BASE + at, BASE + len(blob) + len(moved))
+                repoint(data, BASE + at, BASE + len(blob) + len(moved), log)
                 moved += raw + b"\0" * (4 - len(raw) % 4)
         else:
             raise ValueError(f"{e['id']}: {len(raw)} bytes, slot {e['slot']}")
     if name == "ADV.BIN":  # choice rows: 39 characters instead of 33 (docs/re/markers.md)
         pos = 0x80099F90 - BASE
         assert data[pos:pos + 4] == bytes.fromhex("0f004224")
-        data[pos] = 7
-    return bytes(data + moved)
+        write(data, pos, b"\x07", "choice row width", log)
+    write(data, len(blob), bytes(moved), "moved strings", log)
+    return bytes(data)
 
 
-def patch_karaoke(blob):
+def patch_karaoke(blob, log=None):
     """Twice the font staging buffer: paired English letters need up to 224 cells, the original holds 144."""
     data = bytearray(blob)
     pos = 0x8008AD74 - BASE
     assert data[pos:pos + 4] == bytes.fromhex("00400434")  # ori a0, zero, 0x4000
-    struct.pack_into("<H", data, pos, 0x8000)
+    write(data, pos, struct.pack("<H", 0x8000), "font staging buffer", log)
     return bytes(data)
 
 
@@ -194,13 +207,13 @@ def patch_hfont(name, blob):
     return markers.hfont(blob, chunks, rows, None if staff else SONG_CELLS)
 
 
-def patch(name, blob):
+def patch(name, blob, log=None):
     if name in extract.OVERLAYS:
-        return pictures.rects(name, patch_overlay(name, blob))
+        return pictures.rects(name, patch_overlay(name, blob, log), log)
     if name == "KARAOKE.BIN":
-        return patch_karaoke(blob)
+        return patch_karaoke(blob, log)
     if name in SONGS or name == "sroll.tpk":
         return patch_hfont(name, blob)
     if name.endswith(".PAC"):
         return patch_pack(name, blob)
-    return pictures.patch(name, blob)
+    return pictures.patch(name, blob, log)

@@ -1,0 +1,44 @@
+file	lo	hi	why
+ADV.BIN	98	39b	memory-card message slots and the ERRL names between them
+ADV.BIN	910	953	sound test strings
+ADV.BIN	98c	9d3	track-name slots that hold the save titles
+ADV.BIN	1358	1363	sound test string
+ADV.BIN	b598	b599	save title address (addiu)
+ADV.BIN	b5a4	b61b	save title copy, inline word moves
+ADV.BIN	b664	b665	save title address (addiu)
+ADV.BIN	b670	b6e7	save title copy
+ADV.BIN	b734	b735	save title address (addiu)
+ADV.BIN	b738	b7df	save title copy
+ADV.BIN	10130	10130	choice row width (docs/re/markers.md)
+MAP.BIN	144	447	memory-card message slots and ERRL names
+MAP.BIN	9bc	9ff	sound test strings
+MAP.BIN	a38	a7f	track-name slots that hold the save titles
+MAP.BIN	1404	140f	sound test string
+MAP.BIN	fd44	fd45	save title address
+MAP.BIN	fd50	fdc7	save title copy
+MAP.BIN	fe10	fe11	save title address
+MAP.BIN	fe1c	fe93	save title copy
+MAP.BIN	fee0	fee1	save title address
+MAP.BIN	fee4	ff8b	save title copy
+EYE.BIN	b0	3b3	memory-card message slots and ERRL names
+EYE.BIN	928	96b	sound test strings
+EYE.BIN	9a4	9eb	track-name slots that hold the save titles
+EYE.BIN	1370	137b	sound test string
+EYE.BIN	a1c0	a1c1	save title address
+EYE.BIN	a1cc	a243	save title copy
+EYE.BIN	a28c	a28d	save title address
+EYE.BIN	a298	a30f	save title copy
+EYE.BIN	a35c	a35d	save title address
+EYE.BIN	a360	a407	save title copy
+TITLE.BIN	100	403	memory-card message slots and ERRL names
+TITLE.BIN	408	59f	sound test track-name pointer table
+TITLE.BIN	13c0	13cb	sound test string
+TITLE.BIN	a3d8	a3d9	save title address
+TITLE.BIN	a3e4	a45b	save title copy
+TITLE.BIN	a4a4	a4a5	save title address
+TITLE.BIN	a4b0	a527	save title copy
+TITLE.BIN	a574	a575	save title address
+TITLE.BIN	a578	a61f	save title copy
+TITLE.BIN	c824	cfff	past the original end: strings too long for their slots
+KARAOKE.BIN	f14	f15	font staging buffer size
+DOKA.BIN	b7c8	b7d7	gfx/rects.tsv uv edits
