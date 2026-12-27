@@ -25,6 +25,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - `python -X utf8 tools/translated.py` proves all of it, and fails on missing English, on any line changed since its story
     review and on a forgotten picture (`tests/test_translated.py`). It needs `work/` (story verdicts, drawn pictures);
     after a fresh clone run `tools/gfx.py export` and `tools/draw.py`, and redo the story pass.
+- **Open review finding (Important, phase 6 review r3):** nobody has checked the movie transcripts by ear. No agent can;
+  not waived. Say so in the release README's known limits unless a Japanese speaker has checked them by then.
 - **Next:** phase 7. Insert the script in `build.patch()`, then write the picture importers: TIM, FA2 (LZSS) and tpk (Huffman)
   packers, MDEC encoder for `.BS` stills and `.STR` movies. Apply `gfx/rects.tsv`. Burn the subtitles into the 16 movies of
   `script/movie/`, clear of the location captions in PROLOGUE and S0A.

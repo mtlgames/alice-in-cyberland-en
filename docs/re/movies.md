@@ -41,6 +41,7 @@ early. Short shouts it could not align use the voice stem's loudness.
 | S2A.14 | えっ | the hare, puzzled | question marks round it; the speaker is a guess |
 | S6A.04 | コンシャス / コーシャス・レギュレーター | conscious regulator | large-v3 hears コンシャス, the other two コーシャス (cautious); she switches a limiter off |
 | S6A.13 | おくとばしなきゃ | "We've got to hurry, or Juri...!" | the sound is clear, the word is not: 早く/遠く + 飛ばす score worse. The English names no action on purpose |
+| S6A.13 (again, 2026-12-28) | 送り飛ばさ/飛ばし, 送り戻さ, 送り返さ, 追い出さ, 起こさ, 送り出さなきゃ | none taken | `score`: all far below おくとばしなきゃ on both models and tracks |
 | S6A.06 | サイバーランド / サイバーナント | Cyberland | large-v3 hears サイバーナント when given the short window |
 | S0A.02 | ジュミナイ / ジェミナイ | Gemini | a merging twin virus |
 | S5B.07 | アリ... under a scream | Juri calling Alice | アリス scores best |

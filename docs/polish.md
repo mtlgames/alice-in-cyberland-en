@@ -1,6 +1,7 @@
 # Polish
 
-Minor review findings. Tick each: fixed, or waived with the reason. Phase 6's batch and story minors were applied
+Minor review findings only; the open Important one (movie speech not checked by ear, S6A.13) is in `status.md`.
+Tick each: fixed, or waived with the reason. Phase 6's batch and story minors were applied
 directly (each compared with the final English), except:
 
 - [x] kara.juri.003 - "Arr:" is an abbreviation - waived: "Arrangement:" with both full names is 45 cells, the line holds 40
@@ -26,9 +27,6 @@ shipped text; reopen any of them together with the next edit of that chapter:
 - [x] P5S153A.05A15460/15470 - finishing each other's sentence - waived: the sense is kept
 - [x] P6S010A.06A02030 - "come to think of it" dropped - waived: long line, sense kept
 - [x] P6S1000.06A10040 - "What the heck" for Alice - fixed: "What IS that thing!?"
-- [x] S6A.13 - "get Juri out of here" (Important in the last batch report) - waived: the word is unclear in the sound and
-  早く飛ばさなきゃ scores worse, so the English names no action; the chapter reviewer agrees. Open for a Japanese speaker
-  (`docs/re/movies.md`)
 - [x] S6B.15 - "This world is everyone's." - waived: correct, taste
 - [x] kara.rena.024 - reads like a proverb - waived: 40 cells
 - [x] kara.juri.019/020/043/044, kara.juri.023/024 - parallels in the lyric - waived: sense kept, 40 cells
