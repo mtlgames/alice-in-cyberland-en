@@ -72,7 +72,8 @@ def layout(work, replaced):
     return path
 
 
-def build(out, identity=False, patch_file=None, work="build"):
+def build(out, identity=False, patch_file=None, work="build", extra=None):
+    """extra: {disc file name: replacement file} beside ALICE.PAC."""
     check_rom.check()
     unpack()
     work = ROOT / "work" / ("identity" if identity else work)
@@ -86,7 +87,7 @@ def build(out, identity=False, patch_file=None, work="build"):
     else:
         items = patch(items, identity)
     archive.write_bytes(pac.pack(items))
-    xml = layout(work, {"ALICE.PAC": archive})
+    xml = layout(work, {"ALICE.PAC": archive, **(extra or {})})
     subprocess.run([exe("mkpsxiso"), "-y", "-q", "-o", str(out), "-c", str(out.with_suffix(".cue")), str(xml)],
                    cwd=ROOT, check=True)
     return out
@@ -99,7 +100,14 @@ def main():
     args = ap.parse_args()
     out = args.out or ("work/identity/identity.bin" if args.identity else "build/alice_en.bin")
     import insert  # here: insert -> markers imports this module
-    built = build(ROOT / out, args.identity, None if args.identity else insert.patch)
+    movies = None
+    if not args.identity:
+        import pictures
+        check_rom.check()
+        unpack()
+        pictures.prepare()
+        movies = pictures.movies(ROOT / "work/build/str")
+    built = build(ROOT / out, args.identity, None if args.identity else insert.patch, extra=movies)
     print(built)
     if args.identity:
         if sha1(built) != sha1(ROOT / ROM):

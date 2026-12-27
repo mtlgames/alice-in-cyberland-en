@@ -2,13 +2,13 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check: text is in the build, pictures and movies are not. Phase 6 passed 2026-12-28.
-- **Phase 7 so far:** `tools/insert.py` (run by `tools/build.py`) puts in the script, lyrics, staff roll and system
-  strings; `tests/test_insert.py`. Track names and save titles that outgrew their slots are moved; the save code's
-  fixed-length title copies are rewritten in all four overlays (checked in unicorn, **no real save made yet**).
-  KARAOKE's font staging buffer is doubled (up to 224 cells); VRAM below it (y 384-438) is **not proven free**: one
-  frame per song looked right. `python -X utf8 tools/marker_tour.py` shoots the layouts on the English disc into
-  `work/qa/en/`: dialogue, choices, sound test, karaoke and staff roll looked right.
+- **Phase:** 8. QA in the emulator: not started. Phase 7 passed 2026-12-28 (`python -X utf8 tools/inserted.py`: tests,
+  lint, phase 6 checks, build, disc compared with the original).
+- **On the disc:** script, lyrics, staff roll, system strings, all redrawn pictures, 17 subtitled or recaptioned movies.
+  Seen on a cold boot of the English build: dialogue, choices, sound test, karaoke, staff roll (`tools/marker_tour.py`),
+  PROLOGUE with subtitles, chapter card 1, the janken title screen. **Every other picture and movie is unseen in game.**
+  Save titles: checked in unicorn, **no real save made yet**. KARAOKE's doubled font staging buffer: the VRAM below it
+  (y 384-438) is **not proven free**, one frame per song looked right.
 - **Done:**
   - Setup: emulator, BIOS, disc tools, hooks. The original disc boots, takes pad input and runs Lua headless. Keyboard input
     in the emulator's own window was not tried (unattended session).
@@ -33,15 +33,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
     after a fresh clone run `tools/gfx.py export` and `tools/draw.py`, and redo the story pass.
 - **Open review finding (Important, phase 6 review r3):** nobody has checked the movie transcripts by ear. No agent can;
   not waived. Say so in the release README's known limits unless a Japanese speaker has checked them by then.
-- **Next:** phase 7, the pictures. Write the importers: TIM, FA2 (LZSS) and tpk (Huffman)
-  packers, MDEC encoder for `.BS` stills and `.STR` movies. Apply `gfx/rects.tsv`. Burn the subtitles into the 16 movies of
-  `script/movie/`, clear of the location captions in PROLOGUE and S0A.
-- **For phase 7:** `docs/polish.md` and the one-command gate (`status.json` phase 7 `check`, not written yet) close it.
-  After any script edit: `batches.py chapters`, `tools/review.py story` on the changed
-  chapters, `qa_gate.py init`, `qa_gate.py verdict`. `tools/draw.py check` redraws every picture and fails if a saved one is
+- **Next:** phase 8. Warp to every redrawn picture (`gfx/list.tsv`) and shoot it zoomed: the palette the game uses can
+  differ from the file's first one (it did for both janken 4 bpp sheets), so check `CON0000.TIM`, `KARA_SPR.TIM`,
+  `MAP0000.TIM` and the janken in-match calls and tutorial especially. Play a few movies late in the game.
+- **After any script or picture edit:** `batches.py chapters`, `tools/review.py story` on the changed chapters,
+  `qa_gate.py init`, `qa_gate.py verdict`. `tools/draw.py check` redraws every picture and fails if a saved one is
   stale or changed outside `gfx/bounds.tsv`; after a meant change, look at it beside the original and update its row.
   Review fixes go through `tools/spread.py` + `batches.py fix`; spread also changes twins of a line, so read its output.
-- **For phase 8:** no save editor (no scene needed one); build one if stress saves turn out to need it. The viewer has
+  A redrawn janken block must fit its old bytes (`tools/pictures.py` says by how much it does not).
+- **Also for phase 8:** the P1S190A speaker box (`docs/polish.md`); no save editor (no scene needed one); build one if stress saves turn out to need it. The viewer has
   not been run over every pack. Pass `START` until `VIEW_DONE`. Song and sound-test routes are in `tools/marker_tour.py`.
   Confirm on battle shots that the `MOJI00.TIM` kanji never appear. Look closely at the menu labels (`CON0000.TIM`), the
   rotated tutorial strips and "Round" in the janken game.

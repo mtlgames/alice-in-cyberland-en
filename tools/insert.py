@@ -10,6 +10,7 @@ import extract
 import lettering
 import markers
 import pac
+import pictures
 import scb
 import tpk
 
@@ -40,8 +41,9 @@ def scene(e):
 
 def patch_pack(name, blob):
     items = dict(pac.files(blob))
-    if "ALICE13.FNT" not in items:
-        return blob
+    if "ALICE13.FNT" not in items:  # a menu or karaoke pack: only its pictures change
+        new = {member: pictures.patch(member, data) for member, data in items.items()}
+        return blob if new == items else pac.pack(new.items())
     pack = name[:-4]
     records = [(key, ident) for key, _, ident in scb.records(items[pack + ".SCB"])]
     rows = entries(f"scene/{pack}.json")
@@ -194,11 +196,11 @@ def patch_hfont(name, blob):
 
 def patch(name, blob):
     if name in extract.OVERLAYS:
-        return patch_overlay(name, blob)
+        return pictures.rects(name, patch_overlay(name, blob))
     if name == "KARAOKE.BIN":
         return patch_karaoke(blob)
     if name in SONGS or name == "sroll.tpk":
         return patch_hfont(name, blob)
     if name.endswith(".PAC"):
         return patch_pack(name, blob)
-    return blob
+    return pictures.patch(name, blob)

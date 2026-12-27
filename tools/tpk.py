@@ -79,7 +79,26 @@ def blocks(b):
         yield i, tag, found
 
 
-def image(dec, found):
+def palette(clut):
+    """BGR555 words of a cCLT chunk (16-byte header), or [] without one."""
+    return struct.unpack_from(f"<{(len(clut) - 16) // 2}H", clut, 16) if clut else []
+
+
+def bank_map(name, shape):
+    """(h, w) array: which 16-colour row of the CLUT each pixel of a 4 bpp sheet is drawn with."""
+    import numpy as np
+
+    out = np.zeros(shape, int)
+    top, bank = BANKS.get(name, (0, 0))
+    out[top:] = bank
+    return out
+
+
+# the label records in DOKA.BIN (0xB274, 0xB444) draw the lower part of these sheets with palette 6
+BANKS = {"dokabaki.tpk#0.2": (120, 6), "dokabaki.tpk#0.3": (48, 6)}
+
+
+def image(dec, found, name=None):
     from PIL import Image
 
     bit = found[b"cBIT"]
@@ -90,10 +109,13 @@ def image(dec, found):
         w, px = rowbytes // 2, [tim.rgb(x) for x in struct.unpack(f"<{len(data) // 2}H", data)]
     else:
         n = 1 << (4 if depth == 4 else 8)
-        colours = [tim.rgb(x) for x in struct.unpack_from(f"<{(len(clut) - 20) // 2}H", clut, 20)] if clut else []
+        colours = [tim.rgb(x) for x in palette(clut)]
         colours = (colours or [(i * 255 // (n - 1),) * 3 for i in range(n)]) + [(255, 0, 255)] * 256
         if depth == 4:
-            w, px = rowbytes * 2, [colours[v] for x in data for v in (x & 15, x >> 4)]
+            w = rowbytes * 2
+            values = [v for x in data for v in (x & 15, x >> 4)]
+            banks = bank_map(name, (len(values) // w, w)).ravel().tolist()
+            px = [colours[16 * b + v] for b, v in zip(banks, values)]
         else:
             w, px = rowbytes, [colours[x] for x in data]
     im = Image.new("RGB", (w, len(px) // w))

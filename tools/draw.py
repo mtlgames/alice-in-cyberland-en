@@ -351,13 +351,13 @@ def map0000(im):
 # ---- janken minigame ----
 def doka_names(im):
     back = im.getpixel((150, 5))
-    red, yellow = (248, 32, 32), (248, 240, 0)
+    face, red, pink = (248, 208, 0), (248, 0, 0), (248, 120, 120)
     for x, y, w, text in ((200, 0, 56, "Juri"), (184, 24, 56, "Yuko"), (184, 48, 40, "Saki"), (176, 72, 40, "Mai"),
                           (216, 72, 40, "Rena"), (176, 96, 56, "Alice")):
         box(im, x, y, w, 24, back)
-        put(im, fit(text, ROUND, (w, 23), BLACK, [(1, yellow), (2, red)], size=16, aa=False), x, y, w, 24)
+        put(im, fit(text, ROUND, (w, 23), face, [(1, red), (2, pink)], size=16, aa=False), x, y, w, 24)
     for y, text in ((168, "HOW TO PLAY"), (192, "GAME START")):
-        for x0, fill, edge in ((0, (248, 64, 0), (248, 200, 0)), (128, (248, 32, 0), (248, 152, 152))):
+        for x0, fill, edge in ((0, (96, 0, 248), (248, 248, 248)), (128, (248, 0, 0), (80, 80, 80))):
             a = np.asarray(im).copy()
             for row in range(y + 4, y + 20):  # stripes: one colour per row between the rivets
                 cells = a[row, x0 + 10:x0 + 118]
@@ -369,15 +369,9 @@ def doka_names(im):
 
 def doka_calls(im):
     back = im.getpixel((250, 250))
-    colours = [c for _, c in im.getcolors()]
-
-    def pick(*c):
-        return min(colours, key=lambda k: sum(abs(p - q) for p, q in zip(k, c)))
-
-    red, halo = pick(248, 56, 48), pick(248, 168, 128)
-    hot = (red, [(1, pick(80, 48, 80)), (2, halo)])
-    cool = (pick(112, 112, 248), [(1, BLACK), (2, pick(120, 176, 176))])
-    big = (pick(216, 216, 216), [(1, pick(48, 48, 96)), (2, pick(232, 88, 56))])
+    hot = ((248, 0, 0), [(2, (248, 248, 248))])
+    cool = ((0, 248, 248), [(2, (0, 0, 248))])
+    big = ((248, 248, 0), [(2, (104, 0, 248))])
     for rect in ((0, 48, 256, 128), (200, 176, 56, 24), (0, 200, 97, 56), (128, 200, 128, 56)):  # digits, heart stay
         box(im, *rect, back)
     for x, y, w, h, text, (fill, strokes) in (
@@ -408,20 +402,29 @@ def doka_logo(im):
     im.paste(Image.fromarray(a))
     fire = ((248, 216, 0), (240, 88, 32))
     strokes = [(2, BLACK), (4, WHITE), (6, BLACK)]
-    put(im, fit("SMASH-BASH", COMIC, (300, 78), fire, strokes, size=74), 10, 12, 300, 78)
-    put(im, fit("JANKEN", COMIC, (230, 66), fire, strokes, size=62), 45, 80, 230, 68)
+    # hard edges: the antialiased logo does not fit its block of dokabaki.tpk
+    put(im, fit("SMASH-BASH", COMIC, (300, 78), fire, strokes, size=74, aa=False), 10, 12, 300, 78)
+    put(im, fit("JANKEN", COMIC, (230, 66), fire, strokes, size=62, aa=False), 45, 80, 230, 68)
 
 
 def doka_plaque(im):
     a = np.asarray(im).copy()
     for x0 in (0, 80):
-        a[121:145, x0 + 8:x0 + 72] = BLACK
-        a[145:192, x0 + 48:x0 + 72] = BLACK
+        for top, bottom, left in ((121, 145, 8), (145, 192, 48)):  # vertical stripes: one colour per column
+            part = a[top:bottom, x0 + left:x0 + 72]
+            for col in range(part.shape[1]):
+                p = part[:, col].astype(int)
+                yellow = p[(p[:, 0] > 100) & (p[:, 1] * 10 >= p[:, 0] * 9)]
+                if len(yellow):
+                    vals, n = np.unique(yellow, axis=0, return_counts=True)
+                    fill = vals[n.argmax()]
+                part[:, col] = fill
     im.paste(Image.fromarray(a))
-    for x0, ink in ((0, (200, 16, 8)), (80, (232, 144, 8))):
-        put(im, fit("HOW TO", COMIC, (61, 22), ink, size=24, aa=False), x0 + 9, 122, 62, 23)
+    for x0, ink in ((0, (248, 0, 0)), (80, (240, 80, 0))):
+        edge = [(1, (80, 0, 0))]
+        put(im, fit("HOW TO", COMIC, (61, 22), ink, edge, size=24, aa=False), x0 + 9, 122, 62, 23)
         for k, letter in enumerate("PLAY"):
-            put(im, fit(letter, SANS, (20, 11), ink, size=14, aa=False), x0 + 49, 145 + 11 * k, 22, 11)
+            put(im, fit(letter, SANS, (20, 11), ink, edge, size=14, aa=False), x0 + 49, 145 + 11 * k, 22, 11)
 
 
 def balloon(im, rect, text, ink, strokes=(), size=22, clear=()):
@@ -434,29 +437,27 @@ def balloon(im, rect, text, ink, strokes=(), size=22, clear=()):
 
 
 def doka_win(im):
-    balloon(im, (10, 18, 105, 44), "PRESS THE D-PAD\nFORWARD!!", (208, 208, 216),
+    balloon(im, (10, 18, 105, 44), "PRESS THE D-PAD\nFORWARD!!", BLACK,
             clear=[(10, 18, 105, 22), (50, 40, 66, 22)])
-    balloon(im, (24, 131, 92, 26), "IF YOU WIN!", BLACK)
+    balloon(im, (24, 131, 92, 26), "IF YOU WIN!", (248, 248, 248))
 
 
 def doka_lose(im):
-    balloon(im, (23, 36, 106, 24), "IF YOU LOSE...", (72, 104, 120))
-    balloon(im, (18, 137, 104, 44), "PRESS THE D-PAD\nBACK!!", (208, 208, 216),
+    balloon(im, (23, 36, 106, 24), "IF YOU LOSE...", (248, 248, 248))
+    balloon(im, (18, 137, 104, 44), "PRESS THE D-PAD\nBACK!!", BLACK,
             clear=[(18, 137, 104, 22), (58, 159, 64, 22)])
 
 
 def doka_luck(im):
-    balloon(im, (11, 26, 188, 34), "GOOD LUCK!!", (208, 200, 224), size=34)
+    balloon(im, (11, 26, 188, 34), "GOOD LUCK!!", BLACK, size=34)
 
 
 def doka_strips(im):
     back = im.getpixel((20, 60))
-    white, orange = im.getpixel((76, 20)), (232, 136, 8)
-    colours = [c for _, c in im.getcolors()]
-    white = min(colours, key=lambda c: sum(abs(v - 200) for v in c))
-    for x, y, w, h, words in ((72, 0, 26, 152, (("The rules are ", white), ("simple", orange))),
-                              (128, 0, 24, 72, (("First,", white),)), (104, 48, 24, 115, (("play janken", orange),)),
-                              (160, 0, 26, 172, (("Press a ", white), ("button", orange)))):
+    black, red = BLACK, (248, 40, 0)
+    for x, y, w, h, words in ((72, 0, 26, 152, (("The rules are ", black), ("simple", red))),
+                              (128, 0, 24, 72, (("First,", black),)), (104, 48, 24, 115, (("play janken", red),)),
+                              (160, 0, 26, 172, (("Press a ", black), ("button", red)))):
         size = 22
         while True:
             f = font(ROUND, size)

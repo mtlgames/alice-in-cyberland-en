@@ -68,7 +68,18 @@ downscaled sheets: faint or tiny text could be missed.
 - DOKA.BIN label records, 20 bytes: u16 u, v, w, h, u32 0, s16 dx, dy, u32 palette. The table for sheet #0.3 starts at
   0xB444; sheet #0.2's names start at 0xB274 (field meanings read from the data, **not** from code). "Round" needs the
   edit in `gfx/rects.tsv`.
-- Still to write for phase 7: encoders for FA2 (LZSS), tpk (Huffman cBIT) and MDEC `.BS`/`.STR`, and the TIM importer.
+
+## Insertion (phase 7, `tools/pictures.py`, `tools/mdec.py`)
+- TIM: only changed pixels get new indices (or words at 16 bpp), from colours the original used.
+- FA2: greedy LZSS comes out smaller than the original. MBD: a tile shown twice with different new pixels gets a free tile.
+- tpk cBIT is not Huffman: a bit stream read MSB first from 32-bit little-endian words, one code per 2 pixels x 2 rows
+  (ENDING.BIN 0x8008EF04 for 4 bpp, 0x8008F198 for 8 bpp; DOKA.BIN has its own copy): `00` as the unit to the left,
+  `01` as two rows up, `11` raw pixels, `10` + 4 bits (two row modes) + one shared value + the other values
+  (row mode 0 both raw, 1 new then shared, 2 shared then new, 3 both shared). Our streams match the original's size.
+- tpk cCLT colours start at byte 16. In `dokabaki.tpk#0.2` (from y 120) and `#0.3` (from y 48) the DOKA.BIN label
+  records pick 16-colour row 6 of the CLUT.
+- MDEC: version 2 frames, re-encoded at the finest quantiser that fits the old size. Only frames with a subtitle or
+  caption are re-encoded; audio and other sectors keep their bytes (mkpsxiso recomputes EDC/ECC).
 
 ## Left as is
 - `TITLE01.TIM`, `ELOGO.TIM`: logo with "ALICE in Cyberland" (D5).

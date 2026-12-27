@@ -34,7 +34,7 @@ def originals(names):
         elif ".tpk#" in name:
             file, block = name.split("#")
             found = {str(i): c for i, _, c in tpk.blocks(leaves[file])}[block]
-            out[name] = tpk.image(tpk.Decoder(leaves["GG.EXE"], leaves["ENDING.BIN"]), found)
+            out[name] = tpk.image(tpk.Decoder(leaves["GG.EXE"], leaves["ENDING.BIN"]), found, name)
         elif name.upper().endswith(".MBD"):
             continue
         else:

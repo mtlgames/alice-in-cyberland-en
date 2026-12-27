@@ -13,3 +13,5 @@
   "thank you" over music. Check each line with a second model family (anime-whisper, and a CTC model such as reazon wav2vec2):
   compare rival readings by likelihood, and take the times from CTC forced alignment.
 - references/pipeline.md §Checks (PS1): unicorn prints a Windows "access violation" trace under pytest while the tests still pass; read the exit code.
+- platform-ps1.md: a tpk/TIM palette read a few bytes off still renders plausibly; compare an in-game shot of the original with the exported PNG before redrawing.
+- platform-ps1.md: `.STR` movies re-encode well with a small numpy MDEC v2 encoder (qscale search per frame, keep sector count); ffmpeg `psxstr` verifies it.
