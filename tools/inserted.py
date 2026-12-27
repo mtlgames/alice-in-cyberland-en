@@ -2,6 +2,7 @@
 the built disc compared with the original:
   - every file, scene script, font, picture member and tpk block meant to change did, to what its inputs make;
   - nothing else changed, and code bytes changed only inside tools/ranges.tsv, each with a logged write;
+  - the text read back off the disc is the reviewed English (tools/textcheck.py);
   - every movie changed in exactly the frames with a subtitle or caption, to the rendered frames, audio untouched.
 
     python -X utf8 tools/inserted.py [--disc-only]    (--disc-only: compare the disc already in build/)
@@ -20,6 +21,7 @@ import insert  # noqa: E402
 import pac  # noqa: E402
 import pictures  # noqa: E402
 import romdiff  # noqa: E402
+import textcheck  # noqa: E402
 import tim  # noqa: E402
 import tpk  # noqa: E402
 
@@ -89,6 +91,7 @@ def archive_problems(old, new, expected=None):
     if not bad and new != expected:  # container bytes outside every part
         bad.append("ALICE.PAC: not what its inputs make")
     old_files, new_files = dict(pac.files(old)), dict(pac.files(new))
+    bad += textcheck.archive_problems(old_files, new_files)
     for name in BINARIES:
         bad += code_problems(name, old_files[name], new_files[name])
     return bad
@@ -141,6 +144,9 @@ def disc_problems(disc):
             bad += movie_problems(name, x, y, cues[name], movies[name].read_bytes())
         elif name == "ALICE.PAC":
             bad += archive_problems(x, y)
+            before, after = dict(pac.files(x)), dict(pac.files(y))
+            for overlay in extract.OVERLAYS:
+                bad += textcheck.slot_scan(overlay, before[overlay], after[overlay], VERIFY / "slots")
         elif x != y:
             bad.append(f"{name}: changed")
     return bad

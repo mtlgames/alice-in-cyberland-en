@@ -5,7 +5,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Phase:** 8. QA in the emulator: not started. Phase 7 passed 2026-12-28 (`python -X utf8 tools/inserted.py`: tests,
   lint, phase 6 checks, build, disc compared with the original). Its review findings are fixed: `sys.062` "Formatting..."
   added (unseen in game), code writes checked against `tools/ranges.tsv` with a write log, disc checked by part and movie
-  frame, movie cache keyed on source, code, fonts and output.
+  frame, movie cache keyed on source, code, fonts and output. Second review's 3 Important findings fixed: the built text is
+  read back off the disc (`tools/textcheck.py`: every system-string reference, slot scan with `tools/jp_known_*.txt`, scene,
+  lyric and credit records), and `tests/conftest.py` unpacks the disc before collection. Its Minor one is open (measured-box
+  check still marker-only; `docs/re/markers.md` says 2,225 entries, now 2,226).
 - **On the disc:** script, lyrics, staff roll, system strings, all redrawn pictures, 17 subtitled or recaptioned movies.
   Seen on a cold boot of the English build: dialogue, choices, sound test, karaoke, staff roll (`tools/marker_tour.py`),
   PROLOGUE with subtitles, chapter card 1, the janken title screen. **Every other picture and movie is unseen in game.**

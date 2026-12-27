@@ -19,6 +19,7 @@ SONGS = ("alice.tpk", "rena.tpk", "juri.tpk")
 SONG_CELLS = 16 * (256 // 13)  # KARAOKE's staging buffer, doubled by patch_karaoke()
 # other overlays have no sound test; their save titles move into these unused track-name slots
 TITLE_SLOTS = {"sys.060": "sys.039", "sys.061": "sys.041"}
+SUFFIX = {"sys.056": b"\n\n", "sys.057": b"\n", "sys.058": b"\n\n"}  # line breaks the card routine expects
 
 
 def entries(file):
@@ -154,7 +155,7 @@ def patch_overlay(name, blob, log=None):
         if not e["en"] or not title_screen and e["id"] in TITLE_SLOTS.values():
             continue
         at, raw = e["at"][name], full(e["en"])
-        raw += {"sys.056": b"\n\n", "sys.057": b"\n", "sys.058": b"\n\n"}.get(e["id"], b"")
+        raw += SUFFIX.get(e["id"], b"")
         if e["box"] == "savetitle":
             if len(raw) >= 64:
                 raise ValueError(f"{e['id']}: save title over the 64-byte header field")
