@@ -263,10 +263,8 @@ def con0000(im):
         part.paste(layer, (0, 0), layer)
         im.paste(snap(part, inks), (x, y))
 
-    # the load menu's palette turns the colour of the line under each title magenta, so the letters must not use it
-    line = im.getpixel((0, 15))
-    inks = Image.new("RGB", im.size)
-    inks.putdata([back if c == line else c for c in im.getdata()])
+    # the load menu's palette turns the sheet's other blues magenta: use only the shades of the first title row
+    inks = im.crop((0, 0, 256, 15)).copy()
 
     for x, y, w, text in ((0, 0, 104, "Jabberwocky"), (104, 0, 152, "Venus Overdrive"),
                           (0, 16, 144, "Mad Hacker's Tea Party"), (144, 16, 48, "Extra"), (192, 16, 64, "Fantomas"),

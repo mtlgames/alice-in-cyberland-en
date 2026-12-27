@@ -190,9 +190,21 @@ def scene_jobs():
     return out
 
 
+def stress_card(first):
+    """A card whose five slots name five chapters from `first` on: the game's only list that a player fills.
+    Its base is a real save, made with tools/debug/play.lua (work/saves/{en,jp}.mcd)."""
+    card = bytearray((ROOT / f"work/saves/{DISC}.mcd").read_bytes())
+    struct.pack_into("<5I", card, 0x2200, *range(first, first + 5))
+    path = ROOT / f"work/saves/stress{first}_{DISC}.mcd"
+    path.write_bytes(card)
+    return "--sav", str(path.relative_to(ROOT))
+
+
 def screen_jobs():
     out = {name: (warp, frames, [f"THEN='{then}'"], ("--shot-every", str(every), *extra))
            for name, (warp, frames, every, extra, then) in SCREENS.items()}
+    for first in (1, 2):  # chapters 1 to 5, then 2 to 6
+        out[f"stress{first}"] = ("load", 2400, [], ("--shot-every", "100", *stress_card(first)))
     for name in SONGS:
         out[name][2].append(f"WATCH={{0x8008DFAC,{KARAOKE}}}")  # the cue index
     out["ending"][2].append(f"WATCH_A0={{0x8008C21C,{ENDING}}}")  # measures a line of the roll
@@ -261,6 +273,8 @@ def job_key(disc, name, job):
     """What a run depends on: the archive files its last run read, the resident program, the movie and the scripts."""
     read = logged(RUNS / disc / name / "log.txt", "LOAD")
     files = {n: h for n, h in digests(disc).items() if n in read or n.endswith((".EXE", ".GG"))}
+    if is_scene(name):
+        files.pop("MENU.PAC", None)  # the SYSTEM menu's labels: loaded with every scene, never opened in one
     movie = ROOT / "work" / ("build/str" if disc == "en" else "disc/tree") / f"{job[0][5:]}.STR"
     lua = [hashlib.sha1((ROOT / p).read_bytes()).hexdigest() for p in scripts(name)]
     size = hashlib.sha1(movie.read_bytes()).hexdigest() if job[0].startswith("movie") and movie.exists() else ""

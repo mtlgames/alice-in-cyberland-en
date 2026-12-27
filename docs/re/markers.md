@@ -7,7 +7,7 @@ The tour needs Pillow. The shots stay in work/. No changes to the JSON translati
 
 ## What the gate covers
 
-- 2,225 entries and 1,825 inline name fields in 15 groups. Two layout records stay unchanged. Skip `sys.055`
+- 2,226 entries and 1,825 inline name fields in 15 groups. Two layout records stay unchanged. Skip `sys.055`
   (marquee padding around a single %s) and `staff.174` (three spaces before a heading control) in translation batches.
 - The marker uses the scene pack and key together because keys repeat between packs. The ASCII sample puts the
   short key in the name position. System IDs omit the sys prefix, and the three-cell slot sys.034 says 34M.
