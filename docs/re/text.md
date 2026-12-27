@@ -50,10 +50,17 @@ their `.DAT` copy in length (only writer spelling differences remain) and each o
   (**guess** until the phase-5 build boots). Keep `.SCB` offsets under 0x8000.
 - Overlays and EXE strings: fixed slots; measure per string when they are extracted (phase 4).
 
-## Text outside the scene packs
-- Memory-card messages: 28 Shift-JIS strings each in `ADV`, `MAP`, `EYE`, `TITLE` `.BIN` (four copies, offsets ~0x100-0x1470).
-  No other Shift-JIS kana in any `.BIN`/EXE. They are probably drawn with the BIOS kanji font (**guess**).
-- Staff roll: `sroll.tpk` block 0 is `hFNT` = own font (`cBIT`) + `cSTR` glyph numbers (**guess** from the chunk names; not decoded).
+## Text outside the scene packs - verified (`tools/extract.py`, `tests/test_extract.py`)
+- Shift-JIS: 62 strings, the same list in `MAP`, `ADV`, `EYE`, `TITLE` `.BIN`, all below offset 0x1500, NUL-padded fixed
+  slots: 18 memory-card messages, 37 sound-test track names (pointer pairs `{file, name}` from TITLE 0x404), 5 sound-test
+  screen strings, 2 save-file titles. How they are drawn is not read yet (**guess**: BIOS kanji font). No other
+  Shift-JIS kana in any `.BIN`/EXE, none in `.GG` or outside the `//` comments of `.DAT`.
+- Karaoke lyrics (`alice/rena/juri.tpk`) and staff roll (`sroll.tpk`): the `hFNT` block is `cSTR` + `cBIT`.
+  `cSTR` = tag, u32 size, u32 count, then u16 values: v draws font cell v-1, 0 = blank, 0xFF20 = space, 0xFF0D 0xFF0A =
+  new line, 0xFF40/5B/5F = staff-roll layout (meaning not read). `cBIT` = tag, u32 size, u32 cells, u16 16, u16 13
+  (11 for the staff roll), 4 bytes, then from +0x14 one u16 row (bit 15 = left) per glyph row. Cells named in
+  `tbl/{alice,rena,juri,sroll}.txt` (10 per line). Line timing is probably in `KARAOKE.BIN` or the data around it
+  (**guess**, not read).
+- `MOJI00.TIM` (battle kanji): BATTLE.EXE's 32x32 kanji draw routine (0x80121880) and its ASCII string routines
+  (0x801213xx) have no callers, so the kanji are likely never shown (**guess**; confirm on battle shots in phase 8).
 - Everything else found is drawn art: `docs/re/graphics.md`.
-- Not searched: karaoke lyrics (`KARAOKE.BIN`, the `.tpk` per singer), `DOKA.BIN` (has English staff strings), `BATTLE.EXE`
-  move names (likely glyph lists into `MOJI00.TIM`). `.GG` event bytecode not decoded (phase 2 needs it).

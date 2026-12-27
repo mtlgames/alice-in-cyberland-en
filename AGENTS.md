@@ -4,6 +4,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Commands (run from repo root)
 - Unpack:   `tools/mkpsxiso/mkpsxiso-2.30-win64/dumpsxiso.exe -x work/disc/tree -s work/disc/layout.xml "rom/Alice in Cyberland (Japan).cue"`, then `python -X utf8 tools/pac.py unpack work/disc/tree/ALICE.PAC work/pac`
+- Extract:  `python -X utf8 tools/extract.py` -> `script/` (keeps `en`; codec for insertion lives there too)
 - Build:    `python -X utf8 tools/build.py` -> `build/alice_en.bin` + `.cue` (checks the dump against `rom.sha1` first; `--identity` = no patches, must equal the original)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/alice_en.cue --out work/qa/smoke --frames 2400 --smoke`
