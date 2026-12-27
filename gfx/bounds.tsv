@@ -11,6 +11,7 @@ A05D2000.TIM	lettering and the clean-up under it	4,3,207,25 4,35,127,24 4,68,169
 A06A0401.TIM	lettering and the clean-up under it	35,37,120,23 45,69,30,12 96,69,52,12 10,104,141,38 143,214,98,9 5,218,112,24
 KARA_SPR.TIM	9 px wider than the Japanese on the left; the game draws the whole sheet uncropped (seen in the booted game)	103,79,86,13
 MAP0000.TIM	lettering and the clean-up under it	144,0,52,33 90,6,46,22
+MAP_SIB.TIM	lettering and the clean-up under it	352,222,30,13
 dokabaki.tpk#0.2	lettering and the clean-up under it	176,0,79,116 11,171,106,41 140,171,106,41
 dokabaki.tpk#0.3	lettering and the clean-up under it	0,48,254,130 0,200,240,49
 dokabaki.tpk#2.0	lettering and the clean-up under it	11,16,299,128
@@ -38,6 +39,7 @@ AD_37.BS	lettering and the clean-up under it	62,3,59,24 142,8,86,26
 AD_39.BS	lettering and the clean-up under it	77,7,136,36
 AD_93.BS	lettering and the clean-up under it	74,0,156,34 205,0,33,8 264,17,56,20 201,97,16,21
 AD_94.BS	lettering and the clean-up under it	151,3,90,44 0,12,143,53
+AD_17.BS	lettering and the clean-up under it	21,58,30,38
 AD_97.BS	lettering and the clean-up under it	169,90,65,51
 SALES.TIM	lettering and the clean-up under it	15,23,300,85 16,135,249,23 273,138,31,17 18,168,284,34
 TITLE3.TIM	lettering and the clean-up under it	2,2,125,13

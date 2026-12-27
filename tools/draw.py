@@ -348,6 +348,16 @@ def map0000(im):
     im.paste(Image.fromarray(a))
 
 
+def map_sib(im):
+    # the gate over the shopping street: white brush letters on a red board
+    a = np.asarray(im).copy()
+    part = a[222:235, 352:382]
+    board = max(im.crop((352, 220, 382, 235)).getcolors())[1]
+    part[~near(part, [board], 40)] = board
+    im.paste(Image.fromarray(a))
+    put(im, fit("CENTER", NARROW, (29, 9), WHITE, size=10), 352, 223, 30, 10)
+
+
 # ---- janken minigame ----
 def doka_names(im):
     back = im.getpixel((150, 5))
@@ -635,6 +645,9 @@ def a25d0301(im):
 STILLS = {
     "AD_116A.BS": headline("LEWIS EXHIBITION OPENS", (30, 16, 262, 26)),
     "AD_116B.BS": headline("DIGITAL ART THEFTS CONTINUE", (14, 16, 292, 26)),
+    # はきものは きちんと, a notice on the shoe lockers
+    "AD_17.BS": sign([("erase", (22, 60, 25, 34), lambda a: lum(a) < 57, 1),
+                      ("text", "KEEP\nSHOES\nTIDY", NARROW, (24, 40, 46), (), [(25, 62), (47, 64), (47, 90), (25, 92)])]),
     "AD_118.BS": sign([("erase", (36, 138, 42, 25), bright(60), 1),
                        ("text", "Reception", NARROW, (216, 224, 248), (), [(40, 145), (77, 145), (74, 157), (37, 157)])]),
     "AD_124.BS": sign([("erase", (160, 48, 74, 17), lambda a: lum(a) < 78, 1),
@@ -695,32 +708,42 @@ STILLS = {
 
 INDEXED = {
     "CON0000.TIM": con0000, "A05D2000.TIM": a05d2000, "A06A0401.TIM": a06a0401, "EMER00.TIM": emer00,
-    "KARA_SPR.TIM": kara_spr, "MAP0000.TIM": map0000, "dokabaki.tpk#0.2": doka_names, "dokabaki.tpk#0.3": doka_calls,
+    "KARA_SPR.TIM": kara_spr, "MAP0000.TIM": map0000, "MAP_SIB.TIM": map_sib, "dokabaki.tpk#0.2": doka_names, "dokabaki.tpk#0.3": doka_calls,
     "dokabaki.tpk#2.0": doka_logo, "dokabaki.tpk#3.2": doka_plaque, "dokabaki.tpk#3.3": doka_win,
     "dokabaki.tpk#3.4": doka_lose, "dokabaki.tpk#3.5": doka_luck, "dokabaki.tpk#3.6": doka_strips,
     "006D0300.MBD": mail, "004A0430.MBD": hologram, "tero0001.mbd": tero,
     "TITLE3.TIM": title3, "A25D0301.TIM": a25d0301,
 }
 
-# movie: (first frame, last frame, caption rect, English, font, size); frames counted from 0 at the disc's own rate
+# movie: (first frame, last frame, caption rect, English, font, size); frames counted from 1 at the disc's own rate
 MOVIES = {
-    "PROLOGUE.STR": (26, 70, (84, 96, 150, 30), "Tokyo, 21st Century", SERIF, 18),
-    "S0A.STR": (1, 47, (98, 188, 122, 24), "System Control Room", SANS, 14),
-    "S0P.STR": (13, 999, (62, 186, 190, 26), MINISTRY, NARROW, 15),
+    "PROLOGUE.STR": (26, 72, (84, 96, 150, 30), "Tokyo, 21st Century", SERIF, 18),
+    "S0A.STR": (6, 45, (98, 188, 122, 24), "System Control Room", SANS, 14),
+    "S0P.STR": (16, 999, (62, 186, 190, 26), MINISTRY, NARROW, 15),
+}
+# frame: how strong the caption is there, measured against its full frames; every other frame is 1
+FADES = {
+    "PROLOGUE.STR": {26: 0.2, 27: 0.4, 28: 0.6, 29: 0.85, 69: 0.7, 70: 0.5, 71: 0.3, 72: 0.1},
+    "S0P.STR": {16: 0.2, 17: 0.6},
 }
 
 
-def movie_caption(name, frame):
-    """The frame with its Japanese caption replaced; unchanged when no caption is showing."""
+def caption_ink(p):
+    return (p.min(axis=2) > 95) & (p.max(axis=2) - p.min(axis=2) < 75)
+
+
+def movie_caption(name, frame, number, full):
+    """The frame with its Japanese caption replaced. full: a frame with the caption at full strength, which tells where
+    the letters of a faded one are."""
     _, _, rect, text, face, size = MOVIES[name]
     x, y, w, h = rect
-    a = np.asarray(frame.convert("RGB")).astype(int)[y:y + h, x:x + w]
-    ink = (a.min(axis=2) > 130) & (a.max(axis=2) - a.min(axis=2) < 60)
+    fade = FADES.get(name, {}).get(number, 1)
     im = frame.convert("RGB")
-    if ink.sum() < 60:
-        return im
-    erase(im, rect, lambda p: (p.min(axis=2) > 95) & (p.max(axis=2) - p.min(axis=2) < 75), 2, 3)
-    put(im, fit(text, face, (min(316, w + 60), h), (232, 232, 232), [(1, (16, 16, 24))], size=size), x - 30, y, w + 60, h)
+    letters = caption_ink(np.asarray(full.convert("RGB")).astype(int))
+    erase(im, rect, caption_ink if fade == 1 else lambda p: letters, 2, 3)
+    layer = fit(text, face, (min(316, w + 60), h), (232, 232, 232), [(1, (16, 16, 24))], size=size)
+    layer.putalpha(layer.getchannel("A").point(lambda v: round(v * fade)))
+    put(im, layer, x - 30, y, w + 60, h)
     return im
 
 

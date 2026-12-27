@@ -121,8 +121,7 @@ def movie_problems(name, old, new, cues, rendered=None):
             bad.append(f"{name}: frame {number} changed without a cue")
         elif rendered is not None and any(new[lo:hi] != rendered[lo:hi] for lo, hi in spans):
             bad.append(f"{name}: frame {number} is not the rendered one")
-    # a caption's fade frames have no lettering to replace yet, so only most of its interval has to change
-    if captioned and sum(captioned) * 2 < len(captioned):
+    if not all(captioned):
         bad.append(f"{name}: caption replaced in {sum(captioned)} of {len(captioned)} frames")
     bad += [f"{name}: sector {i} changed after the last frame" for i in range(len(old) // 2336)
             if i not in video and old[i * 2336:(i + 1) * 2336] != new[i * 2336:(i + 1) * 2336]]

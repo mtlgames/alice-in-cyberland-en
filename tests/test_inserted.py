@@ -49,7 +49,8 @@ def test_card_message_pointers_reach_the_english(files, built, name):
         at = struct.unpack_from("<I", files[name], slot)[0] - extract.BASE
         assert built[name][slot:slot + 4] == files[name][slot:slot + 4]
         text = built[name][at:built[name].index(b"\0", at)]
-        assert rows[at]["box"] == "card" and text == insert.full(rows[at]["en"]), hex(slot)
+        assert rows[at]["box"] == "card" and text.decode("cp932").strip("\u3000") == insert.full(rows[at]["en"]).decode("cp932")
+        assert abs(len(text) - len(rows[at]["en"]) - 16) <= 1, f"{rows[at]['id']} is not centred in 16 cells"
         seen.append(rows[at]["id"])
     assert seen[-1] == "sys.062" and len(set(seen)) == 19
 

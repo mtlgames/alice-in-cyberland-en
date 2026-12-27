@@ -366,13 +366,14 @@ def frames_of(data):
     return out
 
 
-def burn(planes, number, seconds, movie, cues):
-    """The frame's planes with its caption replaced and subtitle drawn, or None if it needs neither."""
+def burn(planes, number, seconds, movie, cues, full=None):
+    """The frame's planes with its caption replaced and subtitle drawn, or None if it needs neither.
+    full: a frame (planes) that shows the caption at full strength."""
     was = mdec.to_rgb(*planes)
     rgb, bottom = was, 220
     caption = draw.MOVIES.get(movie)
     if caption and caption[0] <= number <= caption[1]:
-        rgb = np.asarray(draw.movie_caption(movie, Image.fromarray(was)))
+        rgb = np.asarray(draw.movie_caption(movie, Image.fromarray(was), number, Image.fromarray(mdec.to_rgb(*full))))
         _, y, _, h = caption[2]
         if y + h > 176 and not np.array_equal(rgb, was):
             bottom = y - 4
@@ -395,10 +396,13 @@ def movie(src, out, cues):
         size = struct.unpack_from("<I", data, sectors[0] * 2336 + 20)[0]
         payload.append(bytes(b"".join(data[s * 2336 + 40:s * 2336 + 2056] for s in sectors)[:size]))
     ceiling = max(struct.unpack_from("<H", p)[0] for p in payload)  # the game's VLC buffer holds at least this
+    full = None
+    if src.name in draw.MOVIES:
+        full = mdec.decode([payload[draw.MOVIES[src.name][0] + 8]])[0]  # past the fade-in (draw.FADES)
     for start in range(0, len(frames), 150):
         for k, planes in enumerate(mdec.decode(payload[start:start + 150]), start):
             sectors = frames[k]
-            new = burn(planes, k + 1, sectors[0] / 150, src.name, cues)
+            new = burn(planes, k + 1, sectors[0] / 150, src.name, cues, full)
             if new is None:
                 continue
             room = len(sectors) * 2016

@@ -39,11 +39,17 @@ local SPECIAL = {
   battle4 = {0xC, 0xC, u16s(1, 12, 3, 3, 4, 1)},
   battle5 = {0xC, 0xC, u16s(1, 13, 3, 3, 4, 0)},
 }
-for _, n in ipairs({0, 2, 5, 9, 11, 17, 18, 19, 23}) do SPECIAL["map" .. n] = {8, 8, u16s(0, n)} end
-for _, n in ipairs({5, 10, 16, 18, 20, 21, 22, 23, 24, 26, 33, 34, 35}) do SPECIAL["event" .. n] = {4, 4, u16s(n)} end
+for i, args in ipairs({{2, 8, 3, 3, 1, 0}, {4, 10, 3, 3, 3, 2}, {6, 2, 1, 1, 0, 0}, {7, 1, 0, 0, 0, 0}, {7, 4, 2, 2, 2, 0},
+                      {7, 5, 3, 3, 3, 0}, {7, 6, 3, 3, 4, 0}, {7, 7, 2, 2, 2, 0}, {7, 9, 3, 3, 1, 0}}) do
+  SPECIAL["battle" .. i + 5] = {0xC, 0xC, u16s(unpack(args))}
+end
+for _, n in ipairs({0, 2, 5, 7, 9, 11, 13, 15, 17, 18, 19, 23}) do SPECIAL["map" .. n] = {8, 8, u16s(0, n)} end
+for n = 0, 59 do SPECIAL["event" .. n] = {4, 4, u16s(n)} end -- there is an I_CMDnn.BIN for 0-3, 5-37 and 51-59
 for _, n in ipairs({1, 5, 6, 7, 8, 9, 10}) do SPECIAL[("eye%04d"):format(n)] = {5, 5, ("EYE%04d.TIM\0"):format(n)} end
 for n = 1, 6 do SPECIAL["sbti0" .. n] = {0xD, 0xD, "SBTI0" .. n .. ".TIM\0"} end
 SPECIAL.gameover = {0xD, 0xD, "GOV_0000.TIM\0"}
+for w in ([[BANKA BANKB BANKC BANKD OPENING PROLOGUE S0A S0B S0P S1B S1C S1D S2A S2B S5A S5B S6A S6B S6C S6D
+S6Z]]):gmatch("%S+") do SPECIAL["movie" .. w] = {3, 3, "\\" .. w .. ".STR;1\0"} end
 -- Screens behind the title: the 4th value is a route ({frames, buttons}) played after the warp.
 local function title(...)
   local route = {{600, "-"}, {6, "start"}, {200, "-"}}
@@ -71,12 +77,26 @@ if scene then
   end
 end
 
-local warped = false
+local warped, saved = false, nil
+-- Our op has returned: put the script back and run the boot movie's own op, so the game goes on as after power-on.
+-- (Returning into the overwritten bytes stopped the emulator at PC 8002804C.)
+L.on_exec(0x80029750, function()
+  local r = PCSX.getRegisters().GPR.n
+  if not saved or r.sp ~= saved.sp then return end -- a nested script's op
+  for i = 1, #args do mem()[(saved.at + i) % 0x200000] = saved[i] end
+  r.v0 = saved.at
+  saved, WARP_DONE = nil, true
+  L.log("WARP_DONE " .. scene .. " frame " .. L.frame)
+end)
 L.on_exec(0x80029748, function()
   local r = PCSX.getRegisters().GPR.n
   if warped or not scene or r.v0 % 2 ^ 32 ~= u32(OPTABLE + 4 * MOVIE_OP) then return end
   local at = (r.a0 % 2 ^ 32 + 1) % 0x200000
-  for i = 1, #args do mem()[at + i - 1] = args:byte(i) end
+  saved = {at = r.a0 % 2 ^ 32, sp = r.sp}
+  for i = 1, #args do
+    saved[i] = byte(at + i - 1)
+    mem()[at + i - 1] = args:byte(i)
+  end
   r.v0 = u32(OPTABLE + 4 * op)
   warped = true
   for _, step in ipairs(route or {}) do L.press(step[2], step[1]) end

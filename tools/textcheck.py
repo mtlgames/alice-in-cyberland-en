@@ -30,7 +30,7 @@ def wanted(name, e, rows):
             return e["jp"].encode("cp932"), True  # no room, and only TITLE draws track names
     if not e["en"]:
         return e["jp"].encode("cp932"), True
-    return insert.full(e["en"]) + insert.SUFFIX.get(e["id"], b""), False
+    return insert.system_text(e), False
 
 
 def references(data, address):

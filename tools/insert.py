@@ -32,6 +32,12 @@ def full(s):
     return "".join(quotes.get(c) or chr(ord(c) + 0xFEE0) for c in s).encode("cp932")
 
 
+def system_text(e):
+    """The bytes a system string's English takes, without the NUL. The Japanese centres card messages with spaces."""
+    pad = (batches.CELLS["card"] - len(e["en"])) // 2 if e["box"] == "card" else 0
+    return full(" " * pad + e["en"]) + SUFFIX.get(e["id"], b"")
+
+
 # ---- scene scripts ----
 def scene(e):
     if "[c16]" in e["jp"]:
@@ -154,8 +160,7 @@ def patch_overlay(name, blob, log=None):
         # outside TITLE, the spare track-name slots hold the save titles
         if not e["en"] or not title_screen and e["id"] in TITLE_SLOTS.values():
             continue
-        at, raw = e["at"][name], full(e["en"])
-        raw += SUFFIX.get(e["id"], b"")
+        at, raw = e["at"][name], system_text(e)
         if e["box"] == "savetitle":
             if len(raw) >= 64:
                 raise ValueError(f"{e['id']}: save title over the 64-byte header field")

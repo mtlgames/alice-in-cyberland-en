@@ -12,6 +12,7 @@ A05D2000.TIM	redraw	Unknown program file detected / TYPE: Parasite Bomb
 A06A0401.TIM	redraw	Net Diver dialogs
 KARA_SPR.TIM	redraw	V.R ONLINE KARAOKE
 MAP0000.TIM	redraw	Boutique, KARAOKE
+MAP_SIB.TIM	redraw	CENTER on the gate over the shopping street; the red sign by the dog statue is no readable letter
 A06W0161.TIM	keep	greeked specks in chart panels, no readable text
 dokabaki.tpk#0.2	redraw	names, HOW TO PLAY, GAME START
 dokabaki.tpk#0.3	redraw	names and calls; "Round" needs gfx/rects.tsv
@@ -44,7 +45,7 @@ AD_39.BS	redraw	Thank you for coming!
 AD_93.BS	redraw	TOKYO KARAOKE, LIQUOR SHO(P), KARAOKE; the posters are illegible
 AD_94.BS	redraw	Hair Salon ASUKA, DINER, Cut & Perm
 AD_97.BS	redraw	SWEETS, TEA
-AD_17.BS	keep	illegible notice in shadow
+AD_17.BS	redraw	KEEP SHOES TIDY, a notice on the shoe lockers
 AD_23.BS	keep	illegible background signs
 AD_25.BS	keep	English (WAITING), rest illegible
 AD_29.BS	keep	illegible menu boards
