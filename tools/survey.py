@@ -1,6 +1,6 @@
 """Every picture on the disc against gfx/survey.tsv, so a picture with Japanese that gfx/list.tsv forgot fails.
 
-export   work/gfx/all/NNNN.png + names.tsv for every distinct picture (loose, inside .FA/.BIN, FA2 members, .BS, tpk)
+export   work/gfx/all/NNNN.png + names.tsv for every distinct picture (loose, inside .FA/.BIN, FA2 members, .BS, tpk, .SPA)
 ocr      reads them with rapidocr and writes work/gfx/all/ocr.tsv: a hint for the eye, not a verdict
 check    the pictures and movies on the disc are exactly the rows of gfx/survey.tsv, and each `japanese` row is in
          gfx/list.tsv. survey.tsv: file, japanese | none, note
@@ -17,7 +17,8 @@ import fa2  # noqa: E402
 import gfx  # noqa: E402
 import mbd  # noqa: E402
 import pac  # noqa: E402
-import tim  # noqa: E402
+import spa  # noqa: E402
+import tim # noqa: E402
 import tpk  # noqa: E402
 
 TREE, ALL, SURVEY = ROOT / "work/disc/tree", ROOT / "work/gfx/all", ROOT / "gfx/survey.tsv"
@@ -44,6 +45,7 @@ def names():
     out = [n for n, _ in tim.every_tim(data)] + list(members(leaves))
     out += [n for n, _ in leaves if n.upper().endswith(".BS")]
     out += [f"{n}#{i}" for n, b in leaves if n.lower().endswith(".tpk") for i, _, c in tpk.blocks(b) if b"cBIT" in c]
+    out += [f"{n}#{i}" for n, b in leaves if n.upper().endswith(".SPA") for i in range(len(spa.pages(b)))]
     return [n.split("/")[-1] if not n.upper().endswith(".MBD") else n for n in out] + sorted(
         p.name for p in TREE.glob("*.STR"))
 
@@ -60,6 +62,8 @@ def export():
             pics.append((n, tpk.image(dec, found)))
         except Exception as e:  # hFNT blocks: raw font rows, not a picture (docs/re/graphics.md)
             print(n, "not exported:", type(e).__name__)
+    pics += [(f"{n.split('/')[-1]}#{i}", spa.decode(b, i)) for n, b in leaves if n.upper().endswith(".SPA")
+             for i in range(len(spa.pages(b)))]
     stills = sorted({n.split("/")[-1] for n, _ in leaves if n.upper().endswith(".BS")})
     pics += [(n, im) for i in range(0, len(stills), 100) for n, im in gfx.originals(stills[i:i + 100]).items()]
     rows, seen = [], set()

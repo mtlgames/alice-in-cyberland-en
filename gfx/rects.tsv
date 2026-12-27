@@ -1,3 +1,12 @@
 file	offset	was	now	why
 DOKA.BIN	0xB7C8	168,224,24,24	96,224,64,24	u,v,w,h of the 第 cell -> the word "Round" (dokabaki.tpk#0.3)
-DOKA.BIN	0xB7D4	0,0	-40,0	its dx,dy: keeps "Round" clear of the number on its right; check the spot in game
+DOKA.BIN	0xB7D4	0,0	-8,0	its dx,dy: "Round" and the number, 32 px further right, are centred together
+DOKA.BIN	0xB6E4	0,0	32,0	dx,dy of the number 1
+DOKA.BIN	0xB6F8	0,0	32,0	number 2
+DOKA.BIN	0xB70C	0,0	32,0	number 3
+DOKA.BIN	0xB720	0,0	32,0	number 4
+DOKA.BIN	0xB734	0,0	32,0	number 5
+DOKA.BIN	0xB748	0,0	32,0	number 6
+DOKA.BIN	0xB75C	0,0	32,0	number 7
+DOKA.BIN	0xB770	0,0	32,0	number 8
+DOKA.BIN	0xB784	0,0	32,0	number 9

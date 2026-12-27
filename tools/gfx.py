@@ -12,7 +12,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import fa2  # noqa: E402
 import mbd  # noqa: E402
 import pac  # noqa: E402
-import tim  # noqa: E402
+import spa  # noqa: E402
+import tim # noqa: E402
 import tpk  # noqa: E402
 
 str_ = __import__("str")  # tools/str.py, the MDEC helper
@@ -25,7 +26,7 @@ def rows():
 
 
 def originals(names):
-    """{name: RGB image}. Names: FILE.TIM[@hex offset], FILE.BS, FILE.MBD, FILE.tpk#block."""
+    """{name: RGB image}. Names: FILE.TIM[@hex offset], FILE.BS, FILE.MBD, FILE.tpk#block, FILE.SPA#page."""
     leaves = {n.split("/")[-1]: b for n, b in tim.leaves((ROOT / "work/disc/tree/ALICE.PAC").read_bytes())}
     out, stills = {}, []
     for name in names:
@@ -35,6 +36,9 @@ def originals(names):
             file, block = name.split("#")
             found = {str(i): c for i, _, c in tpk.blocks(leaves[file])}[block]
             out[name] = tpk.image(tpk.Decoder(leaves["GG.EXE"], leaves["ENDING.BIN"]), found, name)
+        elif ".SPA#" in name:
+            file, page = name.split("#")
+            out[name] = spa.decode(leaves[file], int(page))
         elif name.upper().endswith(".MBD"):
             continue
         else:

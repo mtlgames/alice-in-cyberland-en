@@ -34,6 +34,39 @@ def test_tpk_rows_decode_with_the_games_decoder():
             assert np.array_equal(pictures.cbit_indices(decoder, {b"cBIT": body})[0], pixels)
 
 
+def test_sprite_pages_and_the_redrawn_one():
+    import spa
+
+    leaves = pictures.disc_files()
+    for name, blob in leaves.items():
+        if name.endswith(".SPA"):
+            spa.pages(blob)  # raises unless its pages end where the file does
+    old = leaves["ANA_02.SPA"]
+    assert pictures.import_spa(old, {0: np.asarray(spa.decode(old, 0))}) == old
+    new = pictures.patch("ANA_02.SPA", old)
+    assert len(new) == len(old) and np.array_equal(np.asarray(spa.decode(new, 0)), pictures.english("ANA_02.SPA#0"))
+
+
+def test_black_lettering_on_opaque_paper_stays_opaque():
+    import tpk
+
+    leaves = pictures.disc_files()
+    decoder = tpk.Decoder(leaves["GG.EXE"], leaves["ENDING.BIN"])
+    sheets = {str(i): f for i, _, f in tpk.blocks(pictures.patch("dokabaki.tpk", leaves["dokabaki.tpk"]))}
+    for index, _, found in tpk.blocks(leaves["dokabaki.tpk"]):
+        if str(index) in ("3.2", "3.3", "3.4", "3.5", "3.6"):
+            clear = [i for i, word in enumerate(tpk.palette(found[b"cCLT"])) if not word]
+            old, new = (np.isin(pictures.cbit_indices(decoder, f)[0], clear) for f in (found, sheets[str(index)]))
+            assert np.array_equal(old, new), index
+
+
+def test_strokes_stay_on_every_line():
+    import draw
+
+    face, stroke = (np.flatnonzero(np.asarray(draw.mask("II\nII", draw.SANS, 15, s)).max(1) > 128) for s in (0, 2))
+    assert (stroke[0], stroke[-1]) == (face[0] - 2, face[-1] + 2)
+
+
 def test_every_movie_cue_fits():
     import json
 

@@ -154,16 +154,21 @@ def pixels(text):
 
 
 def wrap(entry, en):
-    """Dialogue rows as the inserter breaks them: greedy, in the pixels right of the name."""
+    """Dialogue rows as the inserter breaks them: greedy, in the pixels right of the name. A listed option ("2: ...")
+    starts a row, and a last word alone gets the word before it for company."""
     name = label(entry)
     limit = BODY + 90 - max(90, pixels(name) + 15) if name else UNNAMED
     rows = [""]
     for word in en.split(" "):
         longer = f"{rows[-1]} {word}" if rows[-1] else word
-        if pixels(longer) > limit and rows[-1]:
+        if rows[-1] and (pixels(longer) > limit or re.fullmatch(r"\d:", word)):
             rows.append(word)
         else:
             rows[-1] = longer
+    if len(rows) > 1 and " " not in rows[-1] and rows[-2].count(" ") > 1:
+        kept, _, word = rows[-2].rpartition(" ")
+        if pixels(last := f"{word} {rows[-1]}") <= limit:
+            rows[-2:] = [kept, last]
     return rows, limit
 
 

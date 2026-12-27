@@ -25,6 +25,7 @@ import mbd  # noqa: E402
 import mdec  # noqa: E402
 import pac  # noqa: E402
 import tim  # noqa: E402
+import spa  # noqa: E402
 import tpk  # noqa: E402
 
 
@@ -63,13 +64,15 @@ def to_indices(old, was, now, palette, used=None):
     return out
 
 
-def import_tim(blob, rgb):
-    """The TIM with the pixels of `rgb`; 4, 8 and 16 bpp, first CLUT."""
+def import_tim(blob, rgb, solid=False):
+    """The TIM with the pixels of `rgb`; 4, 8 and 16 bpp, first CLUT.
+    solid: black lettering on an opaque ground, so no new pixel may take a CLUT entry that is 0x0000 (transparent)."""
     flags = struct.unpack_from("<I", blob, 4)[0]
     mode, p, clut = flags & 7, 8, None
     if flags & 8:
         n, _, _, cw, _ = struct.unpack_from("<IHHHH", blob, p)
-        clut = [tim.rgb(x) for x in struct.unpack_from(f"<{cw}H", blob, p + 12)]
+        words = struct.unpack_from(f"<{cw}H", blob, p + 12)
+        clut, clear = [tim.rgb(x) for x in words], [i for i, x in enumerate(words) if solid and not x]
         p += n
     n, _, _, words, h = struct.unpack_from("<IHHHH", blob, p)
     start, end = p + 12, p + n
@@ -87,7 +90,7 @@ def import_tim(blob, rgb):
         out = old.astype("<u2").tobytes()
     elif mode == 1:
         old = data.reshape(h, words * 2)
-        out = to_indices(old, was, rgb, clut).astype(np.uint8).tobytes()
+        out = to_indices(old, was, rgb, clut, np.setdiff1d(old, clear)).astype(np.uint8).tobytes()
     elif mode == 0:
         old = np.stack([data & 15, data >> 4], -1).reshape(h, words * 4)
         new = to_indices(old, was, rgb, clut)
@@ -95,6 +98,19 @@ def import_tim(blob, rgb):
     else:
         raise ValueError(f"TIM mode {mode}")
     return blob[:start] + out + blob[end:]
+
+
+def import_spa(blob, wanted):
+    """The sprite file with pages {number: RGB} redrawn; 8-bit pages only."""
+    for page, rgb in wanted.items():
+        colours, at, w, h, bits = spa.pages(blob)[page]
+        assert bits == 8 and rgb.shape == (h, w, 3)
+        old = np.frombuffer(blob, np.uint8, w * h, at).reshape(h, w)
+        new = to_indices(old, np.asarray(spa.decode(blob, page)), rgb, spa.palette(blob, colours)).astype(np.uint8)
+        if ((new == 0) != (old == 0)).any():
+            raise ValueError(f"page {page}: a pixel turned transparent or opaque")
+        blob = blob[:at] + new.tobytes() + blob[at + w * h:]
+    return blob
 
 
 # ---- tpk ----
@@ -166,7 +182,9 @@ def import_tpk(blob, wanted, exe, overlay):
                 here = banks == bank
                 new[here] = to_indices(old[here], was[here], rgb[here], palette[16 * bank:16 * bank + 16])
         else:
-            new = to_indices(old, was, rgb, palette)
+            # CLUT 0x0000 decodes to black but is transparent in game; these sheets are only lettered on opaque paper
+            clear = [i for i, word in enumerate(tpk.palette(found[b"cCLT"])) if not word]
+            new = to_indices(old, was, rgb, palette, np.setdiff1d(old, clear))
         chunk = found[b"cBIT"]
         stream = pack_rows(new, (2, 4) if depth == 4 else (2, 8))
         if 0x20 + len(stream) > len(chunk):
@@ -321,6 +339,8 @@ def patch(name, blob, log=None):
     if mine and name.lower().endswith(".tpk"):
         leaves = disc_files()
         return import_tpk(blob, {n.split("#")[1]: english(n) for n in mine}, leaves["GG.EXE"], leaves["ENDING.BIN"])
+    if mine and name.upper().endswith(".SPA"):
+        return import_spa(blob, {int(n.split("#")[1]): english(n) for n in mine})
     if mine and name.upper().endswith(".BS"):
         planes = mdec.decode([blob])[0]
         rgb = english(mine[0])
@@ -328,7 +348,7 @@ def patch(name, blob, log=None):
             changed = (np.asarray(im.convert("RGB")) != rgb).any(-1)
         return mdec.encode(mdec.paste(planes, rgb, changed), len(blob))
     if mine:
-        return import_tim(blob, english(mine[0]))
+        return import_tim(blob, english(mine[0]), solid=mine[0] == "EMER00.TIM")
     return rects(name, blob, log)
 
 

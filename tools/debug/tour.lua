@@ -51,7 +51,7 @@ local function known(key)
 end
 
 local viewing = WANT_DIALOG ~= nil
-local key, choice, since, page, shotAt = nil, false, 0, 0, nil
+local key, choice, since, page, shotAt, typed = nil, false, 0, 0, nil, nil
 local swapped, answered = {}, {}
 local function ask(list, isChoice)
   if not inScene() then return end
@@ -65,7 +65,7 @@ local function ask(list, isChoice)
   end
   -- the scene asks again every frame while a line is up; P5S151A asks a choice with the key of the line before it
   if k == key and isChoice == choice then return end
-  key, choice, since, page, shotAt = k, isChoice, L.frame, 0, nil
+  key, choice, since, page, shotAt, typed = k, isChoice, L.frame, 0, nil, nil
   L.log(("TEXT %08X frame %d"):format(k, L.frame))
 end
 L.on_exec(0x80098A24, function() ask(WANT_DIALOG, false) end)
@@ -103,6 +103,8 @@ L.on_frame(function()
     for _ = 2, n do L.press("down", 6); L.press("-", 14) end
     shotAt = L.frame + 20 * n
   elseif L.frame - since > 3 and byte(TYPING) == 0 and byte(DONE) == 1 then
+    typed = typed or L.frame
+    if L.frame < typed + 15 then return end -- both flags are up while a quote after the last full stop is still to come
     L.shot(("t_%08X"):format(key))
     shotAt = L.frame
   end

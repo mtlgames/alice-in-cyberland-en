@@ -41,4 +41,4 @@ TITLE.BIN	a574	a575	save title address
 TITLE.BIN	a578	a61f	save title copy
 TITLE.BIN	c824	cfff	past the original end: strings too long for their slots
 KARAOKE.BIN	f14	f15	font staging buffer size
-DOKA.BIN	b7c8	b7d7	gfx/rects.tsv uv edits
+DOKA.BIN	b6e4	b7d7	gfx/rects.tsv uv edits

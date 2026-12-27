@@ -45,6 +45,8 @@ AD_39.BS	redraw	Thank you for coming!
 AD_93.BS	redraw	TOKYO KARAOKE, LIQUOR SHO(P), KARAOKE; the posters are illegible
 AD_94.BS	redraw	Hair Salon ASUKA, DINER, Cut & Perm
 AD_97.BS	redraw	SWEETS, TEA
+ANA_02.SPA#0	redraw	Digital Art Thefts Continue, on the two slanted screens beside AD_146; mirrored on the left one, as in the original
+CON00.SPA#0	keep	old copy of the menu labels; no program on the disc names the file
 AD_17.BS	redraw	KEEP SHOES TIDY, a notice on the shoe lockers
 AD_23.BS	keep	illegible background signs
 AD_25.BS	keep	English (WAITING), rest illegible

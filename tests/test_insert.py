@@ -17,6 +17,17 @@ if not (extract.ROOT / "work/disc/tree/ALICE.PAC").exists():
 ROWS = {e["id"]: e for e in insert.entries("system.json")}
 
 
+def test_wrap_leaves_no_word_alone_and_lists_options_on_rows():
+    rows = insert.batches.wrap({"speaker": ""}, "Choose one. 1: Open up, please. 2: Open the gate, please.")[0]
+    assert rows == ["Choose one.", "1: Open up, please.", "2: Open the gate, please."]
+    for path in (extract.SCRIPT / "scene").glob("*.json"):
+        for e in insert.entries(f"scene/{path.name}"):
+            if "[c16]" not in e["jp"]:
+                rows, limit = insert.batches.wrap(e, e["en"])
+                assert " ".join(rows).strip() == e["en"].strip() and all(insert.batches.pixels(r) <= limit for r in rows)
+                assert len(rows) == 1 or " " in rows[-1], (e["id"], rows)
+
+
 def test_scene_stream_spells_the_english():
     rows = insert.entries("scene/P1S020A.json")
     for e in rows:

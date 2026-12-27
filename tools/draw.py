@@ -45,6 +45,8 @@ def mask(text, name, size, stroke=0, aa=True, gap=0, align="center"):
     x0, y0, x1, y1 = d.multiline_textbbox((0, 0), text, **kw)
     pad = 6
     im = Image.new("L", (int(x1 - x0) + 2 * pad + 2, int(y1 - y0) + 2 * pad + 2), 0)
+    # Pillow sets stroked lines further apart; take that back, or line 2's stroke slides off its letters
+    kw["spacing"] -= d.textbbox((0, 0), "A", font=f, stroke_width=stroke)[3] + stroke - d.textbbox((0, 0), "A", font=f)[3]
     ImageDraw.Draw(im).multiline_text((pad - x0, pad - y0), text, fill=255, stroke_width=stroke, **kw)
     return im if aa else im.point(lambda v: 255 if v >= 110 else 0)
 
@@ -257,11 +259,18 @@ def con0000(im):
         d = ImageDraw.Draw(layer)
         d.text((1, h - 4), text, blue, f, anchor="ls", stroke_width=1, stroke_fill=blue)
         d.text((1, h - 4), text, white, f, anchor="ls")
-        im.paste(layer, (x, y), layer)
+        part = im.crop((x, y, x + w, y + h))
+        part.paste(layer, (0, 0), layer)
+        im.paste(snap(part, inks), (x, y))
+
+    # the load menu's palette turns the colour of the line under each title magenta, so the letters must not use it
+    line = im.getpixel((0, 15))
+    inks = Image.new("RGB", im.size)
+    inks.putdata([back if c == line else c for c in im.getdata()])
 
     for x, y, w, text in ((0, 0, 104, "Jabberwocky"), (104, 0, 152, "Venus Overdrive"),
                           (0, 16, 144, "Mad Hacker's Tea Party"), (144, 16, 48, "Extra"), (192, 16, 64, "Fantomas"),
-                          (0, 32, 112, "Cybernarchist"), (112, 32, 32, "Zone")):
+                          (0, 32, 104, "Cybernarchist"), (104, 32, 40, "Zone")):
         label(x, y, w, text, 13, 15)  # row 15 is the selection line
     for x, y, w, text in ((144, 32, 48, "Save"), (192, 32, 64, "Sound"), (0, 48, 48, "Load"), (48, 48, 80, "Config"),
                           (128, 48, 48, "Color"), (176, 48, 80, "Message"), (0, 64, 48, "Voice"),
@@ -276,8 +285,12 @@ def con0000(im):
 def a05d2000(im):
     back = im.getpixel((250, 250))
     box(im, 0, 0, 216, 128, back)
-    for y, text in ((2, "Unknown program"), (34, "file detected"), (66, "TYPE: Parasite"), (98, "Bomb")):
-        put(im, lettering(text, SERIF, 25, WHITE), 4, y + 2)
+    # the window shows two cells side by side as one 272 px row: `cut` px of the upper one, then the lower one
+    for y, cut, text in ((0, 200, "Unknown program file detected"), (64, 216, "TYPE: Parasite Bomb")):
+        row = Image.new("RGB", (272, 32), back)
+        put(row, lettering(text, SERIF, 19, WHITE), 4, 0, 264, 32)
+        im.paste(row.crop((0, 0, cut, 32)), (0, y))
+        im.paste(row.crop((cut, 0, 272, 32)), (0, y + 32))
 
 
 def a06a0401(im):
@@ -599,6 +612,27 @@ def ad_146(im):
     sign(food([(15, 10), (52, 14), (52, 26), (15, 22)], (12, 6, 44, 22)))(im)
 
 
+def ana_02(im):
+    """The studio on two slanted screens. The left one is a mirror image, headline included; its text runs off the edge."""
+    was = np.asarray(im).astype(int)
+    r, g, b = was[..., 0], was[..., 1], was[..., 2]
+    clear = was.max(-1) == 0  # black is the sprite's transparent colour
+    yellow = (abs(r - g) < 50) & (b < g - 25)
+    letters = cv2.dilate(yellow.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    band = Image.new("1", im.size)
+    for quad in ([(0, 0), (79, 15), (74, 28), (0, 18)], [(6, 114), (119, 87), (119, 107), (12, 125)]):
+        ImageDraw.Draw(band).polygon(quad, fill=1)
+    a = np.asarray(im).copy()
+    a[np.asarray(band) & letters & ~clear & (yellow | (r < b + 15))] = (74, 74, 139)  # the wall; brown hair stays
+    im.paste(Image.fromarray(a))
+    look = "Digital Art Thefts Continue", SANS, (248, 240, 0), [(3, (32, 32, 82))]
+    sign([("text", *look, [(76, 19), (-21, 0), (-23, 12), (73, 29)]),
+          ("text", *look, [(12, 115), (111, 94), (113, 106), (15, 125)])])(im)
+    a = np.asarray(im).copy()
+    a[clear] = 0
+    im.paste(Image.fromarray(a))
+
+
 def ad_39(im):
     cx, cy, r = 139.0, 133.0, 116.0
     yy, xx = np.indices((im.height, im.width))
@@ -712,7 +746,7 @@ INDEXED = {
     "dokabaki.tpk#2.0": doka_logo, "dokabaki.tpk#3.2": doka_plaque, "dokabaki.tpk#3.3": doka_win,
     "dokabaki.tpk#3.4": doka_lose, "dokabaki.tpk#3.5": doka_luck, "dokabaki.tpk#3.6": doka_strips,
     "006D0300.MBD": mail, "004A0430.MBD": hologram, "tero0001.mbd": tero,
-    "TITLE3.TIM": title3, "A25D0301.TIM": a25d0301,
+    "TITLE3.TIM": title3, "A25D0301.TIM": a25d0301, "ANA_02.SPA#0": ana_02,
 }
 
 # movie: (first frame, last frame, caption rect, English, font, size); frames counted from 1 at the disc's own rate

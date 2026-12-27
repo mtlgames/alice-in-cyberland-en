@@ -198,7 +198,7 @@ def screen_jobs():
     out["ending"][2].append(f"WATCH_A0={{0x8008C21C,{ENDING}}}")  # measures a line of the roll
     out["sound"] = sound_job()
     messages = [title_strings(DISC)[e["id"]] for e in insert.entries("system.json") if e["box"] in ("card", "savetitle")]
-    out["cards"] = ("load", 2000 + 40 * len(messages) + 100, ["CYCLE_AT=2000", f"CYCLE={lua_keys(f'{a:X}' for a in messages)}",
+    out["cards"] = ("load", 2000 + 120 * len(messages) + 100, ["CYCLE_AT=2000", f"CYCLE={lua_keys(f'{a:X}' for a in messages)}",
                                                              *strings_vars()], ())
     for path in sorted((ROOT / "script/movie").glob("*.json")):
         cues = json.loads(path.read_text("utf-8"))["entries"]
@@ -410,8 +410,9 @@ def screen_sheet(name):
     folder, missing = RUNS / "en" / name, []
     shots = [p for p in sorted(folder.glob("[fm][0_]*.png")) if p.stem[0] == "m" or int(p.stem[1:]) >= WARP + 10]
     # no two of these shots are alike by design; a still screen elsewhere is kept once
-    kept = shots if name.startswith("movie") or name in ("sound", "cards") else changed(shots, 0.004 if name in (
-        "config", "save", "card_scene", "card_map") else 0.01)
+    least = (0.004 if name in ("config", "save", "card_scene", "card_map")
+             else 0.06 if name.startswith(("event", "battle", "map")) else 0.01)  # these move all the time
+    kept = shots if name.startswith("movie") or name in ("sound", "cards") else changed(shots, least)
     if name.startswith("movie"):
         cues = ROOT / f"script/movie/{name[5:]}.json"
         ids = [c["id"] for c in json.loads(cues.read_text("utf-8"))["entries"]] if cues.exists() else []

@@ -1,7 +1,9 @@
 -- Screens behind menus, and the system strings. Stack it on warp.lua (tools/tour.py does).
 -- THEN: route ("6 up;60 -;6 circle") played after the warp's own, from frame 900.
 -- STRS: {[address] = true}, first bytes of overlay STRS_IN's strings: logs "TEXT <address>" when the game reads one.
--- CYCLE: addresses; from frame CYCLE_AT the message box shows each for 40 frames, shot as m_<address>.png.
+-- CYCLE: addresses; from frame CYCLE_AT the message box shows each for HOLD frames, shot as m_<address>.png. While the
+-- game retries the card it draws the box only every 95 frames.
+local HOLD = 120
 local mem = PCSX.getMemPtr
 local function overlay() return mem()[0x2645C] end
 
@@ -52,13 +54,13 @@ end
 if CYCLE then
   L.on_exec(0x80046358, function() -- draw a full-width string: a1 = text
     local at = L.frame - CYCLE_AT
-    local a = at >= 0 and CYCLE[math.floor(at / 40) + 1]
+    local a = at >= 0 and CYCLE[math.floor(at / HOLD) + 1]
     if overlay() == STRS_IN and a then PCSX.getRegisters().GPR.n.a1 = a end
   end)
   L.on_frame(function()
     local at = L.frame - CYCLE_AT
-    local a = at >= 0 and CYCLE[math.floor(at / 40) + 1]
-    if a and at % 40 == 25 then L.shot(("m_%08X"):format(a)) end
-    if at > 40 * #CYCLE then L.stop() end
+    local a = at >= 0 and CYCLE[math.floor(at / HOLD) + 1]
+    if a and at % HOLD == HOLD - 5 then L.shot(("m_%08X"):format(a)) end
+    if at > HOLD * #CYCLE then L.stop() end
   end)
 end

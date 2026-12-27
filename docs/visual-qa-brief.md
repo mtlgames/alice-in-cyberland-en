@@ -42,6 +42,13 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - a map or scene still loading after a warp;
 - anything identical in the original's sheet.
 - the title logo ありす with "ALICE in Cyberland" under it: kept by a ruling;
+- the same あ り す logo embossed as the pink wallpaper of the janken instructions, and English the original already had
+  in its art (the "CYBER LAND" window title, the striped "1P VS CPU" plates);
+- main menu, system menu and staff roll: labels start at one left edge, and the roll scrolls off both screen edges;
+- karaoke lyrics sit on the game's 8 px cells, so a line may be up to 4 px off centre;
+- the janken strip reads sideways: the original's is a vertical one;
+- card messages lie over the menu they came from, as in the original;
+- Juri says "that geezer kitty" of the Geezer Cat: she describes him there, the Japanese does not name him;
 - in backgrounds and stills: notices and signs too small or blurred to read, scribbles;
 - movies: the Japanese speech stays, English subtitles sit at the bottom; a card such as "Tokyo, 21st Century" is a
   redrawn caption;
