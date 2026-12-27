@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build not started (phase 2 debug tool passed 2026-12-28). No build yet.
+- **Phase:** 4. Extract not started (phase 3 identity build passed 2026-12-28).
 - **Done:**
   - Setup: emulator, BIOS, disc tools, hooks. The original disc boots, takes pad input and runs Lua headless. Keyboard input
     in the emulator's own window was not tried (unattended session).
@@ -12,8 +12,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Debug tool (`docs/re/engine.md`): `tools/debug/warp.lua` reaches all 131 scene packs, battles, maps, events, title
     menu, config, load, karaoke, DOKA, subtitle cards, game over and ending from a cold boot (179 scenes,
     `scenes.tsv`); `tools/debug/viewer.lua` shows a pack's strings in the game's own box. A full regen takes ~12 min.
+  - Identity build: `tools/build.py` (`--identity` = byte-identical to the dump; `tests/test_identity.py`). Patches go
+    in `build.patch()` (ALICE.PAC files, nested packs recursed; `pac.pack`); built image boots (smoke ok).
 - **Next:**
-  1. Phase 3: `tools/build.py`, unpack/repack with no edits, byte-identical as a test.
+  1. Phase 4: extract text to `script/` with a roundtrip test.
   2. Screenshot the "Not yet seen" items in `docs/re/graphics.md` (now reachable with the warp).
 - **For phase 4 (extract):** text not mapped yet: BATTLE.EXE move names (`MOJI00.TIM` kanji), karaoke lyrics, staff roll
   (`sroll.tpk` `cSTR`), memory-card messages (Shift-JIS, four overlays).

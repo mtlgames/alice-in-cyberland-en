@@ -1,4 +1,5 @@
-"""pac.py: ALICE.PAC archive. Directory of 20-byte records (name[12], u32 offset, u32 size), then the files.
+"""pac.py: ALICE.PAC archive. Directory of 20-byte records (name[12], u32 offset, u32 size), an empty record, then
+the files, each padded with zeros to 4 bytes. pack(unpacked) gives the original bytes back.
 
     python -X utf8 tools/pac.py list   ALICE.PAC
     python -X utf8 tools/pac.py unpack ALICE.PAC OUTDIR
@@ -18,6 +19,26 @@ def entries(data):
         name, off, size = REC.unpack_from(data, pos)
         out.append((i, name.split(b"\0")[0].decode("ascii", "replace"), off, size))
     return out
+
+
+def files(data):
+    """[(name, bytes)] in directory order, without the closing empty record."""
+    return [(name, data[off:off + size]) for _, name, off, size in entries(data) if name]
+
+
+def pad(blob):
+    return blob + bytes(-len(blob) % 4)
+
+
+def pack(items):
+    """[(name, bytes)] -> archive."""
+    offset = (len(items) + 1) * REC.size
+    directory, body = [], []
+    for name, blob in items:
+        directory.append(REC.pack(name.encode("ascii"), offset, len(blob)))
+        body.append(pad(blob))
+        offset += len(body[-1])
+    return b"".join(directory + [bytes(REC.size)] + body)
 
 
 def main():
