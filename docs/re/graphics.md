@@ -68,5 +68,7 @@ downscaled sheets: faint or tiny text could be missed.
 
 ## Left as is
 - `TITLE01.TIM`, `ELOGO.TIM`: logo with "ALICE in Cyberland" (D5).
-- `SALES.TIM`, `TITLE3.TIM` ("PS EXPO ばーじょん"): trade-show screens (**guess**: unused in retail).
+- `MOJI00.TIM`: never drawn (D12). `SALES.TIM` and `TITLE3.TIM` are redrawn although nothing on the disc loads them.
+- `gfx/survey.tsv` rules on all 1,542 pictures and movies; `tools/survey.py check` fails on one missing there or on a
+  Japanese one missing from `gfx/list.tsv`.
 - `csel.tpk`: PLAYER SELECT, ALICE/RENA/JURI, Now Loading are already English.

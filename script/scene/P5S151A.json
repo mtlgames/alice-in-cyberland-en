@@ -16,7 +16,7 @@
 {"id": "P5S151A.05A15120", "speaker": "ギデオン", "box": "dialog", "jp": "！！　セラ？", "en": "!! Sera?", "src": "[a:15,0][d:0][c:7]【ギデオン[d:1]】[d:0]　[d:6]！！[d:3]　セ[d:1]ラ[d:6]？[d:3][nil][cmd:0]"},
 {"id": "P5S151A.05A15130", "speaker": "セラ", "box": "dialog", "jp": "ひさしぶりだね、ギデオン。", "en": "It's been a while, Gideon.", "src": "[a:15,0][d:0][c:7]【セ　ラ】　[d:3]ひさしぶりだ[d:1]ね[d:6]、[d:3]ギデオ[d:1]ン[d:6]。[d:3][nil][cmd:0]"},
 {"id": "P5S151A.05A15140", "speaker": "ギデオン", "box": "dialog", "jp": "バカなマネすんな。あいつ[n]は自分自身が爆弾なんだぞ！", "en": "Don't do anything stupid. That thing's a living bomb!", "src": "[a:15,0][d:0][c:7]【ギデオン】　[d:3]バカなマネすん[d:1]な[d:6]。[d:3]あい[a:-195,19]つ[a:15,0]は自分自身が爆弾なんだ[d:1]ぞ[d:6]！[d:3][nil][cmd:0]"},
-{"id": "P5S151A.05A15150", "speaker": "セラ", "box": "dialog", "jp": "だからパウダーは調整してあ[n]るって。", "en": "That's why I adjusted the powder.", "src": "[a:15,0][d:0][c:7]【セ　ラ】　[d:3]だからパウダーは調整して[a:-195,19]あ[a:15,0]るっ[d:1]て[d:6]。[d:3][nil][cmd:0]"},
+{"id": "P5S151A.05A15150", "speaker": "セラ", "box": "dialog", "jp": "だからパウダーは調整してあ[n]るって。", "en": "I know. That's why I adjusted the powder.", "src": "[a:15,0][d:0][c:7]【セ　ラ】　[d:3]だからパウダーは調整して[a:-195,19]あ[a:15,0]るっ[d:1]て[d:6]。[d:3][nil][cmd:0]"},
 {"id": "P5S151A.05A15160", "speaker": "ギデオン", "box": "dialog", "jp": "どうやってここまで………？", "en": "How did you get here...?", "src": "[a:15,0][d:0][c:7]【ギデオン】　[d:3]どうやってここまで……[d:1]…[d:6]？[d:3][nil][cmd:0]"},
 {"id": "P5S151A.05A15170", "speaker": "セラ", "box": "dialog", "jp": "ありすちゃんの通したパスを[n]無理やりね。", "en": "I forced my way in on the path Alice-chan opened.", "src": "[a:15,0][d:0][c:7]【セ　ラ】　[d:3]ありすちゃんの通したパス[a:-195,19]を[a:15,0]無理やり[d:1]ね[d:6]。[d:3][nil][cmd:0]"}
 ]}

@@ -243,7 +243,7 @@ class Markers:
 
     def validate(self):
         """Every extracted id has exactly one destination, plus any inline speaker."""
-        paths = extract.SCRIPT.rglob("*.json")
+        paths = [p for p in extract.SCRIPT.rglob("*.json") if p.parent.name != "movie"]  # spoken, no text on the disc
         rows = [e for p in paths for e in entries(p.relative_to(extract.SCRIPT))]
         expected = {e["id"] for e in rows} - EXCLUDE
         expected.update(e["id"]+"#name" for e in rows if e["speaker"])

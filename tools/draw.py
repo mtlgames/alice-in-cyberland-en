@@ -611,6 +611,25 @@ def ad_39(im):
         at += w
 
 
+# ---- leftovers no code or script names: a sales notice, a trade-show label, an animator's note ----
+def sales(im):
+    box(im, 0, 0, *im.size, BLACK)
+    put(im, fit("ALICE", SANS, (170, 60), WHITE, [(4, (0, 152, 248))], 60), 14, 26, 170, 72)
+    put(im, fit("in\nCYBERLAND", SANS, (120, 50), (0, 248, 0), (), 20, align="left"), 190, 40, 120, 56, "l")
+    put(im, fit("ON SALE DECEMBER '96", SANS, (290, 30), (248, 40, 0), (), 24), 0, 132, 320, 30)
+    put(im, fit("COMING SOON!!", SANS, (290, 40), (248, 248, 0), (), 36), 0, 166, 320, 42)
+
+
+def title3(im):
+    box(im, 0, 0, *im.size, BLACK)
+    put(im, pixel("PS EXPO Version", "7x13B.bdf", WHITE), 0, 0, 128, 16)
+
+
+def a25d0301(im):
+    box(im, 20, 40, 54, 16, WHITE)
+    put(im, pixel("Top left", "6x13B.bdf", (248, 200, 176)), 20, 40, 54, 16)
+
+
 STILLS = {
     "AD_116A.BS": headline("LEWIS EXHIBITION OPENS", (30, 16, 262, 26)),
     "AD_116B.BS": headline("DIGITAL ART THEFTS CONTINUE", (14, 16, 292, 26)),
@@ -666,6 +685,10 @@ STILLS = {
         ("text", "SWEETS", NARROW, (208, 192, 200), (), [(173, 97), (210, 92), (210, 103), (173, 108)]),
         ("erase", [(216, 102), (233, 104), (224, 139), (208, 131)], bright(75), 1),
         ("text", "TEA", ROUND, (184, 208, 232), (), [(207, 117), (233, 109), (228, 126), (203, 135)])]),
+    # the first letter of an address plate that runs round the pole, over its block number 4-11
+    "06B0600.BS": sign([("erase", (215, 1, 28, 38), lambda a: a[..., 2] > a[..., 1] - 45, 2),
+                        ("text", "T", SANS, (232, 208, 224), [(3, (104, 64, 88))], [(220, 5), (240, 5), (240, 33), (220, 33)])]),
+    "SALES.TIM": sales,
 }
 
 INDEXED = {
@@ -674,6 +697,7 @@ INDEXED = {
     "dokabaki.tpk#2.0": doka_logo, "dokabaki.tpk#3.2": doka_plaque, "dokabaki.tpk#3.3": doka_win,
     "dokabaki.tpk#3.4": doka_lose, "dokabaki.tpk#3.5": doka_luck, "dokabaki.tpk#3.6": doka_strips,
     "006D0300.MBD": mail, "004A0430.MBD": hologram, "tero0001.mbd": tero,
+    "TITLE3.TIM": title3, "A25D0301.TIM": a25d0301,
 }
 
 # movie: (first frame, last frame, caption rect, English, font, size); frames counted from 0 at the disc's own rate

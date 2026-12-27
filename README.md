@@ -13,10 +13,10 @@ helps most.
 
 | Part | Status |
 |---|---|
-| Dialogue / story | Not started (format decoded) |
-| Menus, battle, system messages | Not started |
-| Title screen, graphics with text | Not started |
-| Songs, voiced movies, credits roll | Not started |
+| Dialogue / story | Translated, not in the game yet |
+| Menus, battle, system messages | Translated, not in the game yet |
+| Title screen, graphics with text | Redrawn, not in the game yet |
+| Songs, voiced movies (subtitles), credits roll | Translated, not in the game yet |
 
 ## What's here
 

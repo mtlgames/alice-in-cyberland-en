@@ -5,6 +5,7 @@
                                                           shipped English; FILE: only the lines over their box, for
                                                           a fit agent to shorten and `fix` to apply
     python -X utf8 tools/batches.py merge bNNN ... [--overwrite]   check, then write the English into script/
+    python -X utf8 tools/batches.py export bNNN ...       write a merged batch's output file again, from script/
     python -X utf8 tools/batches.py fix FILE [--dry] [--since PAIRS]   review fixes, id<TAB>English rows from any
                                                           batches: check, then overwrite (--dry: check only); --since:
                                                           skip and list rows whose English changed after that pairs file
@@ -30,6 +31,7 @@ import hashlib
 import json
 import re
 import sys
+import textwrap
 from collections import Counter
 from pathlib import Path
 
@@ -178,8 +180,22 @@ def width(line, entry):
     return len(line.encode()) if WIDTH_UNIT == "bytes" else len(line)
 
 
+SUBTITLE, READ = 40, 20  # movie subtitles: characters per line (two lines at most), and per second
+
+
+def subtitle_problems(entry, en):
+    """script/movie/*.json: two lines, long enough on screen to read. start and end are seconds from the movie's start."""
+    seconds, rows = entry["end"] - entry["start"], textwrap.wrap(en, SUBTITLE)
+    bad = [f"{len(rows)} subtitle lines"] if len(rows) > 2 else []
+    if seconds < 0.8 or len(en) > READ * seconds:
+        bad.append(f"{len(en)} characters in {seconds:.1f} s")
+    return bad
+
+
 def width_problems(entry, en):
     """Over the box's real limit (docs/boxes.tsv)."""
+    if entry.get("box") == "movie":
+        return subtitle_problems(entry, en)
     if box := CELLS.get(entry.get("box")):
         return [f"over the {box} limit"] if max(map(len, lines(en))) > box else []
     if "[c16]" in entry["jp"]:
@@ -212,6 +228,25 @@ def story(synopsis):
                     doc = json.loads(path.read_text(encoding="utf-8"))
                     out[-1][1].extend(doc[ENTRIES] if isinstance(doc, dict) else doc)
     return out
+
+
+def forks():
+    """{id: "-- ..." lines to show before it}, from tbl/branches.tsv (tools/branches.py): the first line of each answer's
+    run, and the line where the answers meet."""
+    notes = {}
+    path = ROOT / "tbl/branches.tsv"
+    for choice, option, ids, meet in [r for r in map(lambda s: s.split("\t"), path.read_text(
+            encoding="utf-8").splitlines()[1:])] if path.exists() else ():
+        pack = choice.split(".")[0]
+        ids = [f"{pack}.{i}" for i in ids.split()]
+        if ids:
+            then = f"then on to {pack}.{meet}" if meet else "then the scene ends or branches again"
+            notes.setdefault(ids[0], []).append(
+                f"-- ONLY after answer {option} of {choice}: {ids[0]} to {ids[-1]}, {then}\n")
+        note = f"-- every answer of {choice} goes on here\n"
+        if meet and note not in notes.setdefault(f"{pack}.{meet}", []):
+            notes[f"{pack}.{meet}"].append(note)
+    return {i: "".join(n) for i, n in notes.items()}
 
 
 TABLES = []  # the project's .tbl files (HEX=glyph lines), relative to the repo: their glyphs count as encodable
@@ -530,7 +565,8 @@ def pairs(names, out, lang2=None):
             if j and n != show[j - 1] + 1:
                 text.append("   ...")
             e, k = entries[n], keys[n]
-            text.append(f"{'>>' if k in want else '  '} {k} | {e['jp']}")
+            who = f"{e['speaker']}: " if e.get("box") == "movie" else ""  # heard, not read off the box: the review checks it
+            text.append(f"{'>>' if k in want else '  '} {k} | {who}{e['jp']}")
             text.append(f"   {english[k]}")
             if lang2:
                 text.append(f"   [{lang2}] {e.get(lang2, '')}")
@@ -546,14 +582,16 @@ def pairs(names, out, lang2=None):
 
 
 def chapters(synopsis, out):
-    """One file per chapter for the story pass, `>> id | speaker | JP` / EN in story order (story() maps them)."""
+    """One file per chapter for the story pass, `>> id | speaker | JP` / EN in story order (story() maps them), with
+    `-- ` lines where the answers of a choice part and meet."""
     out.mkdir(parents=True, exist_ok=True)
-    placed, written = set(), set()
+    placed, written, notes = set(), set(), forks()
     for n, (name, entries) in enumerate(story(synopsis), 1):
         slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or "chapter"
         path = out / f"{n:02d}_{slug}.txt"
         rows = [f">> {entry_key(e)} | {e.get('speaker', '')} | {e['jp']}\n   {e.get('en', '')}\n" for e in entries if e.get("jp")]
-        path.write_text("".join(rows) + f"## END - {len(rows)} entries\n", encoding="utf-8", newline="\n")
+        shown = [e["id"] for e in entries if e.get("jp")]
+        path.write_text("".join(notes.get(i, "") + r for i, r in zip(shown, rows)) + f"## END - {len(rows)} entries\n", encoding="utf-8", newline="\n")
         placed |= {entry_key(e) for e in entries}
         written.add(path.name)
     lost = [k for k, e in index().items() if e.get("jp") and k not in placed]
@@ -665,6 +703,11 @@ def main(argv):
                  [(i, e.get("en", "")) for i, e in entries.items()], entries)
     if cmd == "lint" or cmd == "check" and not names:
         return check_all(entries, terms_, cmd == "lint")
+    if cmd == "export":
+        for batch in names:
+            rows = [(r[0], entries[r[0]].get("en", "")) for r in read_tsv(TL / f"{batch}.tsv")]
+            (TL / f"{batch}.out.tsv").write_text("".join(f"{i}\t{en}\n" for i, en in rows), encoding="utf-8", newline="\n")
+        return 0
     if cmd not in ("check", "merge") or not names:
         sys.exit(__doc__)
     failed = 0

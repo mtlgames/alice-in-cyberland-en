@@ -8,6 +8,6 @@
 {"id": "P3S030A.00A03070", "speaker": "ありす", "box": "dialog", "jp": "うん。あたし、ちょっと早く[n]来たの。", "en": "Right. I just got here a little early.", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]う[d:1]ん[d:6]。[d:3]あた[d:1]し[d:6]、[d:3]ちょっと早[a:-195,19]く[a:15,0]来た[d:1]の[d:6]。[d:3][nil][cmd:0]"},
 {"id": "P3S030A.00A03080", "speaker": "由香", "box": "dialog", "jp": "よかったー。遅れたかと思っ[n]ちゃった。", "en": "Oh, thank goodness! I thought I was late.", "src": "[a:15,0][d:0][c:7]【由　香】　[d:3]よかった[d:1]ー[d:6]。[d:3]遅れたかと思[a:-195,19]っ[a:15,0]ちゃっ[d:1]た[d:6]。[d:3][nil][cmd:0]"},
 {"id": "P3S030A.00A03090", "speaker": "ありす", "box": "dialog", "jp": "じゃ、行こうか。", "en": "Okay, shall we go?", "src": "[a:15,0][d:0][c:7]【ありす】　[d:3]じ[d:1]ゃ[d:6]、[d:3]行こう[d:1]か[d:6]。[d:3][nil][cmd:0]"},
-{"id": "P3S030A.00A03100", "speaker": "男１", "box": "dialog", "jp": "あのー。よかったら俺たちと[n]………。", "en": "Ummm, if you'd like, we could...", "src": "[a:15,0][d:0][c:7]【男　１】　[d:3]あの[d:1]ー[d:6]。[d:3]よかったら俺たち[a:-195,19]と[a:15,0]……[d:1]…[d:6]。[d:3][nil][cmd:0]"},
+{"id": "P3S030A.00A03100", "speaker": "男１", "box": "dialog", "jp": "あのー。よかったら俺たちと[n]………。", "en": "Ummm, wanna come hang out with us...?", "src": "[a:15,0][d:0][c:7]【男　１】　[d:3]あの[d:1]ー[d:6]。[d:3]よかったら俺たち[a:-195,19]と[a:15,0]……[d:1]…[d:6]。[d:3][nil][cmd:0]"},
 {"id": "P3S030A.00A03110", "speaker": "由香", "box": "dialog", "jp": "どこからまわりましょうか？", "en": "Where should we start?", "src": "[a:15,0][d:0][c:7]【由　香】　[d:3]どこからまわりましょう[d:1]か[d:6]？[d:3][nil][cmd:0]"}
 ]}

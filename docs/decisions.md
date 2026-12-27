@@ -18,4 +18,6 @@ D1-D9 are the owner's standing answers from the harness prompt (2026-12-28), not
 | D8 | 2026-12-28 | Existing saves | - | None: build the debug tool |
 | D9 | 2026-12-28 | Publishing | - | Commit and push to main after each phase. Never `gh release create`, never change repo visibility; stop at a verified release zip |
 | D10 | 2026-12-28 | Rena/Lena, Lucia/Rucia | sources disagree (`docs/re/game.md`) | Agent's choice under D2: Rena and Lucia. The game's own files say `RENA_TMD`, `RENS00`, `LUS441`; the Lena/Rucia spellings come from one anime database |
-| D11 | 2026-12-28 | Pictures kept as they are | redraw, keep | Agent's choice under D5, no owner answer yet: 11 stills whose signs can't be read or are English, `A06W0161.TIM` (specks), `MOJI00.TIM` (battle kanji the code never draws). Each has its reason in `gfx/list.tsv` |
+| D11 | 2026-12-28 | Pictures kept as they are | redraw, keep | Agent's choice under D5, no owner answer yet: 11 stills whose signs can't be read or are English, `A06W0161.TIM` (specks). No readable Japanese is kept. Each has its reason in `gfx/list.tsv` |
+| D12 | 2026-12-28 | `MOJI00.TIM` battle kanji | redraw, out of scope | Out of scope: its drawing routine never ran in 5 battles (`tools/debug/mojicheck.lua`), so no player sees it. If phase 8 ever shows it, redraw it (D5) |
+| D13 | 2026-12-28 | Speech in movies | subtitles, none | Agent's choice under the skill's rule: English subtitles for all 15 movies that speak and for the opening song (`docs/re/movies.md`) |

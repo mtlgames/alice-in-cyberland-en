@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 steps = [[sys.executable, "-X", "utf8", "-m", "pytest", "-q", "tests"]]
 if (ROOT / "tools/batches.py").exists():
-    steps.append([sys.executable, "-X", "utf8", "tools/batches.py", "check"])
+    steps.append([sys.executable, "-X", "utf8", "tools/batches.py", "lint"])
 for cmd in steps:
     code = subprocess.run(cmd, cwd=ROOT).returncode
     if code:

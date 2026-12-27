@@ -94,6 +94,9 @@ The names shown before a line of dialogue are in `tbl/speakers.tsv`.
 | ディスインフェクター | Disinfector | | cry: "Disinfect!" | |
 | シム・ペット | SimPet | | | Sim Pet |
 | パラサイト・ボム | parasite bomb | | | |
+| ジェミナイ | Gemini | | virus type (movie S0A) | |
+| サイバーナント | Cybernaut | | by ear (movie S6A) | |
+| コンシャス・レギュレーター | conscious regulator | | by ear (movie S6A) | |
 | バウンティ・ハンター | bounty hunter | | | |
 | ネット・クルーザー | net cruiser | | | |
 | メモリ・バンク / メモリバンク | memory bank | | | |
