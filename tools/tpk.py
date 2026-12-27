@@ -64,6 +64,10 @@ def blocks(b):
     for i, off in enumerate(struct.unpack_from(f"<{count}I", b, 4)):
         tag = b[off:off + 4]
         if tag not in (b"hTIX", b"hFNT"):
+            # the karaoke archives nest a second offset table
+            n = struct.unpack_from("<I", b, off)[0]
+            if 0 < n < 256 and struct.unpack_from("<I", b, off + 4)[0] == 4 + 4 * n:
+                yield from ((f"{i}.{j}", t, c) for j, t, c in blocks(b[off:]))
             continue
         end, q, found = off + struct.unpack_from("<I", b, off + 4)[0], off + 8, {}
         while q + 8 <= end:

@@ -1,9 +1,9 @@
 """MBD image (inside a decompressed FA2): "hMBD", u32 size, chunks {tag, u32 size, ...}.
 
 cBIT: u32 flags, u16 x, y, w (in 16-bit units), h, then 8bpp pixels. cCLT: ends with 256 BGR555 colours.
-cMAP (screen tile map) is not decoded: page() shows the raw VRAM pages side by side.
+cMAP: screen tile map over those pages (screens()).
 
-sheets <ALICE.PAC> <outdir>: contact sheets of every MBD's pages.
+sheets <ALICE.PAC> <outdir>: contact sheets of every MBD screen.
 """
 import struct
 import sys
@@ -47,6 +47,29 @@ def page(m):
     return out
 
 
+def screens(m):
+    """Each cMAP laid out as the game shows it; the raw pages if there is none.
+
+    cMAP: u32, u16 tile w, h, columns, rows, then tile numbers (0xFFFF = empty), 128 per 128 px page, 8 per row.
+    """
+    from PIL import Image
+
+    pg = page(m)
+    if not pg:
+        return []
+    out = []
+    for body in (b for t, b in chunks(m) if t == b"cMAP"):
+        tw, th, cols, rows = struct.unpack_from("<4H", body, 4)
+        im = Image.new("RGB", (cols * tw, rows * th), (40, 0, 60))
+        for c, t in enumerate(struct.unpack_from(f"<{cols * rows}H", body, 12)):
+            if t != 0xFFFF:
+                p, r = divmod(t, 128)
+                x, y = p * 128 + r % 8 * tw, r // 8 * th
+                im.paste(pg.crop((x, y, x + tw, y + th)), (c % cols * tw, c // cols * th))
+        out.append(im)
+    return out or [pg]
+
+
 if __name__ == "__main__":
     items = []
     for name, blob in tim.leaves(Path(sys.argv[2]).read_bytes()):
@@ -54,8 +77,7 @@ if __name__ == "__main__":
             continue
         o = fa2.decompress(blob)
         for _, member, off, size in pac.entries(o):
-            im = member and page(o[off:off + size])
-            if im:
-                items.append((member, im))
+            if member:
+                items += [(f"{member} {i}", im) for i, im in enumerate(screens(o[off:off + size]))]
     tim.sheet(items, sys.argv[3], "mbd", (384, 256), 4, 6)
     print(len(items))
