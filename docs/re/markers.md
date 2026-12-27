@@ -57,7 +57,7 @@ The tour needs Pillow. The shots stay in work/. No changes to the JSON translati
 - Repack cSTR and cBIT inside the original hFNT extent. Preserve each NUL, layout code and cSTR record count.
   Both loaders put four-byte pointers before the words. KARAOKE allocates 0x1000 bytes at 0x8008C800,
   ENDING allocates 0x1800 at 0x8008C02C. The marker checks both allocations. Repeated pairs share a font cell.
-- KARAOKE uses 14 px cells with two 7 px letters. The cue index at 0x8008DFAC selects pointer (index + 1)
+- KARAOKE uses 14 px cells with two 7 px letters. The cue index at 0x8009E0FC (read by the code at 0x8008DFAC) selects pointer (index + 1)
   for nonzero indices. The title and three CRLF-separated credit lines occupy records 0 and 1. They are
   marked and preserved as metadata. Visible lyrics start at .004. The original timings stay attached to the
   same records. A full line of 40 letters spans x20..299. Check highlight timing with final English during QA.

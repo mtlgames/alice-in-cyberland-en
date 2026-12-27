@@ -99,6 +99,16 @@ def test_archive_damage_is_reported(files, monkeypatch):
         assert inserted.archive_problems(old, broken, new), name
 
 
+def test_sprite_pages_are_compared_one_by_one():
+    import spa
+
+    name, blob = next((n, b) for n, b in pictures.disc_files().items() if n.endswith(".SPA") and len(spa.pages(b)) > 1)
+    broken = bytearray(blob)
+    broken[spa.pages(blob)[1][1]] ^= 1
+    a, b = (inserted.parts(pac.pack([(name, x)])) for x in (blob, bytes(broken)))
+    assert [k for k in a if a[k] != b[k]] == [f"{name}#1"]
+
+
 def test_an_unsubtitled_movie_with_one_byte_changed_is_reported():
     source = (extract.ROOT / "work/disc/tree/S6A.STR").read_bytes()
     data = bytearray(source)

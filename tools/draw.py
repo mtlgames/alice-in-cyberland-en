@@ -303,7 +303,7 @@ def a06a0401(im):
     for x, w, words in ((43, 32, "Force"), (95, 53, "Cancel")):
         box(im, x, 69, w, 12, max(im.crop((x, 69, x + w, 81)).getcolors())[1])
         put(im, fit(words, SANS, (w, 12), ink, size=12), x, 69, w, 12)
-    text(10, 102, 144, 42, "This data is locked.\nPlease enter the\npassword.")
+    text(10, 102, 144, 42, "This data is locked.\nEnter the password.")
     text(5, 216, 118, 28,"Now jacking in to\nCyberland Level 1.")
     text(138, 211, 110, 15, "Jack in?", "c")
 
@@ -376,7 +376,7 @@ def doka_names(im):
     for x, y, w, text in ((200, 0, 56, "Juri"), (184, 24, 56, "Yuko"), (184, 48, 40, "Saki"), (176, 72, 40, "Mai"),
                           (216, 72, 40, "Rena"), (176, 96, 56, "Alice")):
         box(im, x, y, w, 24, back)
-        put(im, fit(text, ROUND, (w, 23), face, [(1, red), (2, pink)], size=16, aa=False), x, y, w, 24)
+        put(im, fit(text, ROUND, (w, 20), face, [(1, red), (2, pink)], size=16, aa=False), x, y, w, 20)  # the plate's middle
     for y, text in ((168, "HOW TO PLAY"), (192, "GAME START")):
         for x0, fill, edge in ((0, (96, 0, 248), (248, 248, 248)), (128, (248, 0, 0), (80, 80, 80))):
             a = np.asarray(im).copy()

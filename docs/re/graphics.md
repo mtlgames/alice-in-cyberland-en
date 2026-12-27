@@ -84,6 +84,8 @@ downscaled sheets: faint or tiny text could be missed.
 ## Left as is
 - `TITLE01.TIM`, `ELOGO.TIM`: logo with "ALICE in Cyberland" (D5).
 - `MOJI00.TIM`: never drawn (D12). `SALES.TIM` and `TITLE3.TIM` are redrawn although nothing on the disc loads them.
-- `gfx/survey.tsv` rules on all 1,542 pictures and movies; `tools/survey.py check` fails on one missing there or on a
+- Redrawn but never seen in game, because no player can reach them: `EMER00.TIM` (only `FIGPRI.BIN` names it, and `GG.EXE`
+  has no such overlay), `AD_39.BS` and `AD_116B.BS` (in ADV's background table, asked for by no scene).
+- `gfx/survey.tsv` rules on all 1,820 pictures and movies; `tools/survey.py check` fails on one missing there or on a
   Japanese one missing from `gfx/list.tsv`.
 - `csel.tpk`: PLAYER SELECT, ALICE/RENA/JURI, Now Loading are already English.

@@ -68,9 +68,9 @@ SCREENS = {
     "save": ("eye0001", 5300, 40, (), SAVE),
     "card_scene": ("P1S020A", 3000, 40, (), CARD),
     "card_map": ("map0", 3000, 40, (), CARD),
-    "karaoke": ("karaoke", 9000, 60, ("--mash", "90", "--mash-key", "circle"), ""),
-    "rena": ("karaoke", 9000, 60, ("--route-str", "1300 -;6 down;60 -;6 circle"), ""),
-    "juri": ("karaoke", 9000, 60, ("--route-str", "1300 -;6 down;60 -;6 down;60 -;6 circle"), ""),
+    "karaoke": ("karaoke", 17000, 60, ("--mash", "90", "--mash-key", "circle"), ""),
+    "rena": ("karaoke", 19000, 60, ("--route-str", "1300 -;6 down;60 -;6 circle"), ""),
+    "juri": ("karaoke", 19000, 60, ("--route-str", "1300 -;6 down;60 -;6 down;60 -;6 circle"), ""),
     "ending": ("ending", 19000, 100, (), ""),
     "janken": ("doka", 10500, 30, (), JANKEN),
     "janken_rules": ("doka", 5400, 30, (), RULES),
@@ -205,8 +205,8 @@ def screen_jobs():
            for name, (warp, frames, every, extra, then) in SCREENS.items()}
     for first in (1, 2):  # chapters 1 to 5, then 2 to 6
         out[f"stress{first}"] = ("load", 2400, [], ("--shot-every", "100", *stress_card(first)))
-    for name in SONGS:
-        out[name][2].append(f"WATCH={{0x8008DFAC,{KARAOKE}}}")  # the cue index
+    for name, index in (("karaoke", 0x8009E0FC), ("rena", 0x800A3250), ("juri", 0x800A31DC)):  # each song's cue index
+        out[name][2].append(f"WATCH={{0x{index:X},{KARAOKE}}}")
     out["ending"][2].append(f"WATCH_A0={{0x8008C21C,{ENDING}}}")  # measures a line of the roll
     out["sound"] = sound_job()
     messages = [title_strings(DISC)[e["id"]] for e in insert.entries("system.json") if e["box"] in ("card", "savetitle")]
@@ -299,7 +299,7 @@ def write_strings(folder, name, disc):
 def write_all_strings():
     """build/strings.tsv: every string textcover.py has to find. Each run's own table has the real addresses."""
     rows = [e["id"] for pack in PACKS for e in script(pack)]
-    rows += [e["id"] for f in ("system.json", "karaoke.json", "staffroll.json") for e in insert.entries(f)]
+    rows += [e["id"] for f in ("system.json", "karaoke.json", "staffroll.json") for e in insert.entries(f) if e["en"]]
     (ROOT / "build/strings.tsv").write_text("".join(f"{i}\tFFFFFFFF\n" for i in rows), encoding="utf-8", newline="\n")
 
 
@@ -310,11 +310,15 @@ def staff_rows(folder, disc):
     data = found[b"cSTR"]
     words = struct.unpack(f"<{(len(data) - 12) // 2}H", data[12:12 + (len(data) - 12) // 2 * 2])
     starts = [0] + [i + 1 for i, w in enumerate(words) if w == 0]
+    # an entry is a record with letters; between them lie records of layout codes only
+    starts = [a for a, b in zip(starts, [*starts[1:], len(words) + 1]) if any(0 < w < 0xFF00 for w in words[a:b - 1])]
     seen = sorted(int(a, 16) for a in logged(folder / "log.txt", "TEXT"))
     if not seen:
         return []
     out, record = [], 0
     for e in insert.entries("staffroll.json"):
+        if not e[disc]:
+            continue  # staff.174 only spaces out the last card
         out.append((e["id"], f"{seen[0] + 2 * starts[record]:08X}"))
         record += 1 + (e["en"].count("[n]") if disc == "en" else 0)
     return out

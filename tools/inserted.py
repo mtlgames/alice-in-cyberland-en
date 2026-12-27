@@ -21,6 +21,7 @@ import insert  # noqa: E402
 import pac  # noqa: E402
 import pictures  # noqa: E402
 import romdiff  # noqa: E402
+import spa  # noqa: E402
 import textcheck  # noqa: E402
 import tim  # noqa: E402
 import tpk  # noqa: E402
@@ -45,7 +46,7 @@ def code_problems(name, old, new):
 
 
 def parts(archive):
-    """{path: bytes} of every leaf of ALICE.PAC; .FA2 by member (decompressed) and .tpk by block."""
+    """{path: bytes} of every leaf of ALICE.PAC; .FA2 by member (decompressed), .tpk by block and .SPA by page."""
     out = {}
     for path, blob in tim.leaves(archive):
         if path.upper().endswith(".FA2"):
@@ -57,6 +58,13 @@ def parts(archive):
             out.update((f"{path}/{m}", data) for m, data in members)
         elif path.lower().endswith(".tpk"):
             out.update((f"{path}#{index}", repr((tag, found)).encode()) for index, tag, found in tpk.blocks(blob))
+        elif path.upper().endswith(".SPA"):
+            rest = bytearray(blob)
+            for k, (_, at, w, h, bits) in enumerate(spa.pages(blob)):
+                size = w * h * bits // 8
+                out[f"{path}#{k}"] = blob[at:at + size]
+                rest[at:at + size] = bytes(size)
+            out[path] = bytes(rest)
         else:
             out[path] = blob
     return out

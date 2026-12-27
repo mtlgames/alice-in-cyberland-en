@@ -44,7 +44,15 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - the title logo ありす with "ALICE in Cyberland" under it: kept by a ruling;
 - the same あ り す logo embossed as the pink wallpaper of the janken instructions, and English the original already had
   in its art (the "CYBER LAND" window title, the striped "1P VS CPU" plates);
-- main menu, system menu and staff roll: labels start at one left edge, and the roll scrolls off both screen edges;
+- "PRESS THE D-PAD / FORWARD!!" and "/ BACK!!": two lines as in the original's balloons;
+- card messages sit on 16 px cells, so "Saving..." may be most of a cell off centre. In the `cards` sheets the last two
+  tiles are save titles: the game never puts them in that box, only the console's card screen shows them;
+- staff roll headings sit in 12 px cells of two letters, so an odd one ("Audio", "Music") has half a cell free on its right;
+- the janken round numbers are the original's own digits, the 3 with a curl below;
+- `pic_` sheets are shot every 30 to 120 frames for the picture: their dialogue is often still typing (a sentence that
+  stops at "N-System." goes on). Judge dialogue rows on the scene's own sheet;
+- one spoken sentence can run over two movie subtitles;
+- main menu, system menu, song list, every CONFIG list (Fast/Normal/Slow, Stereo/Mono) and staff roll: labels start at one left edge, and the roll scrolls off both screen edges;
 - karaoke lyrics sit on the game's 8 px cells, so a line may be up to 4 px off centre;
 - the janken strip reads sideways: the original's is a vertical one;
 - card messages lie over the menu they came from, as in the original;
