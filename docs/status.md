@@ -2,7 +2,13 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check: not started. Phase 6 passed 2026-12-28.
+- **Phase:** 7. Insert, fit, check: text is in the build, pictures and movies are not. Phase 6 passed 2026-12-28.
+- **Phase 7 so far:** `tools/insert.py` (run by `tools/build.py`) puts in the script, lyrics, staff roll and system
+  strings; `tests/test_insert.py`. Track names and save titles that outgrew their slots are moved; the save code's
+  fixed-length title copies are rewritten in all four overlays (checked in unicorn, **no real save made yet**).
+  KARAOKE's font staging buffer is doubled (up to 224 cells); VRAM below it (y 384-438) is **not proven free**: one
+  frame per song looked right. `python -X utf8 tools/marker_tour.py` shoots the layouts on the English disc into
+  `work/qa/en/`: dialogue, choices, sound test, karaoke and staff roll looked right.
 - **Done:**
   - Setup: emulator, BIOS, disc tools, hooks. The original disc boots, takes pad input and runs Lua headless. Keyboard input
     in the emulator's own window was not tried (unattended session).
@@ -27,13 +33,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
     after a fresh clone run `tools/gfx.py export` and `tools/draw.py`, and redo the story pass.
 - **Open review finding (Important, phase 6 review r3):** nobody has checked the movie transcripts by ear. No agent can;
   not waived. Say so in the release README's known limits unless a Japanese speaker has checked them by then.
-- **Next:** phase 7. Insert the script in `build.patch()`, then write the picture importers: TIM, FA2 (LZSS) and tpk (Huffman)
+- **Next:** phase 7, the pictures. Write the importers: TIM, FA2 (LZSS) and tpk (Huffman)
   packers, MDEC encoder for `.BS` stills and `.STR` movies. Apply `gfx/rects.tsv`. Burn the subtitles into the 16 movies of
   `script/movie/`, clear of the location captions in PROLOGUE and S0A.
-- **For phase 7:** Skip layout-only sys.055 and staff.174. Keep [c16] between options and [c32] after the number
-  where present. All 42 [c16] entries are choices regardless of JSON box. Reflow dialogue, including [n], [scroll]
-  and [clear], in the inserter. Check P1S190A.01A19010's speaker split. The pair fonts and short system slots may need
-  more engine work for full names. After any script edit: `batches.py chapters`, `tools/review.py story` on the changed
+- **For phase 7:** `docs/polish.md` and the one-command gate (`status.json` phase 7 `check`, not written yet) close it.
+  After any script edit: `batches.py chapters`, `tools/review.py story` on the changed
   chapters, `qa_gate.py init`, `qa_gate.py verdict`. `tools/draw.py check` redraws every picture and fails if a saved one is
   stale or changed outside `gfx/bounds.tsv`; after a meant change, look at it beside the original and update its row.
   Review fixes go through `tools/spread.py` + `batches.py fix`; spread also changes twins of a line, so read its output.

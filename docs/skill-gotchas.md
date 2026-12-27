@@ -12,3 +12,4 @@
 - references/translation.md (Voiced FMV): faster-whisper's cue times ran 0.5 s early on 97 checked lines and it invented a
   "thank you" over music. Check each line with a second model family (anime-whisper, and a CTC model such as reazon wav2vec2):
   compare rival readings by likelihood, and take the times from CTC forced alignment.
+- references/pipeline.md §Checks (PS1): unicorn prints a Windows "access violation" trace under pytest while the tests still pass; read the exit code.
