@@ -1,0 +1,10 @@
+{"entries": [
+{"id": "EVENT11.0A07160", "speaker": "ありす", "box": "movie", "jp": "いいよ。", "en": "Sure.", "start": 0, "end": 1.05},
+{"id": "EVENT11.0A07170", "speaker": "由香", "box": "movie", "jp": "やったぁ！", "en": "Yaaay!", "start": 0.07, "end": 1.71},
+{"id": "EVENT11.0A07180", "speaker": "由香", "box": "movie", "jp": "あっ！", "en": "Ah!", "start": 0.03, "end": 1.08},
+{"id": "EVENT11.0A07190", "speaker": "ありす", "box": "movie", "jp": "あっ、危ない！", "en": "Ah, look out!", "start": 0.03, "end": 1.49},
+{"id": "EVENT11.0A07192", "speaker": "由香", "box": "movie", "jp": "いたっ！", "en": "Ow!", "start": 0, "end": 1.07},
+{"id": "EVENT11.0A07193", "speaker": "ありす", "box": "movie", "jp": "大丈夫？", "en": "Are you okay?", "start": 0, "end": 1.28},
+{"id": "EVENT11.0A07195", "speaker": "ありす", "box": "movie", "jp": "あっ！", "en": "Ah!", "start": 0, "end": 1.71},
+{"id": "EVENT11.0A07200", "speaker": "由香", "box": "movie", "jp": "ご、ごめんなさい……。", "en": "I-I'm sorry...", "start": 0, "end": 2.56}
+]}

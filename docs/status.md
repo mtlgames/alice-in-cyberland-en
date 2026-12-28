@@ -19,6 +19,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Build (`tools/build.py`), extraction (`tools/extract.py`), insertion (`tools/insert.py`, `tools/pictures.py`).
   - Translation: 2,228 script entries, 193 timed movie subtitles (`docs/re/movies.md`), lint clean, all 7 chapters reviewed
     `ok`; waived notes in `docs/polish.md`. Three speech models heard the movie Japanese; **no person has listened to it**.
+  - Voiced event scenes (2026-12-28): the 31 EVENT cutscenes speak and the original shows no text; 343 subtitles in
+    `script/voice`, drawn by a routine added to EVENT.BIN (`docs/re/voices.md`). `tools/voicetour.py run` plays them all.
+    Transcribed by the same three speech models; **no person has listened to it**.
   - Drawn text: all 1,820 pictures and movies ruled on (`gfx/survey.tsv`, `gfx/list.tsv`, `tools/draw.py`).
   - Saves: a save made in play loads on both discs. `tools/tour.py` makes two stress cards from it, with all six chapter
     names in the load list. A save made after a warp has an empty slot table and answers "Access failed", on the original too.
@@ -29,7 +32,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Open review finding (Important, phase 6 review r3):** nobody has checked the movie transcripts by ear. No agent can;
   not waived. Listed in the release README's known limits (`docs/release_readme.md`).
 - **Open, Minor (phase 7 review r3):** the measured-box check runs on marker text only.
-- **Next:** the user rules on D14, then publishes. Nothing else is planned.
+- **Next:** the user rules on D14, then publishes. The v1.0 zip in `release/` was rebuilt with the event scene subtitles.
 - **After any script or picture edit:** `batches.py chapters`, `tools/review.py story` on the changed chapters,
   `qa_gate.py init`, `qa_gate.py verdict`. `tools/draw.py check` redraws every picture and fails if a saved one is
   stale or changed outside `gfx/bounds.tsv`; after a meant change, look at it beside the original and update its row.
@@ -41,4 +44,3 @@ Updated at the end of every session. Keep it to what the next session needs; his
     so, or drop the movie subtitles for a patch of about 10 MB?
   - Are the kept pictures (D11, D12) and the subtitled movies and opening song (D13) fine?
   - Could a Japanese speaker listen to the seven doubtful movie lines in `docs/re/movies.md`? S6A.13 needs it most.
-  - 恵城, the school in the class mail picture, is read "Keijo" by guess. Is there an official reading?

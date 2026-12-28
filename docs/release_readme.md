@@ -7,7 +7,7 @@ images are offered; please don't share patched ones.
 ## What is translated
 
 Story and dialogue, menus, battle and system messages, chapter cards and other text drawn as pictures, song lyrics,
-the staff roll, and subtitles or new captions for the voiced movies.
+the staff roll, and subtitles or new captions for the voiced movies and the voiced event scenes.
 
 ## Apply the patch
 
@@ -30,7 +30,7 @@ Tested in PCSX-Redux. Not tested on real hardware or in other emulators.
 
 ## Known limits
 
-- The movie dialogue was transcribed by speech recognition models; no person has checked it by ear, so a subtitle may
+- The movie and event scene dialogue was transcribed by speech recognition models; no person has checked it by ear, so a subtitle may
   be wrong. Corrections are very welcome.
 - Scenes were checked one at a time with a debug tool and by automated play, not by a person playing start to finish.
 - One battle kanji sheet (MOJI00) is left as it is: the game never draws it in any battle tried.

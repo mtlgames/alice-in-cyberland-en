@@ -1,0 +1,11 @@
+{"entries": [
+{"id": "EVENT12.0B09010", "speaker": "由香", "box": "movie", "jp": "きゃああっ！", "en": "Eeeek!", "start": 0.01, "end": 1.92},
+{"id": "EVENT12.0B09020", "speaker": "由香", "box": "movie", "jp": "いやああっ！", "en": "Nooo!", "start": 0.25, "end": 1.71},
+{"id": "EVENT12.0B09029", "speaker": "ありす＆由香", "box": "movie", "jp": "きゃああっ！", "en": "Eeeek!", "start": 0, "end": 2.35},
+{"id": "EVENT12.0B09030", "speaker": "由香", "box": "movie", "jp": "あっ、出口ー！", "en": "Ah! The exit!", "start": 0.05, "end": 2.56},
+{"id": "EVENT12.0B09033", "speaker": "女", "box": "movie", "jp": "ご苦労様です。楽しんでいただけましたか？", "en": "Well done! Did you enjoy yourselves?", "start": 0, "end": 3.41},
+{"id": "EVENT12.0B09040", "speaker": "ありす＆由香", "box": "movie", "jp": "きゃああっ！", "en": "Eeeek!", "start": 0.03, "end": 2.35},
+{"id": "EVENT12.0B09045", "speaker": "由香", "box": "movie", "jp": "あっ……。", "en": "Ah...", "start": 0, "end": 1.05},
+{"id": "EVENT12.0B09050", "speaker": "ありす", "box": "movie", "jp": "に、人形だったんだ、このお姉さん……。", "en": "Sh-She was a doll this whole time...", "start": 0.41, "end": 3.84},
+{"id": "EVENT12.0B09060", "speaker": "由香", "box": "movie", "jp": "ほ、本当だ……。", "en": "Y-You're right...", "start": 0.09, "end": 2.99}
+]}

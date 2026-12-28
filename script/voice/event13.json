@@ -1,0 +1,11 @@
+{"entries": [
+{"id": "EVENT13.0A08010", "speaker": "由香", "box": "movie", "jp": "今日はあたしに付き合っていただいて、ほんとにありがとうございました。", "en": "Thank you so much for spending the day with me.", "start": 0.03, "end": 4.91},
+{"id": "EVENT13.0A08020", "speaker": "ありす", "box": "movie", "jp": "ううん。あたしこそ楽しかったわ。", "en": "Not at all. I had fun, too.", "start": 0.03, "end": 2.99},
+{"id": "EVENT13.0A08030", "speaker": "由香", "box": "movie", "jp": "あの、ありすさん。お願いがあるんですけど……。", "en": "Um, Alice-san... May I ask you a favor?", "start": 0.01, "end": 4.48},
+{"id": "EVENT13.0A08040", "speaker": "ありす", "box": "movie", "jp": "なに？", "en": "What is it?", "start": 0, "end": 1.05},
+{"id": "EVENT13.0A08050", "speaker": "由香", "box": "movie", "jp": "ちょっと、目をつむってもらえますか？", "en": "Would you close your eyes for a moment?", "start": 0.05, "end": 3.84},
+{"id": "EVENT13.0A08060", "speaker": "ありす", "box": "movie", "jp": "こう？", "en": "Like this?", "start": 0, "end": 1.07},
+{"id": "EVENT13.0A08070", "speaker": "ありす", "box": "movie", "jp": "えっ？", "en": "Huh?", "start": 0.01, "end": 1.06},
+{"id": "EVENT13.0A08080", "speaker": "由香", "box": "movie", "jp": "今日は楽しかったです！　さよなら！", "en": "I had fun today! Goodbye!", "start": 0.03, "end": 3.2},
+{"id": "EVENT13.0A08090", "speaker": "ありす", "box": "movie", "jp": "ファーストキッス……女の子に取られちゃった……。", "en": "My first kiss... A girl stole it...", "start": 3.13, "end": 5.97}
+]}

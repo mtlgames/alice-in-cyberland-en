@@ -1,0 +1,16 @@
+{"entries": [
+{"id": "EVENT23.6A09010", "speaker": "樹莉", "box": "movie", "jp": "なんか、くらーい……。", "en": "It's kinda dark...", "start": 0.11, "end": 2.35},
+{"id": "EVENT23.6A09020", "speaker": "麗奈", "box": "movie", "jp": "あっ、見て！", "en": "Ah, look!", "start": 0, "end": 1.92},
+{"id": "EVENT23.6A09030", "speaker": "麗奈", "box": "movie", "jp": "データの流れが悪くて潜りにくい！", "en": "The data flow's so bad, it's hard to dive!", "start": 0.05, "end": 3.41},
+{"id": "EVENT23.6A09040", "speaker": "ありす", "box": "movie", "jp": "アクセラレータを使う、みんな！", "en": "Let's use the accelerator, everyone!", "start": 0.07, "end": 2.56},
+{"id": "EVENT23.6A09050", "speaker": "樹莉", "box": "movie", "jp": "ああー、あれあたし怖いんだけど……。", "en": "Aww, that thing scares me...", "start": 0.11, "end": 3.63},
+{"id": "EVENT23.6A09060", "speaker": "麗奈", "box": "movie", "jp": "ブツブツ言ってないで早く！", "en": "Quit grumbling and hurry up!", "start": 0.03, "end": 1.95},
+{"id": "EVENT23.6A09070", "speaker": "樹莉", "box": "movie", "jp": "みゅー。", "en": "Myuuu...", "start": 0.09, "end": 1.49},
+{"id": "EVENT23.6A09080", "speaker": "三人", "box": "movie", "jp": "アクセラレーション！", "en": "Acceleration!", "start": 0, "end": 1.49},
+{"id": "EVENT23.6A10010", "speaker": "ありす", "box": "movie", "jp": "レベル８に入るよ。", "en": "We're entering Level 8.", "start": 0.03, "end": 1.71},
+{"id": "EVENT23.6A10020", "speaker": "三人", "box": "movie", "jp": "きゃああっ！", "en": "Eeeek!", "start": 0.07, "end": 1.28},
+{"id": "EVENT23.6A10030", "speaker": "麗奈", "box": "movie", "jp": "これは……！", "en": "This is...!", "start": 1.09, "end": 2.14},
+{"id": "EVENT23.6A10040", "speaker": "ありす", "box": "movie", "jp": "なんなの！？　あれは！！", "en": "What IS that thing!?", "start": 0, "end": 1.92},
+{"id": "EVENT23.6A10050", "speaker": "麗奈", "box": "movie", "jp": "どうする！？　ありす！", "en": "What do we do, Alice!?", "start": 0, "end": 1.92},
+{"id": "EVENT23.6A10060", "speaker": "ありす", "box": "movie", "jp": "行くしか………ない！！", "en": "We have to... go in!!", "start": 0.17, "end": 2.13}
+]}

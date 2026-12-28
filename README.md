@@ -17,7 +17,7 @@ helps most.
 | Dialogue / story | Translated |
 | Menus, battle, system messages | Translated |
 | Title screen, graphics with text | Redrawn |
-| Songs, voiced movies (subtitles), credits roll | Translated |
+| Songs, voiced movies and event scenes (subtitles), credits roll | Translated |
 
 ## What's here
 

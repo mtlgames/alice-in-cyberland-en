@@ -1,0 +1,7 @@
+{"entries": [
+{"id": "EVENT06.2A01010", "speaker": "男子１", "box": "movie", "jp": "あ、うさうさがいる。", "en": "Hey, it's the Bun-Buns.", "start": 0.01, "end": 1.92},
+{"id": "EVENT06.2A01020", "speaker": "男子２", "box": "movie", "jp": "あのさ、俺がよく行くショップで聞いたんだけどさ、", "en": "So, I heard this at a shop I go to a lot.", "start": 0.1, "end": 2.85},
+{"id": "EVENT06.2A01020.2", "speaker": "男子２", "box": "movie", "jp": "あの三人にそっくりなネットダイヴァーが、内務省のパスを潜ってたのを見たって。", "en": "Someone saw net divers just like those three on an Interior Ministry path.", "start": 2.9, "end": 8.11},
+{"id": "EVENT06.2A01030", "speaker": "男子１", "box": "movie", "jp": "んなことできるわけないじゃん。普通のネットユーザーが潜れるレベルじゃないもん。", "en": "No way. That's not a level ordinary net users can dive to.", "start": 0.03, "end": 5.33},
+{"id": "EVENT06.2A01040", "speaker": "男子２", "box": "movie", "jp": "そうなんだよな。でも……。", "en": "Yeah, true. But still...", "start": 0.03, "end": 3.2}
+]}

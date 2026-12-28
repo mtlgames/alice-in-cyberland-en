@@ -42,3 +42,10 @@ TITLE.BIN	a578	a61f	save title copy
 TITLE.BIN	c824	cfff	past the original end: strings too long for their slots
 KARAOKE.BIN	f14	f15	font staging buffer size
 DOKA.BIN	b6e4	b7d7	gfx/rects.tsv uv edits
+EVENT.BIN	26d0	26d3	subtitles: DrawOTag call
+EVENT.BIN	29e8	29eb	subtitles: call that stops the voice
+EVENT.BIN	35d0	35d3	subtitles: DrawOTag call
+EVENT.BIN	3e9c	3e9f	subtitles: DrawOTag call
+EVENT.BIN	715c	715f	subtitles: call that starts a voice clip
+EVENT.BIN	7200	7203	subtitles: call that starts a voice clip
+EVENT.BIN	103ec	106a3	past the original end: the subtitle routine (tools/asm/event_subs.asm)

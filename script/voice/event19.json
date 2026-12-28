@@ -1,0 +1,20 @@
+{"entries": [
+{"id": "EVENT19.5A09015", "speaker": "ありす", "box": "movie", "jp": "ん？", "en": "Hm?", "start": 0, "end": 1.07},
+{"id": "EVENT19.5A09020", "speaker": "ありす", "box": "movie", "jp": "誰から？", "en": "Who is it?", "start": 0.13, "end": 1.28},
+{"id": "EVENT19.5A09030", "speaker": "ＮＡＶＩ", "box": "movie", "jp": "麗奈さんからのＣＵメールです。", "en": "It is a CU-Mail from Rena-san.", "start": 0.01, "end": 2.35},
+{"id": "EVENT19.5A09040", "speaker": "ありす", "box": "movie", "jp": "はぁ……。もしもし？", "en": "Haah... Hello?", "start": 0.11, "end": 4.05},
+{"id": "EVENT19.5A09050", "speaker": "麗奈", "box": "movie", "jp": "ありす……わわ、ごめん、風呂だった？", "en": "Alice... Whoa, sorry! You were in the bath?", "start": 0.01, "end": 3.84},
+{"id": "EVENT19.5A09060", "speaker": "ありす", "box": "movie", "jp": "いいから、なに？", "en": "Forget that. What is it?", "start": 0.09, "end": 1.74},
+{"id": "EVENT19.5A09070", "speaker": "麗奈", "box": "movie", "jp": "ちょっと見てよ。", "en": "Take a look at this.", "start": 0.05, "end": 1.43},
+{"id": "EVENT19.5A09080", "speaker": "ありす", "box": "movie", "jp": "なに、これ。", "en": "What is this?", "start": 0.05, "end": 1.49},
+{"id": "EVENT19.5A09090", "speaker": "麗奈", "box": "movie", "jp": "変でしょ？　で、止めてみたわけ。", "en": "Weird, huh? So I hit pause.", "start": 0.03, "end": 3.2},
+{"id": "EVENT19.5A09100", "speaker": "ありす", "box": "movie", "jp": "これって……。", "en": "Is this...?", "start": 0.17, "end": 1.28},
+{"id": "EVENT19.5A10010", "speaker": "ありす", "box": "movie", "jp": "画像、分析。", "en": "Analyze image.", "start": 0, "end": 1.49},
+{"id": "EVENT19.5A10015", "speaker": "ＮＡＶＩ", "box": "movie", "jp": "これは東京シティの、情報省センターのスコープ画面です。", "en": "This is a scope view from the Ministry of Information center in Tokyo City.", "start": 0.41, "end": 5.46},
+{"id": "EVENT19.5A10020", "speaker": "ありす", "box": "movie", "jp": "お役所が？　……あっ。", "en": "A government office? ...Ah!", "start": 0, "end": 2.77},
+{"id": "EVENT19.5A10030", "speaker": "ありす", "box": "movie", "jp": "解析して。", "en": "Decode it.", "start": 0.0, "end": 1.0},
+{"id": "EVENT19.5A10035", "speaker": "ＮＡＶＩ", "box": "movie", "jp": "サイバーランドのアドレスです。", "en": "It is a Cyberland address.", "start": 0.13, "end": 2.35},
+{"id": "EVENT19.5A10040", "speaker": "ありす", "box": "movie", "jp": "どこ？", "en": "Where?", "start": 0.0, "end": 1.0},
+{"id": "EVENT19.5A10045", "speaker": "ＮＡＶＩ", "box": "movie", "jp": "通産省。", "en": "MITI.", "start": 0.05, "end": 1.28},
+{"id": "EVENT19.5A10050", "speaker": "ありす", "box": "movie", "jp": "麗奈と樹莉に同報メールして。ダイヴする。", "en": "Mail both Rena and Juri. We're diving.", "start": 0.05, "end": 2.99}
+]}

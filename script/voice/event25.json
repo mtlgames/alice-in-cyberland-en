@@ -1,0 +1,22 @@
+{"entries": [
+{"id": "EVENT25.6A07010", "speaker": "日本代表", "box": "movie", "jp": "原因は不明ですが、至急対策を講じますので。", "en": "The cause is unknown, but we will take urgent measures.", "start": 0.17, "end": 4.05},
+{"id": "EVENT25.6A07020", "speaker": "外国代表", "box": "movie", "jp": "現在の被害状況は？", "en": "What is the damage at present?", "start": 0.13, "end": 2.99},
+{"id": "EVENT25.6A07030", "speaker": "部下", "box": "movie", "jp": "レベル８が……。", "en": "Level 8 has...", "start": 0.05, "end": 1.71},
+{"id": "EVENT25.6A07040", "speaker": "日本代表", "box": "movie", "jp": "勝手に発言するな！", "en": "Don't speak out of turn!", "start": 0.05, "end": 1.71},
+{"id": "EVENT25.6A07050", "speaker": "外国代表", "box": "movie", "jp": "では、日本との通商産業パスを封じるあるね。", "en": "Then we close trade and industry path with Japan, yes?", "start": 0, "end": 4.48},
+{"id": "EVENT25.6A07060", "speaker": "外国代表", "box": "movie", "jp": "そこまで侵食されているのなら、じきにそちらの情報省システムも侵されるのではないか？", "en": "If it's spread that far, won't your Ministry of Information fall soon, too?", "start": 0.13, "end": 8.32},
+{"id": "EVENT25.6A07070", "speaker": "日本代表", "box": "movie", "jp": "レベル７のプロテクトは完全です。", "en": "Level 7's protection is perfect.", "start": 0.05, "end": 2.99},
+{"id": "EVENT25.6A07080", "speaker": "外国代表", "box": "movie", "jp": "ハッハッハ。ネットワークセキュリティに完全などない。", "en": "Hahaha! In network security, there is no such thing as perfect.", "start": 0.3, "end": 4.55},
+{"id": "EVENT25.6A07080.2", "speaker": "外国代表", "box": "movie", "jp": "とにかく、日本とはネットワークを断絶する。", "en": "In any case, we are cutting our network off from Japan.", "start": 4.6, "end": 8.53},
+{"id": "EVENT25.6A07090", "speaker": "日本代表", "box": "movie", "jp": "ちょっと待ってください！", "en": "Please, wait!", "start": 0.07, "end": 1.49},
+{"id": "EVENT25.6A07100", "speaker": "小俣", "box": "movie", "jp": "日本が、孤立してしまう……。", "en": "Japan will be isolated...", "start": 0.15, "end": 3.41},
+{"id": "EVENT25.6A07110", "speaker": "小俣", "box": "movie", "jp": "すべての情報が、データパスが封じられたら、日本は破産だ。", "en": "If all our information, all our data paths are sealed, Japan is bankrupt.", "start": 0.13, "end": 6.19},
+{"id": "EVENT25.6A07120", "speaker": "日本代表", "box": "movie", "jp": "ははは……まだ人工衛星のデータパスが残されていますし……。", "en": "Ha ha ha... Well, we still have the satellite data paths...", "start": 0.05, "end": 5.76},
+{"id": "EVENT25.6A07130", "speaker": "外国代表", "box": "movie", "jp": "現代の大気条件でそれをまだ当てにしてるのかね、日本国は。ハハハ。", "en": "With the atmosphere as it is today, Japan still counts on those? Hahaha!", "start": 0.11, "end": 6.4},
+{"id": "EVENT25.6A07140", "speaker": "外国代表", "box": "movie", "jp": "地下の超電導線ネットワークを、このＷＷＷＷで設置した意味をわかっていないらしい。", "en": "Japan clearly fails to see why the WWWW laid a superconducting net underground.", "start": 0.23, "end": 6.19},
+{"id": "EVENT25.6A07150", "speaker": "日本代表", "box": "movie", "jp": "あ、いや、決してそんな……。", "en": "Ah, no, that's not at all...", "start": 0.01, "end": 2.56},
+{"id": "EVENT25.6A07160", "speaker": "部下", "box": "movie", "jp": "オーディオメールが来てますが。", "en": "You have an audio mail.", "start": 0, "end": 1.71},
+{"id": "EVENT25.6A07170", "speaker": "小俣", "box": "movie", "jp": "メール？", "en": "Mail?", "start": 0.0, "end": 1.0},
+{"id": "EVENT25.6A07180", "speaker": "セラ", "box": "movie", "jp": "大変なことになっちゃったね。あたし、なんとかやってみる。", "en": "This has turned into a real mess. I'll see what I can do.", "start": 0.01, "end": 4.27},
+{"id": "EVENT25.6A07190", "speaker": "小俣", "box": "movie", "jp": "馬鹿な。危険だぞ！", "en": "Don't be a fool. It's dangerous!", "start": 0.05, "end": 2.23}
+]}

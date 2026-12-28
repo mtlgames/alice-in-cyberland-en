@@ -13,6 +13,7 @@ import pac
 import pictures
 import scb
 import tpk
+import voicesubs
 
 BASE = 0x80089E60
 SONGS = ("alice.tpk", "rena.tpk", "juri.tpk")
@@ -230,4 +231,6 @@ def patch(name, blob, log=None):
         return patch_hfont(name, blob)
     if name.endswith(".PAC"):
         return patch_pack(name, blob)
+    if name == "EVENT.BIN" or name.startswith("I_CMD"):
+        return voicesubs.patch(name, blob, write, log)
     return pictures.patch(name, blob, log)

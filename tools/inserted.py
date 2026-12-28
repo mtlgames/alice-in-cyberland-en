@@ -25,10 +25,11 @@ import spa  # noqa: E402
 import textcheck  # noqa: E402
 import tim  # noqa: E402
 import tpk  # noqa: E402
+import voice  # noqa: E402
 
 VERIFY = ROOT / "work/verify"
 FONTS = (*insert.SONGS, "sroll.tpk")  # hFNT: lyrics and staff roll
-BINARIES = (*extract.OVERLAYS, "KARAOKE.BIN", "DOKA.BIN")  # code: every byte accounted for
+BINARIES = (*extract.OVERLAYS, "KARAOKE.BIN", "DOKA.BIN", "EVENT.BIN")  # code: every byte accounted for
 
 
 def allowed(name):
@@ -80,6 +81,7 @@ def archive_problems(old, new, expected=None):
     redraws = {n.lower() for n in draw.redraws()}
     with (ROOT / "gfx/rects.tsv").open(encoding="utf-8", newline="") as f:
         rects = {r["file"] for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)}
+    voiced = {f"I_CMD{event:02}.BIN" for event in voice.events()}  # their subtitles sit behind the script
     bad, seen = [], set()
     for key in a:
         path, _, block = key.partition("#")
@@ -87,7 +89,7 @@ def archive_problems(old, new, expected=None):
         want = (f"{name}#{block}" if block else name).lower()
         hfnt = name in FONTS and block and a[key].startswith(b"(b'hFNT'")
         must = (want in redraws or hfnt or name.upper().endswith((".SCB", "ALICE13.FNT"))
-                or name in (*extract.OVERLAYS, "KARAOKE.BIN") or name in rects)
+                or name in (*extract.OVERLAYS, "KARAOKE.BIN", "EVENT.BIN") or name in rects or name in voiced)
         seen.add(want)
         if must and b[key] == a[key]:
             bad.append(f"ALICE.PAC: {key} is not translated on the disc")

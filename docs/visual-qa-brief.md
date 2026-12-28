@@ -58,6 +58,8 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - card messages lie over the menu they came from, as in the original;
 - Juri says "that geezer kitty" of the Geezer Cat: she describes him there, the Japanese does not name him;
 - in backgrounds and stills: notices and signs too small or blurred to read, scribbles;
+- event scenes (sheets `eventNN`): spoken, with no text at all on the original. The English subtitles at the bottom are added
+  on purpose (`docs/re/voices.md`); a shot between two lines, or of a sigh or laugh, has none;
 - movies: the Japanese speech stays, English subtitles sit at the bottom; a card such as "Tokyo, 21st Century" is a
   redrawn caption;
 - an empty grey tile in the original's sheet: that run has no shot at the same moment, not a missing screen;

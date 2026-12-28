@@ -1,0 +1,18 @@
+{"entries": [
+{"id": "EVENT01.1A01010", "speaker": "男子１", "box": "movie", "jp": "おい、あれ誰だ？", "en": "Hey, who are those girls?", "start": 0.03, "end": 2.56},
+{"id": "EVENT01.1A01020", "speaker": "男子２", "box": "movie", "jp": "うさうさの三人組だよ。知らないのかよ。", "en": "The Bun-Buns trio. You don't know them?", "start": 0.01, "end": 3.2},
+{"id": "EVENT01.1A01030", "speaker": "男子１", "box": "movie", "jp": "うさうさって何？", "en": "What's a Bun-Bun?", "start": 0.01, "end": 2.13},
+{"id": "EVENT01.1A01040", "speaker": "女子３", "box": "movie", "jp": "可愛いよねぇ、あの二年の子たち。", "en": "They're so cute, those second-years.", "start": 0.01, "end": 2.99},
+{"id": "EVENT01.1A01050", "speaker": "女子４", "box": "movie", "jp": "そうよね。特にあのありすって子。", "en": "They are! Especially that Alice.", "start": 0.09, "end": 2.77},
+{"id": "EVENT01.1A01060", "speaker": "女子３", "box": "movie", "jp": "あの子、こないだの模擬テストでトップだったんでしょ？", "en": "Didn't she come in first on the last mock exam?", "start": 0.01, "end": 3.41},
+{"id": "EVENT01.1A01070", "speaker": "女子４", "box": "movie", "jp": "頭いいのよねー。", "en": "She's so smart.", "start": 0, "end": 2.13},
+{"id": "EVENT01.1A01080", "speaker": "男子１", "box": "movie", "jp": "俺はあいつがタイプだな。", "en": "That one's my type.", "start": 0.03, "end": 2.56},
+{"id": "EVENT01.1A01090", "speaker": "男子２", "box": "movie", "jp": "あいつって、鳳麗奈？", "en": "Who, Rena Ohtori?", "start": 0, "end": 2.35},
+{"id": "EVENT01.1A01100", "speaker": "男子１", "box": "movie", "jp": "すげえ金持ちのお嬢なんだろ？", "en": "Isn't she some super-rich heiress?", "start": 0.03, "end": 2.56},
+{"id": "EVENT01.1A01110", "speaker": "男子２", "box": "movie", "jp": "めちゃめちゃさっぱりしてんだよな、性格。", "en": "She's pretty straightforward, too.", "start": 0, "end": 2.77},
+{"id": "EVENT01.1A01120", "speaker": "男子１", "box": "movie", "jp": "さっぱりっつーより、がさつってのに近くないか？", "en": "Straightforward? More like rough, if you ask me.", "start": 0.05, "end": 3.41},
+{"id": "EVENT01.1A01130", "speaker": "女子３", "box": "movie", "jp": "あたしはあの子が好き。", "en": "I like that one.", "start": 0.03, "end": 2.13},
+{"id": "EVENT01.1A01140", "speaker": "女子４", "box": "movie", "jp": "どの子？", "en": "Which one?", "start": 0.0, "end": 1.0},
+{"id": "EVENT01.1A01150", "speaker": "女子３", "box": "movie", "jp": "あの子よ、八神樹莉。", "en": "Her. Juri Yagami.", "start": 0.01, "end": 2.56},
+{"id": "EVENT01.1A01160", "speaker": "女子３", "box": "movie", "jp": "取り柄はあんましないけど、あの三人の中じゃ一番親しみやすいっていうか……。", "en": "She's not good at much, but she's the easiest of the three to talk to.", "start": 0, "end": 6.19}
+]}
