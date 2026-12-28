@@ -63,6 +63,9 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - an empty grey tile in the original's sheet: that run has no shot at the same moment, not a missing screen;
 - dialogue sheets are crops of the text box, one tile per page of a line; a long line scrolls, so the end of one tile
   can open the next. Numbered choice rows use the game's fixed-width cells, so an apostrophe leaves a gap after it. The yellow label above a tile is the tour's, not game text.
+  The 5 px English status lines inside NAVI windows (under a progress bar, or at a window's foot) are the original art,
+  left as they are: not an issue. The thief cat's face drawn across the Note Pad window (SUB_09) is the game's own
+  calling-card effect: not an issue.
 
 ## Verdicts
 Write your verdict file once you have read every sheet, one line per id in the chunk:
