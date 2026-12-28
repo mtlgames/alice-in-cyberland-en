@@ -1,5 +1,12 @@
 # Skill gotchas
 
+- references/graphics.md (Survey): a survey read from thumbnails marked 12 sprite pages with whole Japanese windows
+  "none", and QA passed them. Re-read every exported picture at full size with a second reader (`tools/resurvey.py`).
+- references/platform-ps1.md: PCSX-Redux savestates hold VRAM in protobuf field 5.3 (first 1 MiB); grepping the assets for
+  a row of its bytes finds the file behind a picture on screen.
+- references/emulator-qa.md (Agent playtest): a warp-made `--state` is only good inside its scene; past the end it throws
+  a game exception, because the warp script's return hook is not loaded.
+
 - references/emulator-qa.md (Debug tool): `scene_states.py` proves a scene with one flag byte; when a scene's identity is a
   string, compare it in warp.lua and give the TSV a dummy `0=0`.
 - references/pipeline.md (Extract): `str.isprintable()` is False for U+3000, so a printable-only filter drops every

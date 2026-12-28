@@ -3,8 +3,9 @@
 Unofficial English fan translation of **Alice in Cyberland** (ありす イン サイバーランド; PlayStation, Glams, 1996,
 SLPS-00636): the source text and tools that build the patch.
 
-**Work in progress: there is no patch to download yet.** This repository holds no game data you can play; you need your
-own dump of the Japanese game.
+This repository holds no game data you can play; you need your own dump of the Japanese game. Patch releases, when
+published, are on the Releases page. How to apply one and what is known to be limited:
+[`docs/release_readme.md`](docs/release_readme.md).
 
 **Found a bug?** [Report it](../../issues/new/choose): untranslated text, typos, overflow, crashes. Attaching a savestate
 helps most.
@@ -13,10 +14,10 @@ helps most.
 
 | Part | Status |
 |---|---|
-| Dialogue / story | Translated, not in the game yet |
-| Menus, battle, system messages | Translated, not in the game yet |
-| Title screen, graphics with text | Redrawn, not in the game yet |
-| Songs, voiced movies (subtitles), credits roll | Translated, not in the game yet |
+| Dialogue / story | Translated |
+| Menus, battle, system messages | Translated |
+| Title screen, graphics with text | Redrawn |
+| Songs, voiced movies (subtitles), credits roll | Translated |
 
 ## What's here
 

@@ -26,6 +26,15 @@
 | `dokabaki.tpk#2.0` | ドカバキジャンケン logo | janken title |
 | `dokabaki.tpk#3.2-3.6` | ゲーム説明, 方向キーを前/後だ, 勝ったら, 負けたら, 健闘を祈る, ルールは簡単, まずはじゃんけん, ボタンを押そう | janken tutorial |
 
+Missed by the phase 6 survey (thumbnails) and found in phase 9 on a chapter-start shot; `tools/resurvey.py` then had
+codex re-read every exported picture at full size (no other misses):
+
+| File | Text | Screen |
+|---|---|---|
+| `SUB_01/05/06/09/11-13.SPA` | NAVI popup windows: mail, virus tracer, note pad, exam ranking, newspaper, search | story insets |
+| `SUB_03.SPA`, `SUB_19..22.SPA` | missing-pet flyer, ID card, error box, envelope, map marker | story insets |
+| `YUK_05.SPA` | ありー on a NAVI WATCH screen | character inset |
+
 ## Stills and movies (`.BS`, `.STR`)
 Full list with timestamps: `graphics-stills.tsv` (58 rows; read from 256 px thumbnails, one frame per 2 s).
 - News title cards AD_136..139 and captions AD_116A/B, AD_124: large Japanese, story text.

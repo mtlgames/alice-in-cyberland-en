@@ -674,6 +674,128 @@ def a25d0301(im):
     put(im, pixel("Top left", "6x13B.bdf", (248, 200, 176)), 20, 40, 54, 16)
 
 
+# ---- popup windows (SUB_*.SPA) ----
+def panel(im, rect, rows, ink=None, size=12):
+    """Clear rect (x, y, w, h) with its own background colour and letter `rows` in it, one per equal slice,
+    centred. ink: the darkest colour of the rect if not given."""
+    x, y, w, h = rect
+    colours = im.crop((x, y, x + w, y + h)).getcolors(w * h)
+    ink = ink or min((c for _, c in colours if any(c)), key=sum)
+    box(im, x, y, w, h, max(colours)[1])
+    step = h // len(rows)
+    for i, text in enumerate(rows):
+        put(im, fit(text, NARROW, (w, step), ink, size=size), x, y + step * i, w, step)
+
+
+def sub_01(im):
+    panel(im, (5, 146, 56, 11), ["Cyberland"])
+    ink, white = (24, 24, 40), im.getpixel((250, 160))
+    box(im, 163, 158, 89, 30, white)
+    box(im, 163, 188, 43, 22, white)
+    box(im, 206, 190, 7, 14, white)  # the end of the signature, beside the cat's ear
+    put(im, fit("Let's hit the pet\nshop after school!", ROUND, (86, 28), ink, size=13, gap=2), 164, 159, 87, 29)
+    put(im, fit("by Juri", ROUND, (40, 16), ink, size=13), 164, 191, 40, 17)
+
+
+def sub_03(im):
+    a = np.asarray(im).astype(int)
+    paper = tuple(int(v) for v in np.median(a[60:110, 150:160].reshape(-1, 3), axis=0))
+    ink, red = (24, 24, 24), (224, 0, 0)
+    box(im, 15, 13, 144, 22, paper)
+    put(im, fit("MISSING!", ROUND, (140, 20), (0, 224, 248), [(1, (232, 80, 232))], size=26), 16, 14, 142, 20)
+    box(im, 87, 37, 76, 82, paper)
+    put(im, fit("SimWorm V3", NARROW, (74, 13), red, size=13), 88, 39, 74, 13)
+    body = "His name is\nWocky. He's\na very cute\nworm. Find\nhim and get\na \u00a550,000..."
+    put(im, fit(body, NARROW, (74, 64), ink, size=12, gap=1, align="left"), 89, 53, 74, 65, "l")
+
+
+def sub_05(im):
+    panel(im, (163, 44, 90, 11), ["Decompiling"])
+    panel(im, (3, 124, 90, 11), ["You've got mail"])
+    panel(im, (107, 124, 90, 11), ["Extracting"])
+    # the garbled mail: its first line was katakana, so it is garbled again without any
+    mail_ink = min((c for _, c in im.crop((3, 184, 108, 244)).getcolors(1 << 12) if any(c)), key=sum)
+    panel(im, (3, 182, 106, 62), ["#$%&@[]^~|<>{}*+=", "@(c)\\[[^[#]TM[TM[", "##(c)]\\\\]\\[#]TM\\",
+                                  "TM\\TM[#(c)\\\\][\\^", "RQQQRR^R^R^S^S^^^"], mail_ink)
+    panel(im, (142, 185, 86, 24), ["VR pet", "tracer data"])
+
+
+def sub_06(im):
+    panel(im, (4, 124, 104, 10), ["Virus Tracer"])
+    panel(im, (3, 141, 106, 26), ["The virus has", "already left."], size=13)
+    panel(im, (4, 196, 104, 10), ["Virus Tracer"])
+    panel(im, (3, 209, 106, 14), ["Scanning..."])
+
+
+def sub_09(im):
+    ink = (24, 24, 24)
+    white = im.getpixel((88, 140))
+    box(im, 4, 135, 89, 29, white)
+    box(im, 4, 164, 62, 22, white)
+    box(im, 66, 164, 2, 10, white)  # the end of the last letter, beside the heart
+    put(im, fit("Alice", ROUND, (62, 46), ink, size=32), 5, 137, 62, 46)
+
+
+def sub_12(im):
+    ink = min((c for _, c in im.crop((4, 125, 93, 135)).getcolors(1 << 10) if any(c)), key=sum)
+    panel(im, (3, 124, 91, 10), ["Top Exam Scores"], ink)
+    box(im, 4, 138, 89, 47, max(im.crop((4, 137, 93, 186)).getcolors(1 << 12))[1])
+    for i, name in enumerate(("Kumiko Sato", "Alice Minazuki", "Rika Ohashi", "Mutsumi Sasaki")):
+        put(im, fit(str(i + 1), NARROW, (8, 11), ink, size=12), 7, 139 + 12 * i, 8, 11)
+        put(im, fit(name, NARROW, (75, 11), ink, size=12), 18, 139 + 12 * i, 75, 11, "l")
+
+
+def sub_13(im):
+    a = np.asarray(im).astype(int)
+    paper = tuple(int(v) for v in np.median(a[113:181, 89:91].reshape(-1, 3), axis=0))
+    ink = (64, 24, 24)
+    box(im, 2, 113, 88, 15, paper)
+    put(im, fit("Phantom Thief Cat", NARROW, (86, 13), ink, size=13), 3, 113, 86, 14)
+    box(im, 90, 113, 19, 68, paper)
+    side = fit("STRIKES AGAIN", NARROW, (66, 15), ink, size=14).transpose(Image.ROTATE_270)
+    put(im, side, 91, 114, 17, 66)
+    panel(im, (4, 196, 104, 11), ["Search Engine"])
+    panel(im, (4, 210, 104, 14), ["Searching..."])
+
+
+def sub_19(im):
+    erase(im, (72, 19, 88, 17), lambda p: p.min(axis=2) > 160, 2)  # white name
+    # the name is already printed in romaji under it, so the top band takes the ministry, spelled out
+    put(im, fit("Ministry of Information", NARROW, (88, 16), WHITE, size=13), 72, 19, 88, 17)
+    erase(im, (66, 56, 98, 14), lambda p: lum(p) < 80, 1)  # black post
+    put(im, fit("Inspector   Class C", NARROW, (96, 13), (16, 16, 32), size=12), 67, 56, 96, 14)
+
+
+def sub_20(im):
+    ink = min((c for _, c in im.crop((55, 38, 140, 62)).getcolors(1 << 12) if any(c)), key=sum)
+    panel(im, (50, 38, 108, 24), ["Not enough memory", "Line disconnected"], ink, size=13)
+
+
+def sub_21(im):
+    a = np.asarray(im).astype(int)
+    erase(im, [(98, 56), (122, 42), (132, 56), (108, 72)], lambda p: lum(p) < 200, 1)
+    erase(im, (0, 164, 3, 9), lambda p: lum(p) < 225, 0)  # the last stroke, on the slice that holds the corner
+    layer = lettering("Class 1-D\nYuka Imai", NARROW, 9, (64, 56, 56), gap=1)
+    w, h = layer.size
+    t = np.radians(30)
+    cx, cy = 107.0, 60.0
+    quad = [(cx + x * np.cos(t) + y * np.sin(t), cy - x * np.sin(t) + y * np.cos(t))
+            for x, y in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
+    warp(im, layer, quad)
+
+
+def sub_22(im):
+    box(im, 64, 137, 44, 14, BLACK)
+    text = fit("Here!", ROUND, (40, 13), WHITE, [(1, (64, 64, 128))], size=14, aa=False)
+    put(im, text, 65, 137, 42, 14)
+
+
+def yuk_05(im):
+    erase(im, [(18, 21), (54, 31), (52, 47), (19, 40)], lambda p: lum(p) < 100, 1)
+    layer = lettering("Ali-", ROUND, 13, (16, 16, 24))
+    warp(im, layer, [(21, 21), (50, 29), (49, 44), (19, 35)])
+
+
 STILLS = {
     "AD_116A.BS": headline("LEWIS EXHIBITION OPENS", (30, 16, 262, 26)),
     "AD_116B.BS": headline("DIGITAL ART THEFTS CONTINUE", (14, 16, 292, 26)),
@@ -745,6 +867,8 @@ INDEXED = {
     "dokabaki.tpk#3.4": doka_lose, "dokabaki.tpk#3.5": doka_luck, "dokabaki.tpk#3.6": doka_strips,
     "006D0300.MBD": mail, "004A0430.MBD": hologram, "tero0001.mbd": tero,
     "TITLE3.TIM": title3, "A25D0301.TIM": a25d0301, "ANA_02.SPA#0": ana_02,
+    **{f"{f.__name__.upper()}.SPA#0": f for f in (sub_01, sub_03, sub_05, sub_06, sub_09, sub_12, sub_13, sub_19,
+                                                  sub_20, sub_21, sub_22, yuk_05)},
 }
 
 # movie: (first frame, last frame, caption rect, English, font, size); frames counted from 1 at the disc's own rate
@@ -772,7 +896,7 @@ def movie_caption(name, frame, number, full):
     fade = FADES.get(name, {}).get(number, 1)
     im = frame.convert("RGB")
     letters = caption_ink(np.asarray(full.convert("RGB")).astype(int))
-    erase(im, rect, caption_ink if fade == 1 else lambda p: letters, 2, 3)
+    erase(im, rect, caption_ink if fade == 1 else lambda p: letters, 4, 3)  # 4: the letters' drop shadow too
     layer = fit(text, face, (min(316, w + 60), h), (232, 232, 232), [(1, (16, 16, 24))], size=size)
     layer.putalpha(layer.getchannel("A").point(lambda v: round(v * fade)))
     put(im, layer, x - 30, y, w + 60, h)

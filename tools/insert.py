@@ -204,10 +204,18 @@ def patch_karaoke(blob, log=None):
     return bytes(data)
 
 
+def staff_pages(rows):
+    """The 2D Graphics page has two names per Japanese row, so one per row in English runs off the screen: end a page
+    after staff.056 instead of running on to staff.059."""
+    sep = {"staff.056": "　[x:40]　", "staff.059": "　"}
+    return [dict(e, sep=sep.get(e["id"], e["sep"])) for e in rows]
+
+
 def patch_hfont(name, blob):
     staff = name == "sroll.tpk"
+    source = entries("staffroll.json" if staff else "karaoke.json")
     rows = [(e, None if e["id"] in markers.EXCLUDE else e["en"])
-            for e in entries("staffroll.json" if staff else "karaoke.json")
+            for e in (staff_pages(source) if staff else source)
             if staff or e["id"].split(".")[1] == name[:-4]]
     chunks = next(c for _, tag, c in tpk.blocks(blob) if tag == b"hFNT")
     return markers.hfont(blob, chunks, rows, None if staff else SONG_CELLS)

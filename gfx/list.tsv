@@ -64,3 +64,15 @@ A25D0301.TIM	redraw	animator's note beside the mouth cells: Top left X=152 Y=72
 06B0600.BS	redraw	first letter of an address plate on a pole
 TITLE01.TIM	keep	title logo, carries its own English (D5)
 ELOGO.TIM	keep	title logo, carries its own English (D5)
+SUB_01.SPA#0	redraw	text window headline Cyberland; class mail: Let's hit the pet shop after school! by Juri
+SUB_03.SPA#0	redraw	missing-pet flyer: SimWorm V3 Wocky
+SUB_05.SPA#0	redraw	mail windows: decompiling, you've got mail, extracting, garbled mail, VR pet tracer data
+SUB_06.SPA#0	redraw	virus tracer windows
+SUB_09.SPA#0	redraw	note pad signature: Alice
+SUB_12.SPA#0	redraw	final exam ranking
+SUB_13.SPA#0	redraw	Phantom Thief Cat newspaper and search engine window
+SUB_19.SPA#0	redraw	Omata's ID card
+SUB_20.SPA#0	redraw	Net Diver error box
+SUB_21.SPA#0	redraw	envelope from Yuka Imai, class 1-D
+SUB_22.SPA#0	redraw	map marker: Here!
+YUK_05.SPA#0	redraw	NAVI WATCH screen: Ali-

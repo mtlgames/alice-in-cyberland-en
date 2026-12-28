@@ -190,6 +190,7 @@ def hfont_problems(name, old, new):
     staff = name == "sroll.tpk"
     entries = [e for e in insert.entries("staffroll.json" if staff else "karaoke.json")
                if staff or e["id"].split(".")[1] == name[:-4]]
+    entries = insert.staff_pages(entries) if staff else entries
     chunks = next(c for _, tag, c in tpk.blocks(new) if tag == b"hFNT")
     words, bit = extract.cstr_words(chunks[b"cSTR"]), chunks[b"cBIT"]
     height = struct.unpack_from("<H", bit, 14)[0]

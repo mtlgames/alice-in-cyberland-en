@@ -100,14 +100,14 @@ def import_tim(blob, rgb, solid=False):
     return blob[:start] + out + blob[end:]
 
 
-def import_spa(blob, wanted):
+def import_spa(blob, wanted, reshaped=False):
     """The sprite file with pages {number: RGB} redrawn; 8-bit pages only."""
     for page, rgb in wanted.items():
         colours, at, w, h, bits = spa.pages(blob)[page]
         assert bits == 8 and rgb.shape == (h, w, 3)
         old = np.frombuffer(blob, np.uint8, w * h, at).reshape(h, w)
         new = to_indices(old, np.asarray(spa.decode(blob, page)), rgb, spa.palette(blob, colours)).astype(np.uint8)
-        if ((new == 0) != (old == 0)).any():
+        if not reshaped and ((new == 0) != (old == 0)).any():
             raise ValueError(f"page {page}: a pixel turned transparent or opaque")
         blob = blob[:at] + new.tobytes() + blob[at + w * h:]
     return blob
@@ -340,7 +340,9 @@ def patch(name, blob, log=None):
         leaves = disc_files()
         return import_tpk(blob, {n.split("#")[1]: english(n) for n in mine}, leaves["GG.EXE"], leaves["ENDING.BIN"])
     if mine and name.upper().endswith(".SPA"):
-        return import_spa(blob, {int(n.split("#")[1]): english(n) for n in mine})
+        # SUB_22's page is a free-standing label on the transparent colour, so its English letters change the shape
+        return import_spa(blob, {int(n.split("#")[1]): english(n) for n in mine}, "sub_22.spa#0" in
+                          {n.lower() for n in mine})
     if mine and name.upper().endswith(".BS"):
         planes = mdec.decode([blob])[0]
         rgb = english(mine[0])

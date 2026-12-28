@@ -90,3 +90,13 @@ def test_staff_line_break_adds_a_record():
     old, new = (extract.cstr_chunk(b) for b in (blob, insert.patch_hfont("sroll.tpk", blob)))
     breaks = sum(e["en"].count("[n]") for e in insert.entries("staffroll.json"))
     assert struct.unpack_from("<I", new, 8)[0] == struct.unpack_from("<I", old, 8)[0] + breaks
+
+
+def test_no_staff_roll_page_is_taller_than_the_screen():
+    rows, pages = 0, []
+    for e in insert.staff_pages(insert.entries("staffroll.json")):
+        rows += e["en"].count("[n]") + e["sep"].count("　")  # one row per name line and per extra blank
+        if "[x:40]" in e["sep"] or "[x:5B]" in e["sep"]:
+            pages.append(rows)
+            rows = 0
+    assert max(pages) <= 15, pages  # 240 px, 16 px a row
