@@ -3,7 +3,7 @@
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
 - **Phase:** 9. Release: passed 2026-12-28 (`python -X utf8 tools/release.py --version 1.0 --force`; v1.0 zip in
-  `release/`, not published). All phases done. Phase 9 found 12 sprite windows the picture survey had missed (now
+  `release/`, published 2026-12-28). All phases done. Phase 9 found 12 sprite windows the picture survey had missed (now
   redrawn), a credits page taller than the screen and a caption shadow; agent playtests are in `docs/bugs.md`.
 - **On the disc:** script, lyrics, staff roll, system strings, all redrawn pictures, 17 subtitled or recaptioned movies. All
   of it was seen in game from cold boots, beside the same shots of the original (codex reviewed the sheets). Exceptions:
@@ -32,7 +32,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Open review finding (Important, phase 6 review r3):** nobody has checked the movie transcripts by ear. No agent can;
   not waived. Listed in the release README's known limits (`docs/release_readme.md`).
 - **Open, Minor (phase 7 review r3):** the measured-box check runs on marker text only.
-- **Next:** the user rules on D14, then publishes. The v1.0 zip in `release/` was rebuilt with the event scene subtitles.
+- **Next:** nothing planned. v1.0 is published on the GitHub Releases page; bug reports come in as issues.
 - **After any script or picture edit:** `batches.py chapters`, `tools/review.py story` on the changed chapters,
   `qa_gate.py init`, `qa_gate.py verdict`. `tools/draw.py check` redraws every picture and fails if a saved one is
   stale or changed outside `gfx/bounds.tsv`; after a meant change, look at it beside the original and update its row.
@@ -40,7 +40,5 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Any edit to `draw.py` or `pictures.py` renders all movies again (~5 minutes), so collect such edits.
 - **Open bugs:** none known.
 - **Waiting on the user** (nothing blocks):
-  - **Before publishing:** the patch carries 124 MB, mostly re-encoded movie footage under the subtitles (D14). Publish it
-    so, or drop the movie subtitles for a patch of about 10 MB?
   - Are the kept pictures (D11, D12) and the subtitled movies and opening song (D13) fine?
   - Could a Japanese speaker listen to the seven doubtful movie lines in `docs/re/movies.md`? S6A.13 needs it most.
